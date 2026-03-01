@@ -1,0 +1,451 @@
+/* =========================================
+   Page: Products (產品列表頁與詳細頁共用樣式)
+   採用 Mobile-First 撰寫邏輯
+   ========================================= */
+@import url("core.css");
+@import url("modules/products.css");
+
+/* =========================================
+   1. 共用區塊：Filter Bar (篩選列) & 搜尋
+   ========================================= */
+.product-filter-bar {
+    background-color: #f9f9f9;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 30px; /* 統一間距 */
+}
+
+/* .sticky-top 已移至 core.css */
+
+/* 手機版預設：垂直排列 */
+.filter-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+/* 導航外層：強制撐滿容器寬度，防止 align-items:center 讓它縮成內容寬度 */
+.filter-nav {
+    width: 100%;
+    min-width: 0;
+}
+
+/* 主分類導航 (手機版可橫向捲動) */
+.filter-list {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+    width: 100%;
+    padding-bottom: 5px;
+    -webkit-overflow-scrolling: touch; /* iOS 滑順捲動 */
+}
+.filter-list::-webkit-scrollbar { display: none; }
+
+.filter-link {
+    text-decoration: none;
+    color: #555;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    padding: 5px 0;
+    display: block;
+    border-bottom: 2px solid transparent;
+}
+
+.filter-link:hover,
+.filter-link.active {
+    color: #D32F2F;
+    font-weight: 800;
+    border-bottom: 3px solid #D32F2F;
+}
+
+/* 搜尋框 — 手機版滿寬 */
+.filter-search {
+    width: 100%;
+    max-width: 400px;
+}
+.search-form {
+    display: flex;
+    gap: 10px;
+}
+.search-input {
+    flex: 1;
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    outline: none;
+}
+.search-input:focus { border-color: #aaa; }
+.search-btn {
+    background-color: #D32F2F;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    white-space: nowrap;
+}
+.search-btn:hover { background-color: #b71c1c; }
+
+
+/* 次分類選單 (Sub Category Nav) */
+.subcategory-nav {
+    margin-bottom: 30px;
+    margin-top: -10px;
+}
+.subcat-list {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    padding: 0; margin: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 5px;
+}
+.subcat-link {
+    display: block;
+    text-decoration: none;
+    font-size: 1.05rem;
+    color: #666;
+    padding-bottom: 10px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+.subcat-link:hover { color: #333; }
+.subcat-link.active {
+    color: #D32F2F;
+    border-bottom-color: #D32F2F;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   2. 產品列表頁 (Product List) 專屬區塊
+   ========================================= */
+
+/* --- Category Section (分類區塊) --- */
+.category-section {
+    padding-bottom: 0px;
+    /* border-bottom: 1px solid #eee; */
+    margin-bottom: 20px;
+}
+.category-section:last-child { border-bottom: none; }
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+.cat-title { font-size: 1.5rem; color: #333; font-weight: 700; margin: 0; }
+.btn-see-more {
+    color: #D32F2F; text-decoration: none; font-size: 0.95rem; font-weight: 600;
+    display: flex; align-items: center; gap: 5px; transition: transform 0.3s;
+}
+.btn-see-more:hover { transform: translateX(5px); }
+
+/* .product-grid base 已定義在 modules/products.css */
+
+/* --- OEM & Cooperation (合作諮詢區塊) --- */
+.oem-section {
+    background-color: #EBF8FF;
+    padding-top: 50px;
+    padding-bottom: 80px;
+    position: relative;
+    margin-top: 0;
+}
+.wave-top-decoration {
+    position: absolute; top: 0; left: 0; width: 100%; line-height: 0; overflow: hidden;
+}
+.wave-top-decoration svg { display: block; width: 100%; height: 30px; }
+.text-blue { color: #10669E; }
+.deco-dots-blue { color: #10669E; font-size: 12px; letter-spacing: 6px; margin-bottom: 30px; }
+.oem-intro { max-width: 800px; margin: 0 auto 50px auto; color: #555; line-height: 1.8; }
+
+.oem-services-grid {
+    display: grid; grid-template-columns: 1fr; gap: 30px; max-width: 400px; margin: 0 auto 50px auto;
+}
+.service-item { text-align: center; }
+.service-img {
+    width: 100%; border-radius: 15px; overflow: hidden; margin-bottom: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.service-img img { width: 100%; height: auto; display: block; transition: transform 0.5s ease; }
+.service-item:hover .service-img img { transform: scale(1.05); }
+.service-title { font-size: 1.1rem; color: #333; font-weight: 700; }
+
+.oem-cta p { color: #444; margin-bottom: 30px; font-weight: 500; }
+.oem-actions { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.oem-section .btn-action {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: 700;
+    transition: all 0.3s; min-width: 180px; width: 100%;
+}
+.btn-red { background-color: #E74C3C; color: #fff; box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3); }
+.btn-red:hover { background-color: #c0392b; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(231, 76, 60, 0.4); }
+.btn-blue { background-color: #10669E; color: #fff; box-shadow: 0 4px 10px rgba(16, 102, 158, 0.3); }
+.btn-blue:hover { background-color: #0d5280; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(16, 102, 158, 0.4); }
+
+/* --- Peripheral Products (小夥伴周邊) --- */
+.peripheral-section { background-color: #FFF9E5; padding: 60px 0 80px 0; margin-top: 0; }
+.deco-dots-red { color: #E74C3C; font-size: 12px; letter-spacing: 6px; margin-bottom: 30px; }
+.product-grid.peripheral-grid { grid-template-columns: repeat(2, 1fr); }
+.peripheral-actions { margin-top: 50px; }
+.btn-buy-online {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background-color: #F1A21F; color: #fff; padding: 12px 40px; border-radius: 50px;
+    text-decoration: none; font-weight: 700; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(241, 162, 31, 0.3); transition: all 0.3s ease;
+}
+.btn-buy-online:hover { background-color: #e09618; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(241, 162, 31, 0.4); }
+
+
+/* =========================================
+   3. 產品詳細頁 (Product Detail) 專屬區塊
+   ========================================= */
+.product-detail-section { padding-bottom: 60px; }
+
+/* .breadcrumb-nav 已移至 core.css 統一管理 */
+
+/* --- 商品左圖右文佈局 --- */
+.product-hero-layout { display: flex; flex-direction: column; gap: 40px; }
+.product-gallery { width: 100%; }
+
+/* 主圖 hover zoom 提示 */
+.main-image {
+    position: relative;
+    cursor: zoom-in;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.main-image::after {
+    content: '';
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3Cline x1='11' y1='8' x2='11' y2='14'/%3E%3Cline x1='8' y1='11' x2='14' y2='11'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.main-image:hover::after {
+    opacity: 1;
+}
+
+.main-image img { width: 100%; border-radius: 8px; background-color: #fcfcfc; border: 1px solid #eee; display: block; }
+
+.thumbnail-list { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 15px; }
+.thumbnail-list img {
+    width: 70px; height: 70px; object-fit: contain; border: 2px solid transparent;
+    border-radius: 4px; cursor: pointer; transition: border-color 0.2s; background-color: #fcfcfc;
+}
+.thumbnail-list img.active, .thumbnail-list img:hover { border-color: #D32F2F; }
+.nav-arrow { background: none; border: none; font-size: 1.2rem; color: #666; cursor: pointer; padding: 5px; }
+
+/* 右側資訊區 */
+.product-info-panel { width: 100%; }
+.product-title { font-size: 1.6rem; color: #333; margin: 0 0 5px 0; line-height: 1.3; }
+.tag-new-text { color: #D32F2F; font-weight: bold; margin-right: 5px; }
+.product-model { color: #888; font-size: 0.95rem; margin-bottom: 15px; }
+.product-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 25px; }
+.age-text { font-size: 0.9rem; color: #666; margin-left: 5px; }
+.product-features { color: #555; line-height: 1.8; margin-bottom: 25px; padding-left: 20px; }
+
+.product-price-block { display: flex; align-items: baseline; gap: 15px; margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px solid #eee; }
+.price-current { font-size: 1.5rem; font-weight: bold; color: #D32F2F; }
+.price-origin { font-size: 1.1rem; color: #999; text-decoration: line-through; }
+
+.product-variants { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+.variant-btn { background-color: #fff; border: 1px solid #ccc; color: #555; padding: 8px 18px; border-radius: 4px; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; }
+.variant-btn.active, .variant-btn:hover { border-color: #D32F2F; color: #D32F2F; font-weight: bold; }
+
+.product-actions { margin-bottom: 30px; }
+.btn-add-to-cart {
+    width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px;
+    background-color: var(--orange-color, #FB673E); color: #fff; border: none; padding: 15px 30px; border-radius: 8px;
+    font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: background-color 0.3s;
+}
+.btn-add-to-cart:hover { background-color: #e8552e; }
+
+.contact-box { background-color: #f7f7f7; padding: 20px; border-radius: 8px; font-size: 0.9rem; color: #555; line-height: 1.7; }
+.contact-box p { margin: 0 0 10px 0; }
+.contact-box p:last-child { margin-bottom: 0; }
+.contact-link { color: #D32F2F; text-decoration: underline; }
+
+/* --- 分隔線與下半部內容區塊 --- */
+.section-divider { border: 0; height: 1px; background-color: #eee; margin: 50px 0; }
+.product-marketing-content { text-align: center; max-width: 800px; margin: 0 auto; }
+.marketing-text { font-size: 1.1rem; color: #444; line-height: 1.8; margin-bottom: 30px; }
+.marketing-image img { max-width: 100%; height: auto; border-radius: 8px; }
+
+/* 產品資訊圖片區 */
+.product-info-images {
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+.product-info-images img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.product-specs-layout { max-width: 900px; margin: 0 auto; color: #444; }
+.specs-row { display: flex; flex-direction: column; gap: 30px; margin-bottom: 40px; }
+.specs-title { font-size: 1.2rem; font-weight: bold; color: #333; margin-bottom: 15px; }
+.specs-list { list-style: none; padding: 0; margin: 0; line-height: 1.8; }
+.specs-list li { margin-bottom: 5px; }
+.notices-section { background-color: #fff; }
+.notices-list { padding-left: 20px; line-height: 1.8; color: #555; }
+.notices-list li { margin-bottom: 5px; }
+
+
+/* =========================================
+   Lightbox (產品圖片放大)
+   ========================================= */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.lightbox.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lightbox__img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.lightbox__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2.5rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 5px 12px;
+    transition: opacity 0.2s;
+}
+
+.lightbox__close:hover {
+    opacity: 0.7;
+}
+
+/* Lightbox 左右箭頭 */
+.lightbox__prev,
+.lightbox__next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: #fff;
+    font-size: 1.8rem;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.2s;
+    z-index: 1;
+}
+
+.lightbox__prev { left: 12px; }
+.lightbox__next { right: 12px; }
+
+.lightbox__prev:hover,
+.lightbox__next:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+@media (min-width: 768px) {
+    .lightbox__prev,
+    .lightbox__next {
+        font-size: 2.2rem;
+        padding: 16px 22px;
+    }
+    .lightbox__prev { left: 24px; }
+    .lightbox__next { right: 24px; }
+}
+
+
+/* =========================================
+   4. RWD 統一調整 — Mobile-First 遞增
+   ========================================= */
+
+/* --- 768px+ (平板) --- */
+@media (min-width: 768px) {
+    /* 產品詳細頁 */
+    .btn-add-to-cart { width: auto; min-width: 250px; }
+    .specs-row { flex-direction: row; gap: 80px; }
+
+    /* 次分類 */
+    .subcat-list { gap: 35px; flex-wrap: wrap; overflow-x: visible; white-space: normal; }
+
+    /* 合作諮詢區塊 (OEM) */
+    .oem-services-grid { grid-template-columns: repeat(3, 1fr); max-width: 1000px; }
+    .wave-top-decoration svg { height: 60px; }
+    .oem-section { padding-top: 80px; }
+    .oem-section .btn-action { width: auto; }
+}
+
+/* --- 992px+ (桌面) --- */
+@media (min-width: 992px) {
+
+
+    .filter-container { flex-direction: row; justify-content: space-between; }
+    .filter-search { width: auto; min-width: 300px; }
+    .filter-list { width: auto; justify-content: flex-start; gap: 40px; }
+
+    /* 產品列表頁 Grid */
+    .product-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .product-grid.peripheral-grid { grid-template-columns: repeat(4, 1fr); }
+
+    /* 產品詳細頁主區塊左右並排 */
+    .product-hero-layout { flex-direction: row; gap: 60px; align-items: flex-start; }
+    .product-gallery {
+        flex: 1;
+        position: sticky; /* 讓圖片區在往下捲動時能有簡單的黏性效果 */
+        top: 120px;
+    }
+    .product-info-panel { flex: 1; }
+}
+
+/* --- 1200px+ (大螢幕) --- */
+@media (min-width: 1200px) {
+    /* 產品列表頁 5 欄 */
+    .product-grid { grid-template-columns: repeat(5, 1fr); gap: 20px; }
+}
+
+/* .sticky-top 1920px+ 已移至 core.css */

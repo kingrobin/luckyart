@@ -1,0 +1,601 @@
+/* =========================================
+   Page: News (文章列表頁 & 文章詳細頁共用樣式)
+   採用 Mobile-First 撰寫邏輯
+   ========================================= */
+@import url("core.css");
+
+
+/* =========================================
+   1. 共用區塊：Filter Bar (次導覽列)
+   ========================================= */
+.news-filter-bar {
+    background-color: #f9f9f9;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* .sticky-top 已移至 core.css */
+
+.filter-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.filter-nav {
+    width: 100%;
+    min-width: 0;
+}
+
+.filter-list {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+    width: 100%;
+    padding-bottom: 5px;
+    -webkit-overflow-scrolling: touch;
+}
+.filter-list::-webkit-scrollbar { display: none; }
+
+.filter-link {
+    text-decoration: none;
+    color: #555;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    padding: 5px 0;
+    display: block;
+    border-bottom: 2px solid transparent;
+}
+.filter-link:hover,
+.filter-link.active {
+    color: #D32F2F;
+    font-weight: 800;
+    border-bottom: 3px solid #D32F2F;
+}
+
+
+/* =========================================
+   2. News Section (各分類區塊)
+   ========================================= */
+.news-section {
+    padding: 30px 0 10px;
+}
+
+/* --- Section Header: 標題 + 看更多 --- */
+.news-section__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.news-section__title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.news-section__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    color: var(--primary-color, #D93724);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: opacity 0.3s;
+}
+.news-section__more:hover {
+    opacity: 0.7;
+}
+.news-section__more svg {
+    flex-shrink: 0;
+    transition: transform 0.3s;
+}
+.news-section__more:hover svg {
+    transform: translateX(3px);
+}
+
+.news-section__count {
+    color: #888;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   3. News Grid (卡片網格)
+   ========================================= */
+.news-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   4. News Card (文章卡片)
+   ========================================= */
+.news-card {
+    transition: transform 0.3s ease;
+}
+.news-card:hover {
+    transform: translateY(-3px);
+}
+
+/* 卡片圖片 */
+.news-card__image {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 10px;
+}
+.news-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.news-card:hover .news-card__image img {
+    transform: scale(1.05);
+}
+
+/* 卡片內容區 */
+.news-card__body {
+    padding: 12px 0 0;
+}
+
+/* Meta：作者 | 日期 */
+.news-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    color: #888;
+}
+.news-card__author {
+    font-weight: 600;
+    color: #666;
+}
+.news-card__meta .news-card__author::after {
+    content: "|";
+    margin-left: 8px;
+    color: #ccc;
+}
+
+/* 標題 */
+.news-card__title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.6;
+    margin: 0 0 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* 繼續閱讀按鈕 */
+.news-card__readmore {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 16px;
+    border: 1.5px solid var(--primary-color, #D93724);
+    border-radius: 20px;
+    color: var(--primary-color, #D93724);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+}
+.news-card__readmore:hover {
+    background: var(--primary-color, #D93724);
+    color: #fff;
+}
+.news-card__readmore svg {
+    flex-shrink: 0;
+    transition: transform 0.3s;
+}
+.news-card__readmore:hover svg {
+    transform: translateX(2px);
+}
+
+
+/* =========================================
+   RWD: 576px+ (大手機 / 橫向)
+   ========================================= */
+@media (min-width: 576px) {
+
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+
+/* =========================================
+   RWD: 768px+ (平板)
+   ========================================= */
+@media (min-width: 768px) {
+
+    .news-section {
+        padding: 40px 0 15px;
+    }
+
+    .news-section__title {
+        font-size: 1.5rem;
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .filter-list {
+        justify-content: center;
+        gap: 40px;
+        overflow-x: visible;
+    }
+
+    /* --- Article Detail 768px+ --- */
+    .article-header__title {
+        font-size: 1.8rem;
+    }
+
+    .article-media-row {
+        flex-direction: row;
+        gap: 25px;
+        align-items: flex-start;
+    }
+    .article-media-row__image {
+        width: 45%;
+    }
+    .article-media-row__text {
+        flex: 1;
+    }
+    .article-media-row--reverse {
+        flex-direction: row-reverse;
+    }
+}
+
+
+/* =========================================
+   RWD: 992px+ (桌面)
+   ========================================= */
+@media (min-width: 992px) {
+
+    .news-section {
+        padding: 30px 0 0 0;
+    }
+
+    .news-section__header {
+        padding-bottom: 18px;
+        margin-bottom: 25px;
+    }
+
+    .news-section__title {
+        font-size: 1.6rem;
+    }
+
+    .news-card__body {
+        padding: 18px;
+    }
+
+    .news-card__title {
+        font-size: 1rem;
+    }
+}
+
+
+/* =========================================
+   5. Article Detail (文章詳細頁)
+   ========================================= */
+.article-container {
+    max-width: 800px;
+}
+
+/* --- 文章標題 & Meta --- */
+.article-header {
+    padding: 30px 0 20px;
+}
+.article-header__title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #2c3e50;
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+.article-header__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #888;
+}
+.article-header__author {
+    font-weight: 600;
+    color: #666;
+}
+.article-header__author::after {
+    content: "|";
+    margin-left: 8px;
+    color: #ccc;
+}
+
+/* --- 主視覺圖 --- */
+.article-hero {
+    margin: 0 0 30px;
+}
+.article-hero img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+}
+
+
+/* =========================================
+   6. Article Content — 編輯器 Prose 樣式
+   只在 .article-content 內生效
+   ========================================= */
+.article-content {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: #444;
+    word-break: break-word;
+}
+
+/* 標題 */
+.article-content h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #10669E;
+    margin: 40px 0 18px;
+    line-height: 1.5;
+}
+.article-content h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #10669E;
+    margin: 30px 0 12px;
+    line-height: 1.5;
+}
+.article-content h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #333;
+    margin: 25px 0 10px;
+}
+
+/* 段落 */
+.article-content p {
+    margin: 0 0 16px;
+}
+
+/* 粗體標籤 */
+.article-content strong {
+    color: #333;
+    font-weight: 700;
+}
+
+/* 連結 */
+.article-content a {
+    color: #10669E;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.article-content a:hover {
+    color: var(--primary-color, #D93724);
+}
+
+/* 清單 */
+.article-content ul,
+.article-content ol {
+    margin: 0 0 16px;
+    padding-left: 1.5em;
+}
+.article-content li {
+    margin-bottom: 6px;
+}
+.article-content ul li {
+    list-style-type: disc;
+}
+.article-content ol li {
+    list-style-type: decimal;
+}
+
+/* 圖片 */
+.article-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    margin: 20px 0;
+}
+
+/* 引用區塊 */
+.article-content blockquote {
+    border-left: 4px solid #10669E;
+    margin: 20px 0;
+    padding: 12px 20px;
+    background: #f4f8fb;
+    border-radius: 0 8px 8px 0;
+    color: #555;
+}
+.article-content blockquote p {
+    margin: 0;
+}
+
+/* 表格 */
+.article-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.95rem;
+}
+.article-content th,
+.article-content td {
+    border: 1px solid #ddd;
+    padding: 10px 12px;
+    text-align: left;
+}
+.article-content th {
+    background: #f4f8fb;
+    font-weight: 700;
+    color: #333;
+}
+
+/* 分隔線 */
+.article-content hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 30px 0;
+}
+
+/* --- 圖文並排列（zigzag 佈局） --- */
+.article-media-row {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 25px 0;
+    padding: 20px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+.article-media-row__image {
+    flex-shrink: 0;
+}
+.article-media-row__image img {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+    margin: 0;
+}
+.article-media-row__text h3 {
+    margin-top: 0;
+}
+
+
+/* =========================================
+   7. Related Products (相關產品推薦)
+   ========================================= */
+.related-products {
+    background: #FFF9DA;
+    padding: 50px 0 60px;
+    margin-top: 40px;
+}
+
+.related-products__title {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary-color, #D93724);
+    margin: 0 0 8px;
+}
+.related-products__subtitle {
+    text-align: center;
+    font-size: 0.95rem;
+    color: #666;
+    margin: 0 0 30px;
+}
+
+.related-products__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.related-products__card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px 25px;
+}
+.related-products__card-image {
+    flex-shrink: 0;
+    width: 130px; height: 130px;
+}
+.related-products__card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.related-products__card-body {
+    flex: 1;
+    min-width: 0;
+}
+.related-products__card-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #333;
+    margin: 0 0 8px;
+}
+.related-products__card-desc {
+    font-size: 0.9rem;
+    color: #777;
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
+.related-products__card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #F1A21F;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 10px 30px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+.related-products__card-btn:hover {
+    background: #d88f1a;
+}
+.related-products__card-btn svg {
+    width: 16px; height: 16px;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   RWD: 576px+ (大手機 / 橫向)
+   ========================================= */
+@media (min-width: 576px) {
+
+    .related-products__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================================
+   RWD: 1200px+ (大桌面)
+   ========================================= */
+@media (min-width: 1200px) {
+
+    .news-grid {
+        gap: 30px;
+    }
+}
+
+
+/* =========================================
+   RWD: 1920px+ (超大螢幕)
+   ========================================= */
+/* .sticky-top 1920px+ 已移至 core.css */

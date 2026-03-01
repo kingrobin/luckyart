@@ -1,0 +1,262 @@
+/* =========================================
+   Chat Panel Module (線上客服浮動面板)
+   可重複使用：任何頁面只需 @import 此檔 + 貼入 HTML 即可
+   ========================================= */
+
+/* --- Floating Chat Button (浮動按鈕) --- */
+.floating-chat-btn {
+    position: fixed;
+    bottom: calc(105px + var(--footer-push));
+    right: 10px;
+    z-index: 9998;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    border: none;
+    background: none;
+    padding: 0;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.floating-chat-btn__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.floating-chat-btn:hover .floating-chat-btn__icon {
+    transform: translateY(-3px);
+    background-color: #b71c1c;
+}
+
+.floating-chat-btn__icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.chat-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-color);
+    font-family: Arial, sans-serif;
+}
+
+/* --- Button Icon Toggle (圖示切換) --- */
+.floating-chat-btn__icon--close {
+    display: none;
+}
+
+.floating-chat-btn.is-active .floating-chat-btn__icon--chat {
+    display: none;
+}
+
+.floating-chat-btn.is-active .floating-chat-btn__icon--close {
+    display: flex;
+}
+
+.floating-chat-btn.is-active .chat-label {
+    display: none;
+}
+
+
+/* --- Overlay (手機版遮罩) --- */
+.chat-panel-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9997;
+    background-color: rgba(89, 134, 154, 0.7); /* #59869A 70% */
+}
+
+.chat-panel-overlay.is-active {
+    display: block;
+}
+
+/* 桌面版不顯示 overlay */
+@media (min-width: 768px) {
+    .chat-panel-overlay.is-active {
+        display: none;
+    }
+}
+
+/* =========================================
+   Chat Panel (浮動面板)
+   設計稿：全白底、無 header bar、QR 並排
+   ========================================= */
+.chat-panel {
+    position: fixed;
+    bottom: calc(160px + var(--footer-push));
+    right: 10px;
+    z-index: 9999;
+
+    width: calc(100vw - 20px);
+    max-width: 400px;
+    max-height: 80vh;
+
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    overflow: hidden;
+
+    /* 隱藏狀態 */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    transform-origin: bottom right;
+    transition: visibility 0.3s, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.chat-panel.is-active {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* --- Panel Body (全白底，無 header) --- */
+.chat-panel__body {
+    padding: 30px 24px;
+    overflow-y: auto;
+    max-height: 80vh;
+    text-align: center;
+}
+
+/* 標題：線上客服 */
+.chat-panel__title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin: 0 0 20px;
+}
+
+/* 副標：真人客服時間 */
+.chat-panel__subtitle {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0 0 8px;
+}
+
+/* 日期：周一至周五（醒目藍綠色） */
+.chat-panel__hours-day {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #10669E;
+    margin: 0 0 4px;
+}
+
+/* 時段 */
+.chat-panel__hours-time {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #10669E;
+    margin: 0 0 28px;
+}
+
+/* --- QR Channels 並排 --- */
+.chat-panel__channels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.chat-panel__channel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 品牌 Icon（圓形） */
+.chat-panel__brand-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-panel__brand-icon svg {
+    width: 34px;
+    height: 34px;
+}
+
+.chat-panel__brand-icon--line {
+    background-color: #06C755;
+}
+
+.chat-panel__brand-icon--messenger {
+    background-color: #0084FF;
+}
+
+/* 頻道文字 */
+.chat-panel__channel-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* QR Code 圖片 */
+.chat-panel__qr img {
+    width: 110px;
+    height: 110px;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   Desktop Breakpoint (768px+)
+   ========================================= */
+@media (min-width: 768px) {
+    .floating-chat-btn {
+        bottom: calc(115px + var(--footer-push));
+        right: 30px;
+    }
+
+    .floating-chat-btn__icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .floating-chat-btn__icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .chat-panel {
+        bottom: calc(180px + var(--footer-push));
+        right: 30px;
+        width: 400px;
+    }
+
+    .chat-panel__body {
+        padding: 36px 30px;
+    }
+
+    .chat-panel__brand-icon {
+        width: 70px;
+        height: 70px;
+    }
+
+    .chat-panel__brand-icon svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    .chat-panel__qr img {
+        width: 130px;
+        height: 130px;
+    }
+}

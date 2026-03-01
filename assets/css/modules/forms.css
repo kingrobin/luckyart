@@ -1,0 +1,380 @@
+/* =========================================
+   Module: Forms (全站通用表單樣式) — Mobile-First
+   ========================================= */
+
+/* 表單容器 */
+.form-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* 表單群組 (手機版預設：垂直排列) */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* 靠上對齊 (給 Textarea 或 Radio 群組用) */
+.form-group.align-top {
+    align-items: flex-start;
+}
+
+/* 標籤 (Label) — 手機版滿版 */
+.form-label {
+    width: 100%;
+    font-weight: 700;
+    color: #444;
+    margin-bottom: 8px;
+    text-align: left;
+    font-size: 1rem;
+}
+
+.form-intro {
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+.form-notice { margin-bottom: 20px; }
+
+/* 輸入框容器 */
+.form-input-wrap {
+    flex: auto;
+    width: 100%;
+    position: relative;
+}
+
+/* 通用輸入框 */
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: #333;
+    background-color: #fff;
+    font-family: inherit;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    appearance: none;
+    height: 45px; /* 手機版較高，方便觸控 */
+}
+
+textarea.form-control {
+    height: auto; /* textarea 維持自動高度 */
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #10669E;
+    box-shadow: 0 0 0 3px rgba(16, 102, 158, 0.1);
+}
+
+/* 必填星號顏色 */
+.form-label::after {
+    content: attr(data-required);
+    color: #d32f2f;
+    margin-left: 3px;
+}
+
+/* 錯誤狀態 — 設計稿規格 */
+.form-control.is-invalid {
+    background: #FFEBEB;
+    border: 1px solid #FF8D93;
+    border-radius: 5px;
+}
+
+.form-control.is-invalid:focus {
+    border-color: #FF8D93;
+    box-shadow: 0 0 0 3px rgba(255, 141, 147, 0.15);
+}
+
+.error-msg {
+    color: #d32f2f;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: none;       /* 預設隱藏，JS 驗證失敗時才顯示 */
+}
+
+.error-msg.is-visible {
+    display: block;
+}
+
+/* --- Radio Button (單選圓鈕) --- */
+.radio-group {
+    display: flex;
+    flex-direction: column; /* 手機版垂直排列，避免手指點錯 */
+    gap: 12px;
+    padding-top: 5px;
+    align-items: flex-start;
+}
+
+.custom-radio {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #555;
+    user-select: none;
+}
+
+.custom-radio input {
+    display: none;
+}
+
+.radio-mark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    margin-right: 8px;
+    position: relative;
+    transition: all 0.2s;
+    background-color: #fff;
+}
+
+/* 選中狀態 */
+.custom-radio input:checked + .radio-mark {
+    border-color: #10669E;
+}
+
+.custom-radio input:checked + .radio-mark::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px; height: 10px;
+    background-color: #10669E;
+    border-radius: 50%;
+}
+
+.radio-note {
+    display: block;
+    font-size: 0.85rem;
+    color: #888;
+    margin-top: 5px;
+    width: 100%;
+}
+
+/* --- 特殊佈局：雙欄表單 (手機版堆疊) --- */
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 0;
+}
+.form-row .form-group {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* 送出按鈕容器 */
+.form-actions {
+    text-align: center;
+}
+
+/* 日曆 icon */
+.input-with-icon {
+    position: relative;
+}
+.input-with-icon .form-control {
+    padding-right: 40px;
+}
+.input-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #10669E;
+    pointer-events: none;
+}
+
+/* =========================================
+   Form Success Modal (表單成功彈窗)
+   設計稿尺寸：380 x 470
+   ========================================= */
+
+/* Overlay 遮罩 */
+.form-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background-color: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+}
+
+.form-modal-overlay.is-active {
+    display: flex;
+}
+
+/* Modal 主體 */
+.form-modal {
+    position: relative;
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    height: auto;
+    max-height: 90vh;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: modalSlideUp 0.3s ease;
+}
+
+@keyframes modalSlideUp {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 關閉按鈕 (右上紅色圓形) */
+.form-modal__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    width: 32px;
+    height: 32px;
+    background-color: var(--primary-color);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.form-modal__close:hover {
+    background-color: #b71c1c;
+}
+
+/* 內容區 */
+.form-modal__body {
+    padding: 36px 28px 24px;
+    text-align: center;
+}
+
+/* 吉祥物圖片 */
+.form-modal__mascot {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: #EAF4FB;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-modal__mascot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* 標題 */
+.form-modal__title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin: 0 0 16px;
+}
+
+/* 內文 */
+.form-modal__text {
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    margin: 0 0 4px;
+    line-height: 1.6;
+}
+
+/* Email */
+.form-modal__email {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #E08A56;
+    margin: 0 0 12px;
+    word-break: break-all;
+}
+
+/* 電話 */
+.form-modal__phone {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* OK 按鈕 */
+.form-modal__ok {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    letter-spacing: 2px;
+}
+
+.form-modal__ok:hover {
+    background-color: #b71c1c;
+}
+
+
+/* =========================================
+   Forms Desktop (768px 以上)
+   ========================================= */
+@media (min-width: 768px) {
+
+    /* 表單群組恢復水平排列 */
+    .form-group {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    /* Label 恢復固定寬度 */
+    .form-label {
+        flex: 0 0 100px;
+        width: auto;
+        margin-right: 20px;
+        margin-bottom: 0;
+        padding-top: 5px;
+    }
+
+    /* 輸入框容器 */
+    .form-input-wrap {
+        flex: 1;
+    }
+
+    /* 輸入框高度恢復自動 */
+    .form-control {
+        height: auto;
+    }
+
+    /* Radio 恢復水平排列 */
+    .radio-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 15px;
+        align-items: center;
+    }
+
+    /* 雙欄恢復水平排列 */
+    .form-row {
+        flex-direction: row;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+    .form-row .form-group {
+        flex: 1;
+        margin-bottom: 0;
+    }
+}

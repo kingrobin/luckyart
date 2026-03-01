@@ -1,0 +1,253 @@
+/* =========================================
+   Footer Styles (頁尾樣式) — Mobile-First
+   ========================================= */
+
+/* --- 1. 波浪分隔線 --- */
+.footer-wave {
+    width: 100%;
+    height: 50px;
+    background-color: transparent;
+    margin-top: -50px;          /* 往上拉，蓋進上方 section */
+    position: relative;
+    z-index: 2;                 /* 確保在上方 section 之上 */
+    overflow: hidden;
+    line-height: 0;
+}
+
+.footer-wave svg {
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 100%;
+}
+
+.footer-wave path {
+    fill: #ffffff;
+}
+
+/* --- 2. Footer 本體佈局 --- */
+.site-footer {
+    background-color: #ffffff;
+    padding: 20px 0 80px 0; /* 手機版底部多留空間給裝飾圖 */
+    position: relative;
+    overflow: hidden;
+}
+
+.site-footer .container {
+    margin-bottom: 70px; /* 手機版容器底部留空 */
+}
+
+.footer-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- 3. 中間核心內容 --- */
+.footer-content-center {
+    text-align: center;
+    z-index: 10;
+    max-width: 600px;
+    width: 100%;
+}
+
+.footer-logo {
+    display: block;
+    margin-bottom: -20px;
+}
+
+.footer-logo img {
+    height: 95px; /* 手機版較大 Logo，方便辨識 */
+    width: auto;
+    display: inline-block;
+}
+
+.footer-phone {
+    display: block;
+    font-size: 2.3em; /* 手機版字體 */
+    color: #C6252D;
+    text-decoration: none;
+    margin-bottom: -10px;
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+    transition: color 0.3s;
+}
+
+.footer-phone:hover { color: #d32f2f; }
+
+.footer-address {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.footer-copyright {
+    font-size: 13px;
+    color: #999;
+    margin-top: 20px;
+}
+
+/* --- 社群按鈕 --- */
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    gap: 10px; /* 手機版較窄 */
+    margin-bottom: 20px;
+}
+
+.social-btn {
+    width: 50px;  /* 手機版較大觸控區 */
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.social-btn svg { width: 22px; height: 22px; }
+
+/* 品牌色 */
+.btn-cart { background-color: #f39c12; }
+.btn-fb   { background-color: #1877f2; }
+.btn-line { background-color: #00c300; }
+.btn-ig   { background-color: #e4405f; }
+
+/* --- 4. 左右裝飾圖 (絕對定位) --- */
+.footer-deco-left,
+.footer-deco-right {
+    position: absolute;
+    display: block;
+    bottom: 0;
+    z-index: 0;
+}
+
+.footer-deco-left {
+    left: -20px; /* 手機版往左藏，製造層次感 */
+}
+
+.footer-deco-right {
+    right: -120px; /* 手機版往右藏 */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.footer-deco-left img {
+    max-height: 170px; /* 手機版縮小 */
+    width: auto;
+}
+
+.footer-deco-right img {
+    max-height: 160px; /* 手機版縮小 */
+    width: auto;
+}
+
+/* --- 5. Go Top 按鈕 --- */
+.btn-go-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #c0392b;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+    position: relative;
+    z-index: 5;
+    margin-right: 20px;
+    margin-bottom: 5px;
+}
+
+.btn-go-top:hover { opacity: 0.8; }
+
+.btn-go-top .svg-icon {
+    background: #c0392b;
+    color: white;
+    border-radius: 50%;
+    width: 35px;  /* 手機版稍小 */
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+    box-shadow: 0 4px 10px rgba(192, 57, 43, 0.3);
+}
+
+/* =========================================
+   Footer Desktop (992px 以上)
+   ========================================= */
+@media (min-width: 992px) {
+
+    .site-footer {
+        padding-bottom: 60px;
+    }
+
+    .site-footer .container {
+        margin-bottom: 0;
+    }
+
+    .footer-logo {
+        margin-bottom: 0;
+    }
+
+    .footer-logo img {
+        height: 95px; /* 桌面版較小 Logo */
+    }
+
+    .footer-phone {
+        font-size: 2.32rem;
+    }
+
+    .footer-socials {
+        gap: 15px;
+    }
+
+    .social-btn {
+        width: 42px;
+        height: 42px;
+    }
+
+    .footer-deco-left,
+    .footer-deco-right {
+        bottom: -10px;
+        z-index: auto;
+    }
+
+    .footer-deco-left {
+        left: 0;
+    }
+
+    .footer-deco-right {
+        right: 0;
+        display: block;
+    }
+
+    .footer-deco-left img {
+        max-height: 360px;
+    }
+
+    .footer-deco-right img {
+        max-height: 300px;
+    }
+
+    .btn-go-top {
+        position: static;
+        z-index: auto;
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+
+    .btn-go-top .svg-icon {
+        width: 40px;
+        height: 40px;
+    }
+}

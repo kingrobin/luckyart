@@ -1,0 +1,655 @@
+/* =========================================
+   1. Brand-specific Variables (品牌頁額外變數)
+   核心樣式由 core.css 提供（在 brand.html 中引入）
+   ========================================= */
+@import url("modules/products.css");
+
+:root {
+    --blue-color: #10669E;    /* 品牌藍 */
+    --green-color: #2ECC71;   /* 品牌綠 */
+}
+
+/* 標題群組 shrink-wrap（讓裝飾線寬度 = 標題文字寬度） */
+.history-header { width: fit-content; margin-left: auto; margin-right: auto; }
+
+/* =========================================
+   2. Brand Hero Section (品牌主視覺)
+   ========================================= */
+.brand-hero {
+    position: relative;
+    padding: 20px 0 80px 0;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+/* --- 手機版佈局：垂直排列 --- */
+.hero-inner {
+    display: flex;
+    flex-direction: column-reverse; /* 圖片在上，文字在下 */
+    align-items: center;
+    gap: 40px;
+    position: relative;
+}
+
+.hero-content {
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+}
+
+.sub-title {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.main-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--primary-color);
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.hero-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #444;
+    text-align: justify;
+    padding: 0 10px;
+}
+
+.hero-visual {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.visual-group {
+    position: relative;
+    width: 320px;
+    height: 320px;
+}
+
+.circle-big {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+.circle-big img, .circle-small img { width: 100%; height: 100%; object-fit: cover; }
+
+.circle-small {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 2;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.hero-wave-bottom {
+    position: absolute; bottom: 0; left: 0; width: 100%; line-height: 0; z-index: 1;
+}
+.hero-wave-bottom svg { width: 100%; height: 40px; fill: #FFF9E5; }
+
+/* =========================================
+   3. Global Layout Section (全球布局)
+   ========================================= */
+.brand-global {
+    padding: 60px 0 80px 0;
+    background-color: #FFF9E5;
+    overflow: hidden;
+}
+
+.global-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.global-content { width: 100%; text-align: center; }
+
+
+.global-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    text-align: left;
+    padding: 0 10px;
+}
+.global-desc p { margin-bottom: 5px; }
+
+.global-visual { width: 100%; display: flex; justify-content: center; }
+.global-map-img { width: 110%; max-width: 110%; height: auto; object-fit: contain; }
+
+
+
+/* =========================================
+   4. Factory Section (專業廠房)
+   ========================================= */
+.factory-section {
+    padding: 60px 0;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.factory-title {
+    color: var(--blue-color);
+    margin-bottom: 10px;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.factory-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto; 
+    gap: 30px;
+}
+
+.factory-main-img {
+    grid-row: 1; grid-column: 1; width: 85%; z-index: 1;
+}
+.factory-main-img img { width: 100%; height: auto; border-radius: 20px; display: block; }
+
+.factory-sub-img {
+    grid-row: 1; grid-column: 1; width: 55%;
+    align-self: end; justify-self: end;
+    z-index: 2; margin-bottom: -10px;
+}
+.factory-sub-img img {
+    width: 100%; height: auto; border-radius: 20px;
+    border: 4px solid #fff; box-shadow: 0 10px 20px rgba(0,0,0,0.15); display: block;
+}
+
+.factory-desc { padding: 0 10px; }
+.factory-desc p {
+    color: #555; font-size: 1rem; line-height: 1.8; text-align: justify; width: 70%; margin: 0 auto;
+}
+
+.factory-icon-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 20px; text-align: center; padding: 0 50px;
+}
+.factory-icon-item { display: flex; flex-direction: column; align-items: center; }
+
+.icon-wavy-circle {
+    width: 105px; height: 105px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center;
+    background-image: url('../img/icons/bg-wavy-circle.svg'); background-repeat: no-repeat; background-position: center; background-size: contain;
+}
+.icon-wavy-circle img { width: 55%; height: 55%; display: block; }
+.factory-icon-item h3 { font-size: 1.1rem; color: #333; margin-bottom: 8px; font-weight: 800; }
+.factory-icon-item span { font-size: 0.9rem; color: #666; line-height: 1.4; }
+
+
+/* =========================================
+   5. Advantages Section (我們的優勢)
+   ========================================= */
+.advantage-section {
+    padding: 60px 0;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.text-green { color: var(--green-color); }
+
+.advantage-grid { display: flex; flex-direction: column; gap: 30px; }
+
+.advantage-card {
+    display: flex; flex-direction: row; align-items: center; gap: 10px; text-align: left; padding: 0 10px; background-color: transparent;
+}
+
+.icon-blob-wrapper {
+    flex-shrink: 0; width: 100px; height: 100px; background-color: #ECF9E8; color: var(--green-color);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%;
+    animation: blob-bounce 6s ease-in-out infinite; 
+}
+@keyframes blob-bounce {
+    0%, 100% { border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%; }
+    50% { border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; }
+}
+.icon-blob-wrapper svg { width: 48px; height: 48px; }
+
+.card-content h3 { font-size: 1.25rem; color: #333; font-weight: 800; margin-bottom: 5px; }
+.card-content p { font-size: 1rem; color: #666; line-height: 1.6; margin: 0; text-align: justify; }
+
+
+/* =========================================
+   6. Production Section (生產設備)
+   ========================================= */
+.production-section {
+    padding: 60px 0; background-color: #E6F7FF; overflow: hidden;
+}
+.production-section .container { max-width: 95%; }
+.text-blue { color: #2c3e50; }
+
+.production-slider-wrapper { position: relative; width: 100%; padding: 0; }
+.production-track {
+    display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 20px;
+}
+.production-track::-webkit-scrollbar { display: none; }
+
+.production-card { min-width: 100%; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; }
+
+.prod-img-box {
+    width: 100%; aspect-ratio: 16/10; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 10px; background-color: #fff;
+}
+.prod-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.production-card:hover .prod-img-box img { transform: scale(1.05); }
+
+.prod-caption { font-size: 1rem; color: #444; font-weight: 500; text-align: center; }
+
+.production-slider-wrapper .slider-btn {
+    position: absolute; top: 40%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; background-color: #fff; border: 2px solid var(--blue-color); color: var(--blue-color); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: all 0.3s; box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.production-slider-wrapper .slider-btn:hover { background-color: var(--blue-color); color: #fff; }
+.prev-btn { left: 5px; } .next-btn { right: 5px; }
+
+.production-dots {
+    display: flex; justify-content: center; gap: 8px; margin-top: 20px;
+}
+.dot-drop {
+    width: 13px; height: 21px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: all 0.3s;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 21'%3E%3Cpath d='M11.6495 6.8525C11.6181 6.843 11.5842 6.836 11.5527 6.829L7.979 0.38C7.86 0.165 7.565 0.02 7.236 0.014L6.164 0C5.835-.005 5.537.132 5.411.344L1.66 6.695C1.626 6.702 1.595 6.709 1.561 6.716C.743 6.907.17 7.642.16 8.474L0 18.525C-.012 19.355.54 20.103 1.353 20.316C4.654 21.179 8.119 21.227 11.441 20.452C12.259 20.261 12.833 19.527 12.843 18.697L13 8.643C13.012 7.811 12.46 7.063 11.647 6.85Z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 21'%3E%3Cpath d='M11.6495 6.8525C11.6181 6.843 11.5842 6.836 11.5527 6.829L7.979 0.38C7.86 0.165 7.565 0.02 7.236 0.014L6.164 0C5.835-.005 5.537.132 5.411.344L1.66 6.695C1.626 6.702 1.595 6.709 1.561 6.716C.743 6.907.17 7.642.16 8.474L0 18.525C-.012 19.355.54 20.103 1.353 20.316C4.654 21.179 8.119 21.227 11.441 20.452C12.259 20.261 12.833 19.527 12.843 18.697L13 8.643C13.012 7.811 12.46 7.063 11.647 6.85Z'/%3E%3C/svg%3E");
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+.dot-drop.active { background-color: var(--blue-color, #10669E); transform: scale(1.2); }
+
+
+/* =========================================
+   7. Quality Assurance (國際品質認證)
+   ========================================= */
+.quality-assurance-section {
+    padding: 60px 0 80px 0; background-color: #EBF8FF; overflow: hidden;
+}
+.qa-intro { font-size: 1rem; color: #555; line-height: 1.8; margin-bottom: 30px; }
+
+.qa-box-wrapper { position: relative; margin-bottom: 50px; margin-top: 60px; }
+.qa-deco-mascot, .qa-deco-beaker { position: absolute; top: -60px; z-index: 2; width: 100px; }
+.qa-deco-mascot { left: 0; }
+.qa-deco-beaker { right: 0; width: 80px; }
+.qa-deco-mascot img, .qa-deco-beaker img { width: 100%; height: auto; }
+
+.qa-content-box {
+    background-color: #FFFBEA; border-radius: 20px; padding: 40px 20px 30px 20px; text-align: center;
+}
+
+.cert-slider-container { margin-bottom: 30px; position: relative; }
+.cert-track { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 10px; }
+.cert-track::-webkit-scrollbar { display: none; }
+.cert-item { min-width: 100%; scroll-snap-align: center; padding: 0 20px; display: flex; justify-content: center; }
+.cert-item img { width: 100%; max-width: 300px; height: auto; box-shadow: 0 5px 15px rgba(0,0,0,0.1); background: #fff; border: 1px solid #eee; }
+
+.qa-cert-text h3 { font-size: 1.1rem; color: #10669E; margin-bottom: 5px; line-height: 1.4; font-weight: bold; }
+
+.qa-icons-grid { display: flex; flex-direction: column; gap: 30px; }
+.qa-icon-item { display: flex; align-items: center; gap: 20px; text-align: left; }
+.qa-icon-img { flex-shrink: 0; width: 70px; display: flex; justify-content: center; }
+.qa-icon-img svg { width: 50px; height: 50px; color: #555; }
+.qa-icon-text h4 { font-size: 1rem; color: #333; margin-bottom: 5px; font-weight: bold; }
+.qa-icon-text p { font-size: 0.9rem; color: #666; line-height: 1.4; margin: 0; }
+
+
+/* =========================================
+   8. History Timeline (發展歷程)
+   ========================================= */
+.history-section {
+    background-color: #ffffff; padding: 60px 0; overflow: hidden;
+}
+.history-header { text-align: center; margin-bottom: 40px; }
+.history-header__title { font-size: 1.8rem; color: #444; font-weight: 800; margin-bottom: 10px; letter-spacing: 3px; }
+
+/* 主外框 */
+.history-timeline { position: relative; width: 100%; padding: 0 20px; }
+.history-timeline__wrapper { display: flex; flex-wrap: nowrap; align-items: stretch; }
+
+/* 單一卡片骨架 */
+.history-card {
+    flex-shrink: 0; height: 460px; display: flex; flex-direction: column; position: relative; z-index: 2; overflow: hidden;
+}
+.swiper-slide.history-card { width: 230px !important; }
+.swiper-slide.history-card--ending { width: 130px !important; height: auto; overflow: visible; justify-content: center; }
+
+/* 貫穿紅線 */
+.history-timeline__main-line {
+    position: absolute; top: 50%; left: 0; width: 100%; height: 10px; background-color: var(--primary-color, #D93724); transform: translateY(-50%); z-index: 1; border-radius: 5px;
+}
+
+/* 圖文不拉伸 */
+.history-card__image-box, .history-card__content {
+    flex: none; display: flex; flex-direction: column; padding: 5px 12px;
+}
+
+/* 連接點：絕對定位在紅線上 */
+.history-card__connector {
+    position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%);
+    display: flex; align-items: center; justify-content: center; z-index: 3; pointer-events: none;
+}
+
+/* ★ 上方卡片：圖+文都在紅線上方 */
+.history-card--top { justify-content: flex-end; }
+.history-card--top .history-card__image-box { order: 1; }
+.history-card--top .history-card__content { order: 2; }
+.history-card--top::after { content: ''; flex-shrink: 0; height: 230px; order: 9; }
+
+/* ★ 下方卡片：文+圖都在紅線下方 */
+.history-card--bottom { justify-content: flex-start; }
+.history-card--bottom::before { content: ''; flex-shrink: 0; height: 230px; order: 0; }
+.history-card--bottom .history-card__content { order: 1; }
+.history-card--bottom .history-card__image-box { order: 2; }
+
+/* 一般紅點（小） */
+.history-card__dot {
+    width: 18px; height: 18px; background-color: var(--primary-color, #D93724); border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 3px var(--primary-color, #D93724); position: relative; z-index: 2;
+}
+
+/* 年代圓點 + 年份文字（分離式：文字在上或下） */
+.history-card__decade {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font-size: 0.8rem; font-weight: 800; color: var(--primary-color, #D93724);
+    letter-spacing: 1px; white-space: nowrap;
+}
+.history-card__decade::after {
+    content: '';
+    width: 30px; height: 30px;
+    background-color: var(--primary-color, #D93724);
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(217, 55, 36, 0.3);
+    flex-shrink: 0;
+}
+/* --top: 年份在上、圓點在下 */
+.history-card--top .history-card__decade { flex-direction: column; }
+/* --bottom: 圓點在上、年份在下 */
+.history-card--bottom .history-card__decade { flex-direction: column-reverse; }
+/* 有 decade 時隱藏小紅點 */
+.history-card__decade + .history-card__dot { display: none; }
+
+/* 純年代佔位卡 */
+.history-card--spacer {
+    height: 460px; overflow: visible; justify-content: center; align-items: center;
+}
+.history-card--spacer::before, .history-card--spacer::after { display: none; }
+.history-card--spacer .history-card__connector { position: static; transform: none; }
+.history-card--spacer .history-card__decade { font-size: 0.85rem; }
+
+/* 結尾卡 */
+.history-card--ending::before, .history-card--ending::after { display: none; }
+
+/* 圖片與文字樣式 */
+.history-card__img {
+    width: 100%; max-height: 120px; border-radius: 12px; object-fit: cover; background-color: #f5f5f5; box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+.history-card__image-box--circle .history-card__img { border-radius: 50%; aspect-ratio: 1 / 1; max-height: 110px; width: 110px; margin: 0 auto; }
+.history-card__year { font-size: 1.3rem; color: var(--primary-color, #D93724); font-weight: 800; margin-bottom: 3px; }
+.history-card__subtitle { font-size: 1rem; color: #333; font-weight: 700; margin-bottom: 5px; }
+.history-card__desc { font-size: 0.85rem; color: #666; line-height: 1.5; }
+.history-timeline__ending-img { max-height: 120px; width: auto; }
+
+/* 底部連動捲動條 */
+.history-timeline__scrollbar {
+    position: relative; width: 200px; max-width: 80%; height: 8px; background-color: #f0f0f0; border-radius: 10px; margin: 40px auto 0 auto; cursor: pointer;
+}
+.history-timeline__scrollbar .swiper-scrollbar-drag {
+    background-color: var(--primary-color, #D93724); border-radius: 10px; cursor: grab; transition: background-color 0.3s;
+}
+.history-timeline__scrollbar .swiper-scrollbar-drag:active { cursor: grabbing; background-color: #b71c1c; }
+
+
+/* =========================================
+   9. About Workshop (創意工作坊)
+   ========================================= */
+.about-workshop {
+    position: relative; background-color: var(--bg-light-yellow, #FFFBEA); padding: 60px 0; overflow: hidden;
+}
+.about-workshop__container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+.about-workshop__header { text-align: center; margin-bottom: 40px; }
+.about-workshop__title { color: #333; margin-bottom: 15px;  color: var(--primary-color);}
+.about-workshop__subtitle { font-size: 1.4rem; color: #555; font-weight: 500; }
+
+.about-workshop__content { display: flex; flex-direction: column; align-items: center; gap: 40px; margin-bottom: 50px; }
+.about-workshop__image-box { width: 100%; max-width: 600px; }
+.about-workshop__photo { width: 100%; height: auto; border-radius: 20px; display: block; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+.about-workshop__diagram-box { width: 100%; max-width: 400px; position: relative; }
+.about-workshop__diagram { width: 100%; height: auto; display: block; }
+
+/* 文韻圖文字定位 */
+.diagram-label, .diagram-tag {
+    position: absolute;
+    text-align: center;
+    line-height: 1.4;
+    margin: 0;
+}
+.diagram-label {
+    font-size: 1rem;
+    color: #333;
+    font-weight: 500;
+}
+.diagram-label--top { top: 17%; left: 50%; transform: translateX(-50%); }
+.diagram-label--left { bottom: 17%; left: 8%; }
+.diagram-label--right { bottom: 17%; right: 12%; }
+
+.diagram-tag {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #10669E;
+}
+.diagram-tag--course { top: 46%; left: 34%; transform: translate(-50%, -50%); }
+.diagram-tag--space { top: 46%; right: 34%; transform: translate(50%, -50%); }
+.diagram-tag--tool { bottom: 18%; left: 50%; transform: translateX(-50%); }
+
+.about-workshop__philosophy { text-align: center; max-width: 800px; margin: 0 auto; }
+.about-workshop__text { font-size: 1rem; color: #444; line-height: 1.8; margin-bottom: 25px; }
+.about-workshop__text:last-child { margin-bottom: 0; }
+
+.about-workshop__decorations { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.deco-icon { position: absolute; transition: all 0.5s ease; }
+.deco-icon--star-pink   { top: 5%; right: 5%; width: 45px; }
+.deco-icon--star-blue   { top: 8%; right: 15%; width: 35px; }
+.deco-icon--rainbow     { top: 35%; left: -5%; width: 80px; }
+.deco-icon--swirl-yellow{ bottom: 15%; left: 5%; width: 50px; }
+.deco-icon--star-red    { bottom: 5%; left: 10%; width: 60px; }
+.deco-icon--triangle-green{ bottom: 8%; right: 5%; width: 55px; }
+.deco-icon--wave-yellow { bottom: 20%; right: 10%; width: 45px; }
+
+
+/* =========================================
+   10. CTA Banner (行動呼籲)
+   ========================================= */
+.cta-banner {
+    background-color: #FFDE2A; padding: 60px 0; text-align: center;
+}
+.cta-banner__container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+.cta-banner__title { font-size: 1.6rem; color: #333; font-weight: 800; line-height: 1.5; margin-bottom: 15px; letter-spacing: 1px; }
+.cta-banner__deco-line { margin-bottom: 20px; display: flex; justify-content: center; }
+.cta-banner__deco-line img { max-width: 100%; height: auto; }
+.cta-banner__text { font-size: 1rem; color: #444; line-height: 1.8; margin-bottom: 35px; }
+
+.cta-banner__actions { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 32px; border-radius: 50px; font-size: 1.05rem; font-weight: bold; text-decoration: none; transition: all 0.3s ease; width: 100%; max-width: 280px;
+}
+.btn__icon { width: 20px; height: 20px; fill: currentColor; }
+
+.btn--red { background-color: var(--primary-color, #D93724); color: #fff; box-shadow: 0 4px 10px rgba(217, 55, 36, 0.2); }
+.btn--red:hover { background-color: #b71c1c; transform: translateY(-3px); box-shadow: 0 6px 15px rgba(217, 55, 36, 0.4); }
+.btn--blue { background-color: var(--blue-color, #10669E); color: #fff; box-shadow: 0 4px 10px rgba(16, 102, 158, 0.2); }
+.btn--blue:hover { background-color: #0b4a75; transform: translateY(-3px); box-shadow: 0 6px 15px rgba(16, 102, 158, 0.4); }
+
+
+/* =================================================================
+   11. Desktop Media Query (電腦版覆蓋設定 - 992px 以上)
+   ================================================================= */
+@media (min-width: 992px) {
+
+    /* --- Hero Section --- */
+    .brand-hero { padding: 20px 0 120px 0; }
+    .hero-inner { flex-direction: row; justify-content: center; align-items: center; min-height: 600px; }
+    .hero-content { max-width: 600px; text-align: center; }
+    .main-title { font-size: 2.8rem; }
+    .hero-visual, .visual-group { position: static; width: auto; height: auto; }
+    .circle-big {
+        width: 360px; height: 360px; position: absolute; top: 30%; transform: translateY(-50%); right: -10%; left: auto; border: none; background-color: #f2f2f2;
+    }
+    .circle-small {
+        width: 250px; height: 250px; position: absolute; bottom: 0%; left: -5%; border-width: 8px; background-color: #f2f2f2;
+    }
+    .hero-wave-bottom svg { height: 60px; }
+
+    /* --- Global Section --- */
+    .brand-global { padding: 80px 0 100px 0; }
+    .global-inner { flex-direction: row; gap: 60px; }
+    .global-content { flex: 0 0 45%; text-align: left; }
+    .global-desc { font-size: 1.1rem; padding: 0; }
+    .global-visual { flex: 1; }
+    .global-map-img { max-width: 700px; }
+
+
+    /* --- Factory Section --- */
+    .factory-section { padding: 80px 0; }
+    .factory-layout {
+        grid-template-columns: 1.6fr 1fr;
+        grid-template-rows: auto auto;
+        grid-template-areas: "main icons" "text sub";
+        gap: 40px 40px; align-items: start;
+    }
+    .factory-main-img { grid-area: main; width: 100%; }
+    .factory-desc { grid-area: text; max-width: 90%; margin: 0 auto; }
+    .factory-icon-grid { grid-area: icons; gap: 20px 30px; }
+    .factory-sub-img {
+        grid-area: auto;
+        grid-column: 1 / -1;
+        justify-self: end;
+        width: 40%;
+        align-self: start;
+        border: none;
+        margin: 0;
+        margin-top: -250px;
+        position: relative;
+        z-index: 2;
+    }
+    .factory-sub-img img { border: none; background-color: #ccc; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+    /* --- Advantages Section --- */
+    .advantage-grid {display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 20px; }
+    .advantage-card {
+        width: 340px;
+        flex-direction: column; justify-content: center; text-align: center;
+        background-color: transparent;
+        position: relative;
+        aspect-ratio: 1 / 1;
+        height: auto;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .advantage-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: #ECF9E8;
+        -webkit-mask-image: url('../img/icons/bg-wavy-circle.svg');
+        mask-image: url('../img/icons/bg-wavy-circle.svg');
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        z-index: 0;
+    }
+    .advantage-card > * {
+        padding: 0 45px;
+        position: relative;
+        z-index: 1;
+    }
+    .advantage-card:hover {
+        transform: translateY(-10px);
+    }
+    .icon-blob-wrapper { background-color: transparent; width: auto; height: auto; border-radius: 0; animation: none; margin-bottom: 0px; }
+    .icon-blob-wrapper img { width: 125px; height: 125px; }
+    .card-content h3 { font-size: 1.5rem; margin-bottom: 10px; }
+    .card-content p { text-align: center; color: #555; }
+
+    /* --- Production Section --- */
+    .production-section { padding: 80px 0; }
+    .production-slider-wrapper { padding: 0 60px; }
+    .production-card { min-width: calc(33.333% - 14px); }
+    .prev-btn { left: 0; width: 50px; height: 50px; }
+    .next-btn { right: 0; width: 50px; height: 50px; }
+
+    /* --- Quality Assurance --- */
+    .quality-assurance-section { padding: 80px 0 100px 0; }
+    .qa-intro { max-width: 700px; margin: 0 auto 50px auto; }
+    .qa-content-box { padding: 60px 40px 40px 40px; max-width: 900px; margin: 0 auto; }
+    .qa-deco-mascot { width: 180px; top: -80px; left: 80px; }
+    .qa-deco-beaker { width: 120px; top: -40px; right: 120px; }
+    .cert-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; scroll-snap-type: none; padding-bottom: 0; overflow: visible; }
+    .cert-item { min-width: auto; padding: 0; scroll-snap-align: none; }
+    .cert-item img { max-width: 100%; }
+    .cert-dots { display: none; }
+    .qa-cert-text h3 { font-size: 1.3rem; margin-top: 10px; }
+    .qa-icons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 60px; max-width: 900px; margin: 60px auto 0 auto; }
+    .qa-icon-item { align-items: flex-start; }
+
+    /* --- History Timeline --- */
+    .history-section { padding: 100px 0; }
+    .history-header { margin-bottom: 60px; }
+    .history-header__title { font-size: 2.5rem; margin-bottom: 15px; letter-spacing: 5px; }
+    .history-timeline { padding: 0 60px; }
+    .history-card { height: 580px; }
+    .swiper-slide.history-card { width: 300px !important; }
+    .swiper-slide.history-card--ending { width: 180px !important; }
+    .history-card--top::after { height: 290px; }
+    .history-card--bottom::before { height: 290px; }
+    .history-card--spacer { height: 580px; }
+    .history-card__image-box, .history-card__content { padding: 8px 18px; }
+    .history-card__img { max-height: 170px; }
+    .history-card__image-box--circle .history-card__img { max-height: 150px; width: 150px; }
+    .history-card__decade { font-size: 0.9rem; }
+    .history-card--spacer .history-card__decade { font-size: 0.95rem; }
+    .history-card__year { font-size: 1.5rem; }
+    .history-card__subtitle { font-size: 1.1rem; margin-bottom: 10px; }
+    .history-card__desc { font-size: 0.95rem; line-height: 1.6; }
+    .history-timeline__ending-img { max-height: 160px; }
+
+    /* --- About Workshop --- */
+    .about-workshop { padding: 100px 0; }
+    .about-workshop__content { flex-direction: row; justify-content: space-between; align-items: center; gap: 60px; }
+    .about-workshop__image-box { flex: 1.3; max-width: none; }
+    .about-workshop__diagram-box { flex: 1; max-width: none; padding: 0 40px; }
+    .about-workshop__text { font-size: 1.1rem; }
+    .deco-icon--star-pink   { top: 15%; right: 12%; width: 70px; }
+    .deco-icon--star-blue   { top: 22%; right: 8%; width: 50px; }
+    .deco-icon--rainbow     { top: 45%; left: 5%; width: 120px; }
+    .deco-icon--swirl-yellow{ bottom: 25%; left: 18%; width: 80px; }
+    .deco-icon--star-red    { bottom: 12%; left: 8%; width: 100px; }
+    .deco-icon--triangle-green{ bottom: 15%; right: 15%; width: 90px; }
+    .deco-icon--wave-yellow { bottom: 30%; right: 5%; width: 60px; }
+
+    /* --- CTA Banner --- */
+    .cta-banner { padding: 80px 0; }
+    .cta-banner__title { font-size: 2.2rem; margin-bottom: 20px; }
+    .cta-banner__deco-line { margin-bottom: 25px; }
+    .cta-banner__text { font-size: 1.1rem; margin-bottom: 40px; }
+    .cta-banner__actions { flex-direction: row; justify-content: center; gap: 20px; }
+    .btn { width: auto; padding: 14px 40px; }
+}

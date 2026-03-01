@@ -1,0 +1,463 @@
+/* =========================================
+   Contact Page Styles — Mobile-First
+   ========================================= */
+@import url("modules/chat-panel.css");
+
+/* --- Contact Hero Section --- */
+.contact-hero {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    min-height: 40vh;
+    padding-top: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+}
+
+.contact-hero .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+}
+
+/* 背景圖容器 */
+.hero-bg-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+/* 波浪連接處 */
+.contact-hero .hero-wave-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 5;
+    line-height: 0;
+    overflow: hidden;
+}
+
+.contact-hero .hero-wave-bottom svg {
+    width: 100%;
+    height: 35px;
+}
+
+.contact-hero .hero-wave-bottom path {
+    fill: #FFF9DA;
+}
+
+/* --- Hero Desktop (992px+) --- */
+@media (min-width: 992px) {
+    .contact-hero {
+        height: 600px;
+        min-height: 60vh;
+        padding-top: 20px;
+    }
+
+    .contact-hero .hero-wave-bottom svg {
+        height: 60px;
+    }
+
+    /* .breadcrumb-on-image 已移至 core.css */
+}
+
+
+/* =========================================
+   Section: Contact Info Cards
+   ========================================= */
+
+.contact-info-section {
+    background-color: var(--bg-light-yellow);
+    padding: 60px 0;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card-img-wrap {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 15px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-text-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.office-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #10669E;
+}
+
+.office-addr {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.office-details {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px 0;
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.office-hours h4 {
+    font-size: 0.9rem;
+    color: #10669E;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.office-hours p {
+    font-size: 0.9rem;
+    color: #10669E;
+    margin: 0;
+    line-height: 1.4;
+}
+
+
+/* --- Contact Cards Desktop (992px+) --- */
+@media (min-width: 992px) {
+
+    .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+
+    .contact-card.wide-card {
+        grid-column: span 2;
+        flex-direction: row;
+        align-items: center;
+        padding: 30px;
+    }
+
+    .contact-card.wide-card:nth-child(2) {
+        flex-direction: row-reverse;
+    }
+
+    .wide-card .card-img-wrap {
+        width: 50%;
+        aspect-ratio: 16/10;
+    }
+
+    .wide-card .card-text-wrap {
+        padding: 0 30px;
+    }
+
+    .contact-card:not(.wide-card) {
+        flex-direction: row;
+        align-items: center;
+        padding: 30px;
+    }
+
+    .contact-card:not(.wide-card) .card-img-wrap {
+        width: 40%;
+        aspect-ratio: 1/1;
+        margin-bottom: 0;
+    }
+
+    .contact-card:not(.wide-card) .card-text-wrap {
+        padding: 0 20px;
+    }
+
+    .office-title { font-size: 1.25rem; }
+    .office-addr { font-size: 1rem; }
+}
+
+
+/* =========================================
+   Section: Contact Persons (聯絡窗口)
+   ========================================= */
+
+.contact-person-section {
+    background-color: var(--bg-light-green);
+    padding: 60px 0;
+}
+
+.text-dark { color: #333; }
+/* .deco-dots-green 已改用 .section-deco-line */
+
+.contact-person-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.person-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    transition: transform 0.3s;
+}
+
+.person-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.person-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: #0056b3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.person-avatar img { width: 100%; height: auto; }
+.person-avatar.bg-pink { background-color: #FF69B4; }
+.person-avatar.bg-yellow { background-color: #FFD700; }
+.person-avatar.bg-orange { background-color: #FF7F50; }
+.person-avatar.bg-purple { background-color: #800080; }
+.person-avatar.bg-green { background-color: #2ECC71; }
+
+.person-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.person-role {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.person-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.en-title {
+    font-size: 0.9rem;
+    font-weight: normal;
+    color: #777;
+    margin-left: 5px;
+}
+
+.person-tel {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 2px;
+}
+
+.person-email {
+    font-size: 0.95rem;
+    color: #E74C3C;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-bottom 0.3s;
+}
+
+.person-email:hover {
+    border-bottom: 1px solid #E74C3C;
+}
+
+
+/* --- Contact Persons Desktop (992px+) --- */
+@media (min-width: 992px) {
+
+    .contact-person-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    .person-card {
+        padding: 30px 20px;
+    }
+
+    .person-avatar {
+        width: 100px;
+        height: 100px;
+    }
+
+    .person-name { font-size: 1.2rem; }
+}
+
+
+/* =========================================
+   Section: Contact Form (聯絡表單)
+   ========================================= */
+
+.contact-form-section {
+    background-color: var(--bg-light-yellow);
+    padding: 50px 0 100px;
+    position: relative;
+}
+
+/* .deco-dots-blue 已改用 .section-deco-line */
+
+.contact-form-section .form-intro {
+    margin-bottom: 30px;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+/* --- Contact Form Layout Override ---
+   forms.css 的 generic 規則在 768px 就切水平，
+   但 Contact 表單需要到 992px 才切。
+   用 scoped selector 提高 specificity 來覆蓋。 */
+
+/* 手機版 Base：垂直排列 */
+.contact-form-section .form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.contact-form-section .form-group.align-top {
+    align-items: flex-start;
+}
+
+.contact-form-section .form-label {
+    flex: auto;
+    width: 100%;
+    font-weight: 700;
+    color: #444;
+    text-align: left;
+    margin-right: 0;
+    margin-bottom: 8px;
+}
+
+.contact-form-section .form-input-wrap {
+    flex: 1;
+    width: 100%;
+}
+
+.contact-form-section .form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: #333;
+    background-color: #fff;
+    font-family: inherit;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-form-section .form-control:focus {
+    outline: none;
+    border-color: #10669E;
+    box-shadow: 0 0 0 3px rgba(16, 102, 158, 0.1);
+}
+
+.contact-form-section .form-notice {
+    font-size: 0.85rem;
+    color: #888;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* 送出按鈕 — 手機版較寬 */
+.btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #D32F2F;
+    color: #fff;
+    border: none;
+    padding: 12px 50px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+    width: 100%;
+    max-width: 300px;
+}
+
+.btn-submit:hover {
+    background-color: #b71c1c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(211, 47, 47, 0.4);
+}
+
+/* --- Contact Form Desktop (992px+) --- */
+@media (min-width: 992px) {
+
+    .contact-form-section .form-group {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .contact-form-section .form-group.align-top {
+        align-items: flex-start;
+    }
+
+    .contact-form-section .form-label {
+        flex: 0 0 100px;
+        width: auto;
+        margin-right: 20px;
+        margin-bottom: 0;
+        padding-top: 5px;
+    }
+
+    .btn-submit {
+        width: auto;
+        max-width: none;
+    }
+}
+

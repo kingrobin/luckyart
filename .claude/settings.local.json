@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs:*)",
+      "Bash(ls:*)",
+      "Bash(python3 -c \" import sys, json for line in sys.stdin: try: obj = json.loads\\(line.strip\\(\\)\\) if obj.get\\(''type''\\) == ''assistant'': msg = obj.get\\(''message'', {}\\) content = msg.get\\(''content'', []\\) for c in content: if isinstance\\(c, dict\\) and c.get\\(''type''\\) == ''text'': text = c[''text''][:300] print\\(''ASSISTANT:'', text\\) print\\(''---''\\) elif obj.get\\(''type''\\) == ''human'': msg = obj.get\\(''message'', {}\\) content = msg.get\\(''content'', []\\) for c in content: if isinstance\\(c, dict\\) and c.get\\(''type''\\) == ''text'': text = c[''text''][:300] print\\(''HUMAN:'', text\\) print\\(''---''\\) except: pass \")",
+      "Bash(python3 -c \" import sys, json for line in sys.stdin: try: obj = json.loads\\(line.strip\\(\\)\\) if obj.get\\(''type''\\) == ''summary'': msg = obj.get\\(''summary'', ''''\\) print\\(''SUMMARY:'', msg[:1000]\\) print\\(''===''\\) except: pass \")",
+      "Bash(python3 -c:*)",
+      "Bash(xxd:*)",
+      "Bash(wc:*)",
+      "Bash(grep:*)"
+    ]
+  }
+}

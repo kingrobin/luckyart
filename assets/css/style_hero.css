@@ -1,0 +1,233 @@
+/* --- 0. 重置與基礎 --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Microsoft JhengHei", sans-serif; overflow-x: hidden; }
+ul { list-style: none; }
+a { text-decoration: none; color: #333; }
+
+/* --- 1. 首屏大容器 (Hero Wrapper) --- */
+#v3-hero-wrapper {
+    position: relative; /* 讓內部的絕對定位元素參考這裡 */
+    width: 100%;
+    
+    /* ★ 重點：設定背景圖 */
+    /* 請將這裡換成您切好的大張背景圖 (包含藍天、城堡、公仔) */
+    background-image: url('https://via.placeholder.com/1920x1080/87CEEB/ffffff?text=Main+Background+Image'); 
+    background-size: cover;      /* 撐滿畫面 */
+    background-position: center top; /* 從上方開始對齊 */
+    background-repeat: no-repeat;
+    
+    /* 設定高度：至少佔滿視窗高度，或給定高度 */
+    min-height: 100vh; 
+    /* 或者依照設計稿固定高度，例如 height: 900px; */
+}
+
+/* --- 2. 頂部導航 (Header Bar) --- */
+.v3-header-bar {
+    position: absolute; /* 浮在背景上面 */
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 0;
+    z-index: 100; /* 確保在最上層 */
+    /* 這裡不設背景色，讓它透明 */
+}
+
+.v3-header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 選單群組 */
+.v3-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.v3-menu {
+    display: flex;
+    gap: 20px;
+}
+
+.v3-menu a {
+    font-weight: bold;
+    font-size: 15px;
+    color: #333; /* 依照背景深淺調整顏色，設計稿看起來是深灰 */
+}
+
+/* 下拉選單樣式 */
+.v3-has-dropdown { position: relative; }
+.v3-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    min-width: 120px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    display: none; /* 預設隱藏 */
+    padding: 10px 0;
+}
+.v3-has-dropdown:hover .v3-dropdown { display: block; }
+.v3-dropdown li a { display: block; padding: 5px 15px; text-align: center; }
+
+/* 按鈕群 */
+.v3-action-btns {
+    display: flex;
+    gap: 10px;
+}
+.btn-shop {
+    background: #F39C12; /* 橘色 */
+    color: white;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+}
+.btn-lang {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 8px 15px;
+    border-radius: 50px;
+}
+
+/* --- 3. 中央主內容 (Hero Content) --- */
+.v3-hero-content {
+    position: relative;
+    padding-top: 120px; /* 把內容往下推，避開 Header */
+    text-align: center;
+    z-index: 10;
+}
+
+.hero-title-img {
+    max-width: 500px; /* 標題圖片寬度 */
+    display: block;
+    margin: 0 auto 20px auto;
+}
+
+.v3-red-arrow-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background-color: #D32F2F; /* 紅色 */
+    color: white;
+    border-radius: 50%;
+    font-size: 18px;
+    box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+    transition: transform 0.2s;
+}
+.v3-red-arrow-btn:hover {
+    transform: scale(1.1);
+}
+
+/* --- 4. 右側浮動資訊卡 (Floating Bubble) --- */
+.v3-floating-info-card {
+    position: absolute;
+    top: 130px; /* 距離頂部的高度，請依設計稿微調 */
+    right: 15%; /* 距離右邊的距離 */
+    
+    background: rgba(255, 255, 255, 0.9); /* 白色半透明背景 */
+    backdrop-filter: blur(5px); /* 磨砂玻璃效果 (選用) */
+    
+    padding: 20px 30px;
+    border-radius: 30px; /* 圓角大一點像雲朵 */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* 陰影讓它浮起來 */
+    text-align: center;
+    z-index: 20;
+    
+    /* 微調形狀，如果要更像對話框，可以用 pseudo-element 加小尾巴 */
+}
+
+/* 資訊卡內容樣式 */
+.info-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.tag-open {
+    background: #333;
+    color: #FFD700; /* 黃色文字 */
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    position: relative;
+}
+/* 做一個小衣架 (Icon上方的小提把) */
+.tag-open::before {
+    content: '';
+    position: absolute;
+    top: -5px; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 5px;
+    border: 2px solid #333;
+    border-bottom: none;
+    border-radius: 5px 5px 0 0;
+}
+
+.text-hours {
+    font-size: 20px;
+    font-weight: bold;
+    color: #444;
+}
+
+.info-time {
+    font-size: 24px;
+    font-weight: 800;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.info-notice-box {
+    border: 1px solid #ccc;
+    border-radius: 50px;
+    padding: 5px 15px;
+    color: #666;
+    font-size: 14px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.info-footer {
+    font-size: 12px;
+    color: #888;
+}
+
+/* --- RWD 簡易處理 (隱藏電腦版選單，顯示漢堡) --- */
+.v3-hamburger { display: none; } /* 預設隱藏 */
+
+@media (max-width: 1024px) {
+    /* 變更背景定位或換圖 */
+    #v3-hero-wrapper {
+        background-position: center center;
+        min-height: auto; /* 手機版可能不需要滿版 */
+        padding-bottom: 50px;
+    }
+
+    /* 隱藏電腦版選單 */
+    .v3-menu, .v3-action-btns { display: none; }
+    
+    /* 顯示漢堡 */
+    .v3-hamburger { 
+        display: block; 
+        background: none; border: none; font-size: 24px; cursor: pointer;
+    }
+    .v3-hamburger span { 
+        display: block; width: 25px; height: 3px; background: #333; margin: 5px 0; 
+    }
+    
+    /* 調整浮動卡片位置到中間 */
+    .v3-floating-info-card {
+        position: relative; /* 變成正常流動 */
+        top: auto; right: auto;
+        margin: 20px auto;
+        max-width: 300px;
+    }
+}
