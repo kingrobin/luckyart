@@ -90,11 +90,6 @@
     margin-bottom: 20px;
 }
 
-.btn-hero-cta {
-    background-color: var(--primary-color);
-    box-shadow: 0 4px 0 #b71c1c;
-}
-
 /* 視覺堆疊 — 手機版 */
 .hero-visuals {
     position: relative;
@@ -375,6 +370,8 @@
     background-color: var(--bg-light-yellow);
     padding: 60px 0;
     font-family: "微軟正黑體", sans-serif;
+    position: relative;
+    overflow: hidden;
 }
 
 /* 手機版產品 Grid — 2 欄小間距 */
@@ -402,6 +399,14 @@
     padding: 12px 0;
     font-size: 16px;
     margin: 0;
+}
+
+/* 產品區 SVG 裝飾 — 手機隱藏 */
+.product-deco {
+    position: absolute;
+    display: none;
+    pointer-events: none;
+    z-index: 0;
 }
 
 /* 產品區角色裝飾 */
@@ -833,6 +838,12 @@
 
     /* --- Products：4 欄 --- */
     .product-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    /* 產品區 SVG 裝飾 — 桌面版顯示 */
+    .product-deco { display: block; }
+    .product-deco--1 { width: 149px; right: 0;    top: 73px;  }
+    .product-deco--2 { width: 122px; left: 6.43%; top: 9.63%; }
+    .product-deco--3 { width: 203px; right: 0;    bottom: 80px; }
 
 }
 
