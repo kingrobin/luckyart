@@ -134,7 +134,7 @@
     font-size: 1.4rem;
     font-weight: 800;
     color: var(--text-dark);
-    margin: 0 0 20px;
+    margin: 0 0 5px;
 }
 
 /* 副標：真人客服時間 */
@@ -150,7 +150,7 @@
     font-size: 1.1rem;
     font-weight: 700;
     color: #10669E;
-    margin: 0 0 4px;
+    margin: 0;
 }
 
 /* 時段 */
@@ -158,7 +158,7 @@
     font-size: 1rem;
     font-weight: 600;
     color: #10669E;
-    margin: 0 0 28px;
+    margin: 0 0 15px;
 }
 
 /* --- QR Channels 並排 --- */

@@ -1,4 +1,5 @@
 /* reservation.css */
+@import url("modules/chat-panel.css");
 
 .reservation-section {
     background-color: #EBF8FF; /* 根據截圖，這裡背景偏淺藍，上一頁是淺黃 */
@@ -7,7 +8,7 @@
 
 /* .deco-dots-blue 已改用 .section-deco-line */
 
-.text-blue { color: #10669E; }
+.reservation-section .section-title { color: #10669E; }
 
 /* 裝飾圖 (如果未來要加) */
 .reservation-section {

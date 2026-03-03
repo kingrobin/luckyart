@@ -18,17 +18,19 @@
     <main>
 
 <section class="char-hero">
-    <!-- 雲朵：放在 section 層級，不受 container 限制 -->
-    <div class="char-hero__cloud char-hero__cloud--1"></div>
-    <div class="char-hero__cloud char-hero__cloud--2"></div>
-    <div class="char-hero__cloud char-hero__cloud--3"></div>
+    <!-- 底部大雲（連接下一區） -->
+    <img src="assets/img/friends/hero-cloud-bottom.png" class="char-hero__cloud-bottom" alt="">
+    <!-- 浮動雲朵 -->
+    <img src="assets/img/friends/hero-cloud-1.svg" class="char-hero__cloud char-hero__cloud--1" alt="">
+    <img src="assets/img/friends/hero-cloud-1.svg" class="char-hero__cloud char-hero__cloud--2" alt="">
+    <img src="assets/img/friends/hero-cloud-1.svg" class="char-hero__cloud char-hero__cloud--3" alt="">
 
     <div class="container">
         <nav class="breadcrumb-nav">
             <a href="index.html">首頁</a> &gt; <a href="#">關於品牌</a> &gt; <span class="current">角色介紹</span>
         </nav>
 
-        <div class="char-hero__content text-center">
+        <div class="char-hero__content">
             <h1 class="char-hero__title">
                 <img src="assets/img/friends/char-main-title.svg" alt="蠟筆城堡 小夥伴">
             </h1>
@@ -37,13 +39,11 @@
             </p>
 
             <div class="char-hero__visual">
-                <!-- 彩虹 -->
-                <div class="char-hero__layer char-hero__rainbow"></div>
-                <!-- 4 角色 (由左至右) -->
-                <div class="char-hero__layer char-hero__char char-hero__char--brother"></div>
-                <div class="char-hero__layer char-hero__char char-hero__char--sister"></div>
-                <div class="char-hero__layer char-hero__char char-hero__char--superman"></div>
-                <div class="char-hero__layer char-hero__char char-hero__char--mom"></div>
+                <img src="assets/img/friends/hero-rainbow.png"       class="char-hero__layer char-hero__rainbow"         alt="" aria-hidden="true">
+                <img src="assets/img/friends/hero-mascot-bro.png"    class="char-hero__layer char-hero__char--brother"   alt="粉彩弟弟">
+                <img src="assets/img/friends/hero-mascot-sis.png"    class="char-hero__layer char-hero__char--sister"    alt="彩色筆姊姊">
+                <img src="assets/img/friends/hero-mascot-crayon.png" class="char-hero__layer char-hero__char--superman"  alt="蠟筆超人">
+                <img src="assets/img/friends/hero-mascot-mom.png"    class="char-hero__layer char-hero__char--mom"       alt="彩繪辣媽">
             </div>
         </div>
     </div>
@@ -61,27 +61,33 @@
 
             <div class="char-list__item">
                 <div class="char-list__avatar">
-                    <img src="assets/img/page/about/char-superman.png" alt="蠟筆超人">
+                    <img src="assets/img/friends/friends-crayon@2x.png"
+                         alt="蠟筆超人">
                 </div>
-                <h2 class="char-list__name text-blue">蠟筆超人</h2>
-                <div class="section-deco-line" style="background-color: var(--blue-color);"></div>
+                <div class="char-list__name-group">
+                    <h2 class="char-list__name char-list__name--blue">蠟筆超人</h2>
+                    <div class="section-deco-line" style="background-color: var(--blue-color);"></div>
+                </div>
                 <p class="char-list__desc">
                     用創意帶領大家探索未知的世界，<br>
                     他是蠟筆城堡堅實的後盾，<br>
                     也是最可靠的爸爸。
                 </p>
                 <div class="char-list__polaroids">
-                    <div class="polaroid polaroid--left"><img src="assets/img/page/about/photo-superman-1.jpg" alt=""></div>
-                    <div class="polaroid polaroid--right"><img src="assets/img/page/about/photo-superman-2.jpg" alt=""></div>
+                    <div class="polaroid polaroid--left"><img src="assets/img/friends/polaroid-crayon-2@2x.png" alt=""></div>
+                    <div class="polaroid polaroid--right"><img src="assets/img/friends/polaroid-crayon-1@2x.png" alt=""></div>
                 </div>
             </div>
 
             <div class="char-list__item">
                 <div class="char-list__avatar">
-                    <img src="assets/img/page/about/char-sister.png" alt="彩色筆姊姊">
+                    <img src="assets/img/friends/friends-sis@2x.png"
+                         alt="彩色筆姊姊">
                 </div>
-                <h2 class="char-list__name text-red">彩色筆姊姊</h2>
-                <div class="section-deco-line" style="background-color: var(--primary-color);"></div>
+                <div class="char-list__name-group">
+                    <h2 class="char-list__name char-list__name--red">彩色筆姊姊</h2>
+                    <div class="section-deco-line" style="background-color: var(--primary-color);"></div>
+                </div>
                 <p class="char-list__desc">
                     家族中最天真可愛的存在，<br>
                     總是帶著燦爛笑容。<br>
@@ -89,17 +95,20 @@
                     最喜歡把世界點亮成五顏六色。
                 </p>
                 <div class="char-list__polaroids">
-                    <div class="polaroid polaroid--left"><img src="assets/img/page/about/photo-sister-1.jpg" alt=""></div>
-                    <div class="polaroid polaroid--right"><img src="assets/img/page/about/photo-sister-2.jpg" alt=""></div>
+                    <div class="polaroid polaroid--left"><img src="assets/img/friends/polaroid-sis-1@2x.png" alt=""></div>
+                    <div class="polaroid polaroid--right"><img src="assets/img/friends/polaroid-sis-2@2x.png" alt=""></div>
                 </div>
             </div>
 
             <div class="char-list__item">
                 <div class="char-list__avatar">
-                    <img src="assets/img/page/about/char-brother.png" alt="粉彩弟弟">
+                    <img src="assets/img/friends/friends-bro@2x.png"
+                         alt="粉彩弟弟">
                 </div>
-                <h2 class="char-list__name text-green">粉彩弟弟</h2>
-                <div class="section-deco-line" style="background-color: var(--green-color);"></div>
+                <div class="char-list__name-group">
+                    <h2 class="char-list__name char-list__name--green">粉彩弟弟</h2>
+                    <div class="section-deco-line" style="background-color: var(--green-color);"></div>
+                </div>
                 <p class="char-list__desc">
                     是個調皮的小不點，<br>
                     總藏不住滿腦子的鬼點子。<br>
@@ -107,17 +116,20 @@
                     總能逗得大家哈哈大笑。
                 </p>
                 <div class="char-list__polaroids">
-                    <div class="polaroid polaroid--left"><img src="assets/img/page/about/photo-brother-1.jpg" alt=""></div>
-                    <div class="polaroid polaroid--right"><img src="assets/img/page/about/photo-brother-2.jpg" alt=""></div>
+                    <div class="polaroid polaroid--left"><img src="assets/img/friends/polaroid-bro-1@2x.png" alt=""></div>
+                    <div class="polaroid polaroid--right"><img src="assets/img/friends/polaroid-bro-2@2x.png" alt=""></div>
                 </div>
             </div>
 
             <div class="char-list__item">
                 <div class="char-list__avatar">
-                    <img src="assets/img/page/about/char-mom.png" alt="彩繪辣媽">
+                    <img src="assets/img/friends/friends-mom@2x.png"
+                         alt="彩繪辣媽">
                 </div>
-                <h2 class="char-list__name text-pink">彩繪辣媽</h2>
-                <div class="section-deco-line" style="background-color: #E91E63;"></div>
+                <div class="char-list__name-group">
+                    <h2 class="char-list__name char-list__name--pink">彩繪辣媽</h2>
+                    <div class="section-deco-line" style="background-color: #E91E63;"></div>
+                </div>
                 <p class="char-list__desc">
                     她是最有型的人體彩繪藝術家。<br>
                     喜歡用溫柔的畫筆，<br>
@@ -125,8 +137,8 @@
                     賦予大家自信與獨特的魅力。
                 </p>
                 <div class="char-list__polaroids">
-                    <div class="polaroid polaroid--left"><img src="assets/img/page/about/photo-mom-1.jpg" alt=""></div>
-                    <div class="polaroid polaroid--right"><img src="assets/img/page/about/photo-mom-2.jpg" alt=""></div>
+                    <div class="polaroid polaroid--left"><img src="assets/img/friends/polaroid-mom-1@2x.png" alt=""></div>
+                    <div class="polaroid polaroid--right"><img src="assets/img/friends/polaroid-mom-2@2x.png" alt=""></div>
                 </div>
             </div>
 
@@ -137,7 +149,7 @@
 
 <section class="merch-section"> <div class="container">
 
-        <div class="section-header text-center">
+        <div class="section-header">
             <h2>周邊商品</h2>
             <div class="section-deco-line" style="background-color: var(--primary-color);"></div>
         </div>

@@ -142,7 +142,7 @@ h2 {font-size: 2rem; line-height: 1.3; letter-spacing: 2px; margin-bottom: 15px;
 
 /* 桌面版調整 (768px 以上) */
 @media (min-width: 768px) {
-    h2 {font-size: 2.5rem; line-height: 1.3;}
+    h2 {font-size: 2.25rem; line-height: 1.3;}
     .go-top-wrapper {
         bottom: calc(30px + var(--footer-push));
         right: 30px;
@@ -299,7 +299,7 @@ h2 {font-size: 2rem; line-height: 1.3; letter-spacing: 2px; margin-bottom: 15px;
 
 /* Footer 波浪銜接：最後一個 section 預留底部空間 */
 main > section:last-child {
-    padding-bottom: 150px;
+    padding-bottom: 100px;
 }
 
 /* 強制文字靠左 (備用) */

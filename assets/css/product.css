@@ -168,9 +168,9 @@
     position: absolute; top: 0; left: 0; width: 100%; line-height: 0; overflow: hidden;
 }
 .wave-top-decoration svg { display: block; width: 100%; height: 30px; }
-.text-blue { color: #10669E; }
+.oem-section .section-title { color: #10669E; }
 .deco-dots-blue { color: #10669E; font-size: 12px; letter-spacing: 6px; margin-bottom: 30px; }
-.oem-intro { max-width: 800px; margin: 0 auto 50px auto; color: #555; line-height: 1.8; }
+.oem-intro { max-width: 800px; margin: 0 auto 50px auto; color: #555; line-height: 1.8; text-align: center; }
 
 .oem-services-grid {
     display: grid; grid-template-columns: 1fr; gap: 30px; max-width: 400px; margin: 0 auto 50px auto;
@@ -183,6 +183,7 @@
 .service-item:hover .service-img img { transform: scale(1.05); }
 .service-title { font-size: 1.1rem; color: #333; font-weight: 700; }
 
+.oem-cta { text-align: center; }
 .oem-cta p { color: #444; margin-bottom: 30px; font-weight: 500; }
 .oem-actions { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
 .oem-section .btn-action {

@@ -17,9 +17,37 @@
     <main>
 
         <section class="hero-section">
+
+    <!-- 裝飾場景：1680px 置中框，back → front -->
+    <div class="hero-scene">
+        <img src="assets/img/index/hero-cloud-left@2x.png"
+             alt="" class="hero-layer hero-cloud-left">
+        <img src="assets/img/index/hero-cloud-right@2x.png"
+             alt="" class="hero-layer hero-cloud-right">
+        <img src="assets/img/index/hero-casle@2x.png"
+             alt="蠟筆城堡" class="hero-layer hero-casle">
+        <img src="assets/img/index/hero-mascot-crayon@2x.png"
+             alt="" class="hero-layer hero-mascot-crayon">
+        <img src="assets/img/index/hero-mascot-mom@2x.png"
+             alt="" class="hero-layer hero-mascot-mom">
+        <img src="assets/img/index/hero-mascot-bro@2x.png"
+             alt="" class="hero-layer hero-mascot-bro">
+        <img src="assets/img/index/hero-mascot-sis@2x.png"
+             alt="" class="hero-layer hero-mascot-sis">
+        <div class="hero-layer hero-land"></div>
+    </div>
+
+    <!-- 滿版圖層：直接相對 hero-section 定位 -->
+    <img src="assets/img/index/hero-bush-left@2x.png"
+         alt="" class="hero-layer hero-bush-left">
+    <img src="assets/img/index/hero-bush-right@2x.png"
+         alt="" class="hero-layer hero-bush-right">
+    <img src="assets/img/index/hero-car@2x.png"
+         alt="" class="hero-layer hero-car">
+
     <div class="container hero-container">
         <a href="index.html" class="hero-badge"><img src="assets/img/luckyart_badge.svg" alt="蠟筆城堡"></a>
-        
+
         <div class="hero-info-cloud">
             <div class="badge-open">OPEN</div>
             <h3>營業時間</h3>
@@ -30,30 +58,12 @@
 
         <div class="hero-text-area">
             <img src="assets/img/index/hero-title.svg" alt="最好玩的蠟筆城堡" class="hero-title-img">
-            
             <p class="hero-subtitle">觸摸 / 玩耍 / 思考 / 學習</p>
-            
             <a href="#" class="btn-action btn-red">
-                了解更多 
+                了解更多
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="white"><path d="M0 10C0 15.5234 4.47656 20 10 20C15.5234 20 20 15.5234 20 10C20 4.47656 15.5234 0 10 0C4.47656 0 0 4.47656 0 10ZM9.63281 4.74219L14.0078 9.11719C14.2539 9.35938 14.375 9.67969 14.375 10C14.375 10.3203 14.2529 10.6398 14.0088 10.8836L9.63379 15.2586C9.14551 15.7469 8.35449 15.7469 7.86621 15.2586C7.37793 14.7703 7.37793 13.9793 7.86621 13.491L11.3594 10L7.86797 6.50859C7.37969 6.02031 7.37969 5.2293 7.86797 4.74102C8.35625 4.25273 9.14453 4.25391 9.63281 4.74219Z"/></svg>
             </a>
         </div>
-
-        <div class="hero-visuals">
-            <img src="assets/img/index/hero-castle.png" class="visual-castle" alt="Castle">
-            
-            <div class="char-wrapper char-left">
-                <img src="assets/img/index/hero-char-left.png" alt="Superman">
-            </div>
-
-            <div class="char-wrapper char-right">
-                <img src="assets/img/index/hero-char-right.png" alt="Kids">
-            </div>
-
-            <img src="assets/img/index/hero-photo-1.png" class="floating-photo p1" alt="">
-            <img src="assets/img/index/hero-photo-2.png" class="floating-photo p2" alt="">
-        </div>
-
     </div>
 
     <div class="hero-bottom-wave">
@@ -95,7 +105,7 @@
         </div>
     </div>
 
-    <div class="feature-text text-center">
+    <div class="feature-text">
         <h2>
             四項DIY<br>一票玩到底
         </h2>
@@ -113,8 +123,8 @@
         <!-- 溜滑梯區塊：獨立佈局，插圖可延伸至 container 外 -->
         <div class="feature-slide">
             <!-- 雲朵 -->
-            <div class="feature-slide__cloud feature-slide__cloud--1"></div>
-            <div class="feature-slide__cloud feature-slide__cloud--2"></div>
+            <img src="assets/img/index/slider-cloud@2x.png"
+                 alt="" class="feature-slide__cloud feature-slide__cloud--1">
 
             <div class="feature-slide__text">
                 <h2>全世界最長的<br>室內溜滑梯</h2>
@@ -131,10 +141,14 @@
 
             <!-- 視覺區：彩虹 + 3 角色 -->
             <div class="feature-slide__visual">
-                <div class="feature-slide__layer feature-slide__rainbow"></div>
-                <div class="feature-slide__layer feature-slide__char feature-slide__char--superman"></div>
-                <div class="feature-slide__layer feature-slide__char feature-slide__char--brother"></div>
-                <div class="feature-slide__layer feature-slide__char feature-slide__char--sister"></div>
+                <img src="assets/img/index/slider-rainbow@2x.png"
+                     alt="" class="feature-slide__layer feature-slide__rainbow">
+                <img src="assets/img/index/slider-mascot-supermna@2x.png"
+                     alt="蠟筆超人" class="feature-slide__layer feature-slide__char feature-slide__char--superman">
+                <img src="assets/img/index/slider-mascot-bro@2x.png"
+                     alt="哥哥角色" class="feature-slide__layer feature-slide__char feature-slide__char--brother">
+                <img src="assets/img/index/slider-mascot-sis@2x.png"
+                     alt="姊姊角色" class="feature-slide__layer feature-slide__char feature-slide__char--sister">
             </div>
         </div>
 
@@ -151,9 +165,9 @@
 <section class="product-section">
     <div class="container">
         
-        <div class="section-header text-center">
+        <div class="section-header">
             <h2>蠟筆城堡產品</h2>
-            <div class="section-deco-line" style="background-color: var(--primary-color);"></div>
+            <div class="section-deco-line" style="background-color: #F39C12;"></div>
         </div>
 
         <div class="product-grid">
@@ -269,8 +283,10 @@
 
         <!-- 產品區角色裝飾 -->
         <div class="product-characters">
-            <img src="assets/img/index/char-mom.png" alt="彩繪辣媽" class="product-char product-char--left">
-            <img src="assets/img/index/char-superman.png" alt="蠟筆超人" class="product-char product-char--right">
+            <img src="assets/img/index/char-mom@2x.png"
+                 alt="彩繪辣媽" class="product-char product-char--left">
+            <img src="assets/img/index/char-crayon-superman@2x.png"
+                 alt="蠟筆超人" class="product-char product-char--right">
         </div>
 
     </div>
@@ -279,7 +295,7 @@
 <section class="reviews-section">
     <div class="container">
         
-        <div class="section-header text-center">
+        <div class="section-header">
             <h2>好評分享</h2>
             <div class="section-deco-line" style="background-color: var(--primary-color);"></div>
         </div>
@@ -315,7 +331,7 @@
                     <div class="review-image ratio-rect">
                         <img src="assets/img/temp/article-thumb-8.jpg" alt="人體彩繪">
                     </div>
-                    <div class="review-body text-center">
+                    <div class="review-body">
                         <h3 class="review-title">人體彩繪 ｜ 畫出夢幻五瓣花</h3>
                         <span class="review-date">2025-01-18</span>
                     </div>
@@ -327,7 +343,7 @@
                     <div class="review-image ratio-rect">
                         <img src="assets/img/temp/article-thumb-11.jpg" alt="教學">
                     </div>
-                    <div class="review-body text-center">
+                    <div class="review-body">
                         <h3 class="review-title">人體彩繪 ｜ 水性顏料彩繪教學：人體彩繪新手也能畫出多色漸層玫瑰</h3>
                         <span class="review-date">2025-01-18</span>
                     </div>
@@ -339,7 +355,7 @@
                     <div class="review-image ratio-rect">
                         <img src="assets/img/temp/article-thumb-4.jpg" alt="手指膏">
                     </div>
-                    <div class="review-body text-center">
+                    <div class="review-body">
                         <h3 class="review-title">人體彩繪 ｜ FUN心塗鴉手指膏 × 無毒手指膏 × 觸覺感受及色彩創造力練習</h3>
                         <span class="review-date">2025-01-18</span>
                     </div>
@@ -348,7 +364,7 @@
 
         </div>
 
-        <div class="review-actions text-center">
+        <div class="review-actions">
             <a href="#" class="btn-action btn-red">
                 更多文章 
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="white"><path d="M0 10C0 15.5234 4.47656 20 10 20C15.5234 20 20 15.5234 20 10C20 4.47656 15.5234 0 10 0C4.47656 0 0 4.47656 0 10ZM9.63281 4.74219L14.0078 9.11719C14.2539 9.35938 14.375 9.67969 14.375 10C14.375 10.3203 14.2529 10.6398 14.0088 10.8836L9.63379 15.2586C9.14551 15.7469 8.35449 15.7469 7.86621 15.2586C7.37793 14.7703 7.37793 13.9793 7.86621 13.491L11.3594 10L7.86797 6.50859C7.37969 6.02031 7.37969 5.2293 7.86797 4.74102C8.35625 4.25273 9.14453 4.25391 9.63281 4.74219Z"/></svg>
@@ -382,7 +398,7 @@
             <img src="assets/img/index/mascot-char-right.png" alt="角色-蠟筆小白" class="mascot-item mascot-char mascot-char--right">
         </div>
     <div class="container brand-container">
-        <div class="brand-content text-center">
+        <div class="brand-content">
             <img src="assets/img/luckyart_badge.svg" alt="蠟筆城堡 Logo" class="brand-logo-img">
             
             <div class="section-header">
@@ -412,15 +428,17 @@
         
         <div class="quality-visual">
             <div class="mascot-wrapper">
-                <img src="assets/img/index/quality-mascot.png" alt="安心品質公仔" class="mascot-img">
-                
+                <img src="assets/img/index/quality-mascot-lab@2x.png"
+                     alt="安心品質公仔" class="mascot-img">
+
                 <div class="badge-quality">
-                    <span class="badge-text">國際<br>認證</span>
+                    <img src="assets/img/index/quality-badge-cert@2x.png"
+                         alt="國際認證" class="badge-cert-img">
                 </div>
             </div>
         </div>
 
-        <div class="quality-content text-left">
+        <div class="quality-content">
             <div class="quality-title-group">
                 <h2 class="quality-title">安心品質看得見</h2>
                 <div class="section-deco-line" style="background-color: #10669E;"></div>

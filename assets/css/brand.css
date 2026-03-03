@@ -143,6 +143,7 @@
     background-color: #fff;
     overflow: hidden;
 }
+.factory-section .section-header { margin-bottom: 40px; }
 
 .factory-title {
     color: var(--blue-color);
@@ -200,8 +201,7 @@
     background-color: #fff;
     overflow: hidden;
 }
-
-.text-green { color: var(--green-color); }
+.advantage-section .section-title { color: var(--green-color); }
 
 .advantage-grid { display: flex; flex-direction: column; gap: 30px; }
 
@@ -232,7 +232,8 @@
     padding: 60px 0; background-color: #E6F7FF; overflow: hidden;
 }
 .production-section .container { max-width: 95%; }
-.text-blue { color: #2c3e50; }
+.production-section .section-title,
+.quality-assurance-section .section-title { color: #2c3e50; }
 
 .production-slider-wrapper { position: relative; width: 100%; padding: 0; }
 .production-track {

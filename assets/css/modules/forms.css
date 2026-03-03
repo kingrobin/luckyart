@@ -36,8 +36,9 @@
 .form-intro {
     margin-bottom: 30px;
     font-size: 1rem;
+    text-align: center;
 }
-.form-notice { margin-bottom: 20px; }
+.form-notice { margin-bottom: 20px; text-align: center; }
 
 /* 輸入框容器 */
 .form-input-wrap {

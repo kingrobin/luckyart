@@ -43,6 +43,7 @@
     padding: 0 20px;
     position: relative;
     z-index: 10;
+    text-align: center;
 }
 
 /* 主標題 (SVG 圖片) */
@@ -65,33 +66,25 @@
     margin-bottom: 40px;
 }
 
-/* 雲朵：相對於 section 定位，可跨出 container */
-.char-hero__cloud {
+/* 底部大雲 */
+.char-hero__cloud-bottom {
+    display: block;
     position: absolute;
-    background: rgba(255, 255, 255, 0.7);
-    border-radius: 999px;
-    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    z-index: 2;
+    pointer-events: none;
 }
 
-.char-hero__cloud--1 {
-    width: 15%;
-    height: 50px;
-    top: 25%;
-    left: 2%;
-}
-
-.char-hero__cloud--2 {
-    width: 12%;
-    height: 40px;
-    top: 12%;
-    right: 8%;
-}
-
-.char-hero__cloud--3 {
-    width: 14%;
-    height: 45px;
-    top: 45%;
-    right: 1%;
+/* 浮動雲朵：手機隱藏 */
+.char-hero__cloud {
+    display: none;
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
 }
 
 /* 主視覺分層容器 */
@@ -101,59 +94,54 @@
     margin: 0 auto;
     position: relative;
     z-index: 5;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 897 / 610;
 }
 
 /* 圖層共用 */
 .char-hero__layer {
     position: absolute;
     display: block;
+    height: auto;
 }
 
 /* 彩虹 */
 .char-hero__rainbow {
-    bottom: 5%;
-    left: 5%;
-    width: 90%;
-    height: 45%;
-    background: rgba(255, 100, 100, 0.3);
-    border-radius: 999px 999px 0 0;
-    z-index: 2;
+    left: 0;
+    top: 45.9%;
+    width: 100%;
+    z-index: 5;
 }
 
-/* 角色共用 */
-.char-hero__char {
-    z-index: 3;
-    bottom: 28%;
-    width: 22%;
-    aspect-ratio: 3 / 4;
-    background: rgba(0, 0, 0, 0.1);
-}
-
-/* 粉彩弟弟 (左1) */
+/* 粉彩弟弟 (左) */
 .char-hero__char--brother {
-    left: 8%;
-    background: rgba(46, 204, 113, 0.4);
+    left: 10.14%;
+    top: 32%;
+    width: 28.39%;
+    z-index: 4;
 }
 
-/* 彩色筆姊姊 (左2) */
+/* 彩色筆姊姊 */
 .char-hero__char--sister {
-    left: 25%;
-    background: rgba(255, 165, 0, 0.4);
+    left: 21.6%;
+    top: 0%;
+    width: 22.53%;
+    z-index: 3;
 }
 
-/* 蠟筆超人 (中間，稍大) */
+/* 蠟筆超人 (中間) */
 .char-hero__char--superman {
-    left: 50%;
-    transform: translateX(-50%);
-    width: 26%;
-    background: rgba(16, 102, 158, 0.4);
+    left: 32.78%;
+    top: 5.1%;
+    width: 34.26%;
+    z-index: 6;
 }
 
 /* 彩繪辣媽 (右) */
 .char-hero__char--mom {
-    right: 8%;
-    background: rgba(233, 30, 99, 0.4);
+    left: 55.12%;
+    top: 8.69%;
+    width: 36.05%;
+    z-index: 2;
 }
 
 
@@ -188,21 +176,29 @@
 
 /* 角色頭像 */
 .char-list__avatar {
-    width: 200px;
+    height: 240px;
     margin-bottom: 20px;
     position: relative;
     z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
 }
 
 .char-list__avatar img {
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(5px 5px 0px rgba(0,0,0,0.1));
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: auto;
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain;
 }
 
-.char-list__item:hover .char-list__avatar img {
-    transform: scale(1.05) rotate(-3deg);
+/* 名稱 + 底線 wrapper */
+.char-list__name-group {
+    display: inline-block;
+}
+
+.char-list__name-group .section-deco-line {
+    margin-bottom: 20px;
 }
 
 /* 文字內容 */
@@ -220,55 +216,38 @@
     line-height: 1.8;
     margin-bottom: 30px;
     max-width: 480px;
-    padding: 0 20px;
 }
 
 /* 拍立得照片區 */
 .char-list__polaroids {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 15px;
     position: relative;
     z-index: 1;
+    width: 100%;
 }
 
 .polaroid {
-    background-color: #fff;
-    padding: 6px 6px 30px 6px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     width: 140px;
-    transition: all 0.3s ease;
-    border: 1px solid rgba(0,0,0,0.05);
 }
 
 .polaroid img {
     width: 100%;
     height: auto;
     display: block;
-    background-color: #f0f0f0;
 }
 
 /* 左右旋轉與 Hover 效果 */
-.polaroid--left { transform: rotate(-6deg) translateY(10px); }
-.polaroid--right { transform: rotate(6deg); }
+.polaroid--left { transform: rotate(3.52deg); }
+.polaroid--right { transform: rotate(-1.75deg); }
 
-.char-list__item:hover .polaroid--left {
-    transform: rotate(-8deg) scale(1.1) translateY(0);
-    z-index: 3;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-}
 
-.char-list__item:hover .polaroid--right {
-    transform: rotate(8deg) scale(1.1) translateY(0);
-    z-index: 3;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-}
-
-/* 角色顏色 Helper Classes */
-.text-blue { color: #10669E; }
-.text-red { color: #E74C3C; }
-.text-green { color: #2ECC71; }
-.text-pink { color: #E91E63; }
+/* 角色名稱顏色 — BEM modifier */
+.char-list__name--blue  { color: #10669E; }
+.char-list__name--red   { color: #E74C3C; }
+.char-list__name--green { color: #2ECC71; }
+.char-list__name--pink  { color: #E91E63; }
 
 
 /* =========================================
@@ -291,6 +270,14 @@
         padding-top: 20px;
     }
 
+    /* 桌面雲朵顯示 */
+    .char-hero__cloud { display: block; }
+
+    /* 浮動雲朵：px 定位（設計稿 1680px 基準） */
+    .char-hero__cloud--1 { width: 202.72px; left: 11.8%;  top: 30%; }
+    .char-hero__cloud--2 { width: 202.72px; left: 68.75%; top: 20%; }
+    .char-hero__cloud--3 { width: 274px;    left: 76.4%;  top: 32%; }
+
     .char-hero .hero-wave-bottom svg { height: 60px; }
 
     .char-hero__title img {
@@ -308,7 +295,7 @@
 
     .char-hero__visual {
         max-width: 800px;
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 897 / 610;
     }
 
 
@@ -322,7 +309,7 @@
         display: flex;
         flex-direction: column;
         gap: 100px;
-        max-width: 1100px;
+        max-width: 800px;
         margin: 0 auto;
     }
 
@@ -332,42 +319,50 @@
         grid-template-columns: 1fr 1fr; /* 左右兩欄 */
         column-gap: 60px;
         align-items: center;
-        text-align: center;
+        text-align: left;
     }
 
     /* 頭像跨行設定 */
     .char-list__avatar {
         width: 100%;
-        max-width: 380px;
-        margin: 0 auto;
+        height: 400px;
+        max-width: none;
+        margin: 0;
         grid-row: 1 / 5; /* 讓圖片佔據 1~4 行的高度 */
     }
 
     /* 內容元素設定 */
-    .char-list__name,
-    .section-deco-line,
     .char-list__desc,
     .char-list__polaroids {
-        justify-self: center;
+        justify-self: start;
         width: 100%;
+    }
+
+    /* 底線寬度跟隨 h2 文字 */
+    .char-list__name-group {
+        display: inline-block; /* 收縮至 h2 文字寬 */
+        justify-self: start;
+        width: auto; /* 不強制全寬，跟著文字走 */
+    }
+    .char-list__name-group .section-deco-line {
+        width: 100%; /* 跟著 wrapper 寬，即 h2 文字寬 */
+        margin-bottom: 20px;
     }
 
     .char-list__name { font-size: 2.2rem; margin-bottom: 10px; }
     .char-list__desc { max-width: 400px; margin-bottom: 30px; font-size: 1.1rem; }
-    .char-list__polaroids { margin-top: 10px; }
+    .char-list__polaroids { margin-top: 10px; margin-left: -20px; }
     .polaroid { width: 150px; }
 
     /* 奇數項 (圖左 / 文右) */
     .char-list__item:nth-child(odd) .char-list__avatar { grid-column: 1; }
-    .char-list__item:nth-child(odd) .char-list__name,
-    .char-list__item:nth-child(odd) .section-deco-line,
+    .char-list__item:nth-child(odd) .char-list__name-group,
     .char-list__item:nth-child(odd) .char-list__desc,
     .char-list__item:nth-child(odd) .char-list__polaroids { grid-column: 2; }
 
     /* 偶數項 (圖右 / 文左) */
     .char-list__item:nth-child(even) .char-list__avatar { grid-column: 2; }
-    .char-list__item:nth-child(even) .char-list__name,
-    .char-list__item:nth-child(even) .section-deco-line,
+    .char-list__item:nth-child(even) .char-list__name-group,
     .char-list__item:nth-child(even) .char-list__desc,
     .char-list__item:nth-child(even) .char-list__polaroids { grid-column: 1; }
 }
