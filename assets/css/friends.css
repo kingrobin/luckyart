@@ -149,7 +149,7 @@
 /* --- 基礎設定 (手機優先) --- */
 .char-list {
     background-color: #FFF9E5; /* 溫暖的淺黃色背景 */
-    padding: 60px 0 100px 0;
+    padding: 60px 0 0 0;
     overflow: hidden;
     position: relative;
 }
@@ -162,16 +162,16 @@
 }
 
 /* 左側 */
-.bg-deco--l-1 { width: 106px;  height: auto; left: -52px; top: 10%; }
-.bg-deco--l-2 { width: 153px;  height: auto; left: 7px;   top: 40%; }
-.bg-deco--l-3 { width: 148px;  height: auto; left: -89px; top: 70%; }
+.bg-deco--l-1 { width: 106px;  height: auto; left: -26px; top: 5%; }
+.bg-deco--l-2 { width: 120px;  height: auto; left: -13px;  top: 32%; }
+.bg-deco--l-3 { width: 118px;  height: auto; left: -16px; top: 75%; }
 
 /* 右側 */
-.bg-deco--r-1 { width: 80px;  height: auto; right: 0; top: 11%; }
-.bg-deco--r-2 { width: 77px;   height: auto; right: 0; top: 25%; }
-.bg-deco--r-3 { width: 129px;  height: auto; right: 0; top: 45%; }
-.bg-deco--r-4 { width: 128px;  height: auto; right: 0; top: 65%; }
-.bg-deco--r-5 { width: 146px;  height: auto; right: 0; top: 85%; }
+.bg-deco--r-1 { width: 90px;  height: auto; right: -22px; top: 16%; }
+.bg-deco--r-2 { width: 47px;   height: auto; right: 0; top: 35%; }
+.bg-deco--r-3 { width: 129px;  height: auto; right: -30px; top: 25%; }
+.bg-deco--r-4 { width: 128px;  height: auto; right: -20px; top: 49%; }
+.bg-deco--r-5 { width: 126px;  height: auto; right: -40px; top: 65%; }
 
 /* 列表容器：手機版垂直堆疊 */
 .char-list__grid {
@@ -325,14 +325,14 @@
 
 
     /* --- BG Deco 桌面版 --- */
-    .bg-deco--l-1 { width: 212px; }
-    .bg-deco--l-2 { width: 306px; }
-    .bg-deco--l-3 { width: 295px; }
-    .bg-deco--r-1 { width: 241px; top: 5%; }
-    .bg-deco--r-2 { width: 154px; }
-    .bg-deco--r-3 { width: 258px; }
-    .bg-deco--r-4 { width: 256px; }
-    .bg-deco--r-5 { width: 291px; }
+    .bg-deco--l-1 { width: 212px; left: -52px; top: 10%; }
+    .bg-deco--l-2 { width: 306px; left: 7px; top: 40%; }
+    .bg-deco--l-3 { width: 295px; left: -89px; top: 70%; }
+    .bg-deco--r-1 { width: 241px; right: 0; top: 11%; }
+    .bg-deco--r-2 { width: 154px; right: 0; top: 25%; }
+    .bg-deco--r-3 { width: 258px; right: 0; top: 45%; }
+    .bg-deco--r-4 { width: 256px; right: 0; top: 65%; }
+    .bg-deco--r-5 { width: 291px; right: 0; top: 85%; }
 
     /* --- Character List 調整 (左右交錯版) --- */
     .char-list {
@@ -385,7 +385,7 @@
     .char-list__name { font-size: 2.2rem; margin-bottom: 10px; }
     .char-list__desc { max-width: 400px; margin-bottom: 30px; font-size: 1.1rem; }
     .char-list__polaroids { margin-top: 10px; margin-left: -20px; }
-    .polaroid { width: 150px; }
+    .polaroid { width: 200px; }
 
     /* 奇數項 (圖左 / 文右) */
     .char-list__item:nth-child(odd) .char-list__avatar-wrap { grid-column: 1; }
@@ -399,9 +399,6 @@
     .char-list__item:nth-child(even) .char-list__desc,
     .char-list__item:nth-child(even) .char-list__polaroids { grid-column: 1; }
 
-    /* --- 角色裝飾桌面版 --- */
-    .char-deco--crayon-1 { width: 120px; height: auto; left: -20px; top: -50px; }
-    .char-deco--crayon-2 { width: 70px; height: auto; right: 0; bottom: -20px; }
 }
 
 /* =========================================
@@ -418,14 +415,25 @@
 .char-deco--crayon-2 { width: 50px;  height: auto;  right: -20px;  bottom: -20px; }
 
 /* 彩色筆姊姊 */
-.char-deco--sis-1    { width: 80px;  height: 80px;  right: -30px;  bottom: 110px; }
-.char-deco--sis-2    { width: 90px;  height: 90px;  right: -110px; bottom: 80px;  }
+.char-deco--sis-1    { width: 45px;  height: auto;  right: -40px;  bottom: 60px; }
+.char-deco--sis-2    { width: 45px;  height: auto;  right: -80px;  bottom: 40px; }
 
 /* 粉彩弟弟 */
-.char-deco--bro-1    { width: 70px;  height: 70px;  right: 0;      }
-.char-deco--bro-2    { width: 60px;  height: 60px;  bottom: 30px;  }
+.char-deco--bro-1    { width: 50px;  height: auto;  right: -20px;  }
+.char-deco--bro-2    { width: 50px;  height: auto;  bottom: 10px;  left: 0; }
 
 /* 彩繪辣媽 */
-.char-deco--mom-1    { width: 70px;  height: 70px;  }
-.char-deco--mom-2    { width: 75px;  height: 75px;  bottom: 30px;  right: 20px;  }
+.char-deco--mom-1    { width: 50px;  height: auto;  left: -60px;  top: 30px; }
+.char-deco--mom-2    { width: 55px;  height: auto;  bottom: 30px;  right: -40px; }
+
+/* --- 角色裝飾桌面版 --- */
+@media (min-width: 992px) {
+    .char-deco--crayon-1 { width: 120px; height: auto; left: 0; top: -30px; }
+    .char-deco--crayon-2 { width: 70px; height: auto; right: -20px; bottom: -10px; }
+    .char-deco--sis-1    { width: 80px; height: 80px; right: -30px; bottom: 110px; }
+    .char-deco--sis-2    { width: 90px; height: 90px; right: -110px; bottom: 80px; }
+    .char-deco--bro-1    { width: 70px; height: 70px; right: 0; }
+    .char-deco--bro-2    { width: 60px; height: 60px; bottom: 30px; left: auto; }
+    .char-deco--mom-1    { width: 70px; height: 70px; top: 80px; left: -30px; }
+    .char-deco--mom-2    { width: 75px; height: 75px; bottom: 30px; right: 20px; }
 }
