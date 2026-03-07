@@ -422,6 +422,7 @@
     flex-direction: column;
     align-items: flex-start;
     margin-bottom: 10px;
+    position: relative;
 }
 
 .contact-form-section .form-group.align-top {

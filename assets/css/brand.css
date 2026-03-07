@@ -606,7 +606,7 @@ main > section.cta-banner {
     .hero-deco--4 { left: 35.07%; top: 659px;  width: 125px; height: 132px; transform: matrix(-0.99, 0.1, 0.1, 0.99, 0, 0); }
     /* 右側 */
     .hero-deco--5 { right: 27.19%; top: 81px;   width: 50px;  height: 48px; }
-    .hero-deco--6 { right: 17.55%; top: 52.77%; width: calc(100% - 72.07% - 17.55%); transform: rotate(-9.43deg); }
+    .hero-deco--6 { left: auto; right: 17.55%; top: 52.77%; width: calc(100% - 72.07% - 17.55%); transform: rotate(-9.43deg); }
     .hero-deco--7 { right: -2%;    top: 534px;  width: 217px; height: 172px; }
 
     /* --- Global Section --- */
@@ -683,11 +683,11 @@ main > section.cta-banner {
     .card-content p { text-align: center; color: #555; }
 
     /* --- Production Section --- */
-    .production-section { padding: 80px 0; }
-    .production-slider-wrapper { padding: 0 60px; }
+    .production-section { padding: 50px 0 0; }
+    .production-slider-wrapper { width: 80%; margin: 0 auto; padding: 0; }
     .production-card { min-width: calc(33.333% - 14px); }
-    .prev-btn { left: 0; width: 50px; height: 50px; }
-    .next-btn { right: 0; width: 50px; height: 50px; }
+    .prev-btn { left: -20px; width: 50px; height: 50px; }
+    .next-btn { right: -20px; width: 50px; height: 50px; }
 
     /* --- Quality Assurance --- */
     .quality-assurance-section { padding: 80px 0 0 0; }

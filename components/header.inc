@@ -120,7 +120,8 @@
             </div>
 
             <div class="mobile-menu-illustration">
-                <img src="https://luckyart.com.tw/assets/img/ui/illustration-footer.png" alt="Cute Illustration" style="max-width: 150px; opacity: 0.9;">
+                <img src="assets/img/index/brand-mascot-left@2x.png" alt="角色裝飾" class="mobile-menu-mascot mobile-menu-mascot--left">
+                <img src="assets/img/index/brand-mascot-right@2x.png" alt="角色裝飾" class="mobile-menu-mascot mobile-menu-mascot--right">
             </div>
         </div>
     </div>

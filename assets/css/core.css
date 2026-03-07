@@ -349,6 +349,10 @@ main > section:last-child {
     position: absolute;
     pointer-events: none;
     z-index: 0;
+    display: none;
+}
+@media (min-width: 768px) {
+    .bg-deco { display: block; }
 }
 
 /* 左側 */

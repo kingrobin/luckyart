@@ -119,6 +119,23 @@ document.addEventListener('DOMContentLoaded', () => {
             ease: 'power2.out',
             clearProps: 'all'
         }, '-=0.3');
+
+        // 箭頭 loop — clip-path 遮罩掃動
+        // arrow-1: 水平，從左往右
+        gsap.fromTo('.map-arrow-1',
+            { clipPath: 'inset(0 100% 0 0)' },
+            { clipPath: 'inset(0 0% 0 0)', duration: 1.2, ease: 'power1.inOut', repeat: -1, repeatDelay: 0.8 }
+        );
+        // arrow-2: 垂直，從上往下
+        gsap.fromTo('.map-arrow-2',
+            { clipPath: 'inset(0 0 100% 0)' },
+            { clipPath: 'inset(0 0 0% 0)', duration: 1.2, ease: 'power1.inOut', repeat: -1, repeatDelay: 0.8, delay: 0.3 }
+        );
+        // arrow-3: 垂直，從下往上
+        gsap.fromTo('.map-arrow-3',
+            { clipPath: 'inset(100% 0 0 0)' },
+            { clipPath: 'inset(0% 0 0 0)', duration: 1.2, ease: 'power1.inOut', repeat: -1, repeatDelay: 0.8, delay: 0.6 }
+        );
     }
 
     /* -----------------------------------------

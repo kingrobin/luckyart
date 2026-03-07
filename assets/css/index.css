@@ -700,7 +700,8 @@
     .hero-info-cloud {
         position: absolute;
         top: 100px;
-        right: 20px;
+        left: calc(50% + 25%);
+        right: auto;
         z-index: 10;
         padding: 30px 40px;
         background: #fff;
@@ -837,7 +838,8 @@
     .hero-info-cloud {
         position: absolute;
         top: 110px;
-        right: 8%;
+        left: calc(50% + 25%);
+        right: auto;
         border-radius: 0;
         padding: 40px 30px;
         margin: 0;
@@ -846,6 +848,8 @@
     /* --- Brand：桌面版覆蓋 --- */
     .brand-section { padding: 150px 0 180px 0; overflow: visible; }
     .brand-visual { display: flex; flex: 1; position: absolute; justify-content: center; align-items: center; height: auto; }
+    .brand-visual.side-left { left: calc(50% - 30%); right: auto; transform: translateX(-50%); }
+    .brand-visual.side-right { right: calc(50% - 30%); left: auto; transform: translateX(50%); }
     .brand-mascots { position: absolute; width: 354px; height: auto; right: 15%; bottom: 5%; left: auto; }
     .brand-mascot--right { width: 171px; height: auto; }
     .brand-mascot--left { width: 170px; height: auto; }
@@ -985,7 +989,8 @@
     /* 營業時間復原 */
     .hero-info-cloud {
         top: 130px;
-        right: 350px;
+        left: calc(50% + 25%);
+        right: auto;
     }
 }
 

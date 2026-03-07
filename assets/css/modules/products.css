@@ -10,6 +10,7 @@
     margin-bottom: 50px;
 }
 .product-grid .product-card:last-child { display: none; }
+.product-section .product-grid .product-card:last-child { display: flex; }
 
 .product-card {
     border-radius: 20px;
@@ -128,24 +129,29 @@
     display: inline-block;
 }
 
-/* [獨家] & [熱銷] - 實心橘底 */
-.tag-exclusive, .tag-hot {
-    background-color: #FF7043;
+/* [熱銷] - 黃 */
+.tag-hot {
+    background-color: var(--accent-color);
     color: #fff;
-    border: 1px solid #FF7043;
 }
 
-/* [特惠] - 實心橘底 */
-.tag-sale {
-    background-color: #FF7043;
+/* [獨家] - 橘 */
+.tag-exclusive {
+    background-color: var(--orange-color);
     color: #fff;
-    border: 1px solid #FF7043;
 }
 
-/* [環保] - 實心綠底 */
+/* [環保] - 綠 */
 .tag-eco {
-    background-color: #4CAF50;
+    background-color: var(--green-color);
     color: #fff;
+}
+
+/* [特惠] - 紅框紅字 */
+.tag-sale {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
 }
 
 

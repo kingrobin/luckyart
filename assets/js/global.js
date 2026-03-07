@@ -466,6 +466,21 @@ function initSimpleSlider(sliderId) {
         });
     });
 
+    // Touch swipe 支援
+    let touchStartX = 0;
+    let touchEndX = 0;
+    track.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    track.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 40) {
+            moveToSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1);
+            resetAutoPlay();
+        }
+    }, { passive: true });
+
     // 自動播放控制
     const startAutoPlay = () => {
         autoPlayInterval = setInterval(() => {

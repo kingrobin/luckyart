@@ -269,6 +269,7 @@
 .tag-new-text { color: #D32F2F; font-weight: bold; margin-right: 5px; }
 .product-model { color: #888; font-size: 0.95rem; margin-bottom: 15px; }
 .product-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 25px; }
+.product-info-panel .tag { font-size: 1rem; }
 .age-text { font-size: 0.9rem; color: #666; margin-left: 5px; }
 .product-features { color: #555; line-height: 1.8; margin-bottom: 25px; padding-left: 20px; }
 
@@ -278,7 +279,7 @@
 
 .product-variants { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
 .variant-btn { background-color: #fff; border: 1px solid #ccc; color: #555; padding: 8px 18px; border-radius: 4px; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; }
-.variant-btn.active, .variant-btn:hover { border-color: #D32F2F; color: #D32F2F; font-weight: bold; }
+.variant-btn.active, .variant-btn:hover { background-color: var(--primary-color); border-color: var(--primary-color); color: #fff; font-weight: bold; }
 
 .product-actions { margin-bottom: 30px; }
 .btn-add-to-cart {
@@ -451,6 +452,12 @@ main > section.category-section--not-found:last-child { padding-bottom: 0; }
         top: 120px;
     }
     .product-info-panel { flex: 1; }
+    .product-actions {
+        display: flex;
+        justify-content: left;
+        gap: 20px;
+        margin-top: 40px;
+    }
 }
 
 /* --- 1200px+ (大螢幕) --- */

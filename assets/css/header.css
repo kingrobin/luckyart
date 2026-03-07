@@ -76,7 +76,7 @@
     width: 100%;
     height: 100vh;
     background-color: #c0392b; /* 品牌紅 */
-    z-index: 9999;
+    z-index: 10000;
 
     /* 動畫設定：淡入淡出 */
     visibility: hidden;
@@ -206,8 +206,15 @@
 
 .mobile-menu-illustration {
     margin-top: auto;
-    text-align: right;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: flex-end;
     padding-top: 20px;
+}
+.mobile-menu-mascot {
+    width: 100px;
+    height: auto;
 }
 
 /* =========================================
