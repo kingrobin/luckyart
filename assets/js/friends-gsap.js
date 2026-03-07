@@ -4,6 +4,9 @@
 document.addEventListener('DOMContentLoaded', () => {
     gsap.registerPlugin(ScrollTrigger);
 
+    // Helper：快速產生 scrollTrigger 設定
+    const st = (trigger, start = 'top 85%') => ({ trigger, start, once: true });
+
     /* -----------------------------------------
        1. Hero — 標題 & 描述淡入
        ----------------------------------------- */
@@ -76,11 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
             duration: 0.6,
             ease: 'power2.out',
             clearProps: 'all',
-            scrollTrigger: {
-                trigger: item,
-                start: 'top 90%',
-                once: true
-            }
+            scrollTrigger: st(item, 'top 90%')
         });
     });
 
@@ -134,11 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
             stagger: 0.1,
             ease: 'power2.out',
             clearProps: 'all',
-            scrollTrigger: {
-                trigger: '.merch-section .product-grid',
-                start: 'top 90%',
-                once: true
-            }
+            scrollTrigger: st('.merch-section .product-grid', 'top 90%')
         });
     }
 

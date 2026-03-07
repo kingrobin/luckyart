@@ -4,6 +4,9 @@
 document.addEventListener('DOMContentLoaded', () => {
     gsap.registerPlugin(ScrollTrigger);
 
+    // Helper：快速產生 scrollTrigger 設定
+    const st = (trigger, start = 'top 85%') => ({ trigger, start, once: true });
+
     /* -----------------------------------------
        1. Hero — 標題 & 按鈕淡入
        ----------------------------------------- */
@@ -119,11 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
         y: 15,
         duration: 0.5,
         ease: 'power2.out',
-        scrollTrigger: {
-            trigger: '.hero-info-cloud',
-            start: 'top 95%',
-            once: true
-        }
+        scrollTrigger: st('.hero-info-cloud', 'top 95%')
     });
 
     /* -----------------------------------------
@@ -134,11 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: 0.6,
         ease: 'power2.out',
         clearProps: 'all',
-        scrollTrigger: {
-            trigger: '.feature-row',
-            start: 'top 85%',
-            once: true
-        }
+        scrollTrigger: st('.feature-row')
     });
 
     // Feature deco 漂浮
@@ -164,19 +159,10 @@ document.addEventListener('DOMContentLoaded', () => {
             y: 20,
             duration: 0.5,
             ease: 'power2.out',
-            scrollTrigger: {
-                trigger: '.feature-slide',
-                start: 'top 85%',
-                once: true
-            }
+            scrollTrigger: st('.feature-slide')
         });
 
         // superman & brother — 垂直滑入
-        const slideTrigger = {
-            trigger: '.feature-slide__visual',
-            start: 'top 85%',
-            once: true
-        };
         gsap.from(['.feature-slide__char--superman', '.feature-slide__char--brother'], {
             opacity: 0,
             y: -60,
@@ -184,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
             stagger: 0.15,
             ease: 'power2.out',
             clearProps: 'all',
-            scrollTrigger: slideTrigger
+            scrollTrigger: st('.feature-slide__visual')
         });
 
         // sister — 斜向滑入
@@ -196,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
             delay: 0.3,
             ease: 'power2.out',
             clearProps: 'all',
-            scrollTrigger: { ...slideTrigger }
+            scrollTrigger: st('.feature-slide__visual')
         });
 
         // 溜滑梯雲朵漂浮
@@ -221,11 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
             stagger: 0.1,
             ease: 'power2.out',
             clearProps: 'all',
-            scrollTrigger: {
-                trigger: '.product-section .product-grid',
-                start: 'top 90%',
-                once: true
-            }
+            scrollTrigger: st('.product-section .product-grid', 'top 90%')
         });
     }
 
@@ -254,11 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
             stagger: 0.08,
             ease: 'power2.out',
             clearProps: 'all',
-            scrollTrigger: {
-                trigger: '.reviews-wrapper',
-                start: 'top 90%',
-                once: true
-            }
+            scrollTrigger: st('.reviews-wrapper', 'top 90%')
         });
     }
 
@@ -273,11 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
             duration: 0.6,
             ease: 'power2.out',
             clearProps: 'all',
-            scrollTrigger: {
-                trigger: blob,
-                start: 'top 85%',
-                once: true
-            }
+            scrollTrigger: st(blob)
         });
     });
 
@@ -307,11 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
             duration: 0.6,
             ease: 'back.out(1.2)',
             clearProps: 'all',
-            scrollTrigger: {
-                trigger: '.quality-visual',
-                start: 'top 85%',
-                once: true
-            }
+            scrollTrigger: st('.quality-visual')
         });
 
         gsap.from('.badge-quality', {
@@ -321,11 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
             delay: 0.3,
             ease: 'back.out(2)',
             clearProps: 'all',
-            scrollTrigger: {
-                trigger: '.quality-visual',
-                start: 'top 85%',
-                once: true
-            }
+            scrollTrigger: st('.quality-visual')
         });
 
         const certImgs = gsap.utils.toArray('.cert-img');
@@ -336,11 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 stagger: 0.1,
                 ease: 'power2.out',
                 clearProps: 'all',
-                scrollTrigger: {
-                    trigger: '.cert-group',
-                    start: 'top 90%',
-                    once: true
-                }
+                scrollTrigger: st('.cert-group', 'top 90%')
             });
         }
     }

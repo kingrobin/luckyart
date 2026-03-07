@@ -4,6 +4,9 @@
 document.addEventListener('DOMContentLoaded', () => {
     gsap.registerPlugin(ScrollTrigger);
 
+    // Helper：快速產生 scrollTrigger 設定
+    const st = (trigger, start = 'top 85%') => ({ trigger, start, once: true });
+
     /* -----------------------------------------
        1. Hero — 標題 & 描述淡入
        ----------------------------------------- */
@@ -71,13 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
        ----------------------------------------- */
     const mapWrap = document.querySelector('.global-map-wrap');
     if (mapWrap) {
-        const mapTl = gsap.timeline({
-            scrollTrigger: {
-                trigger: '.brand-global',
-                start: 'top 85%',
-                once: true
-            }
-        });
+        const mapTl = gsap.timeline({ scrollTrigger: st('.brand-global') });
 
         // 地圖淡入
         mapTl.from('.global-map-img', {
@@ -149,11 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
             stagger: 0.12,
             ease: 'power2.out',
             clearProps: 'all',
-            scrollTrigger: {
-                trigger: '.advantage-grid',
-                start: 'top 90%',
-                once: true
-            }
+            scrollTrigger: st('.advantage-grid', 'top 90%')
         });
     }
 
@@ -167,11 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
             opacity: 0,
             duration: 0.6,
             ease: 'power2.out',
-            scrollTrigger: {
-                trigger: '.about-workshop__content',
-                start: 'top 85%',
-                once: true
-            }
+            scrollTrigger: st('.about-workshop__content')
         });
         gsap.from('.about-workshop__diagram', {
             opacity: 0,
@@ -179,11 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
             duration: 0.6,
             ease: 'back.out(1.2)',
             clearProps: 'all',
-            scrollTrigger: {
-                trigger: '.about-workshop__diagram-box',
-                start: 'top 85%',
-                once: true
-            }
+            scrollTrigger: st('.about-workshop__diagram-box')
         });
 
         // Philosophy 文字 stagger 淡入
@@ -196,11 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 stagger: 0.12,
                 ease: 'power2.out',
                 clearProps: 'all',
-                scrollTrigger: {
-                    trigger: '.about-workshop__philosophy',
-                    start: 'top 90%',
-                    once: true
-                }
+                scrollTrigger: st('.about-workshop__philosophy', 'top 90%')
             });
         }
 
@@ -223,13 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
        ----------------------------------------- */
     const ctaBanner = document.querySelector('.cta-banner');
     if (ctaBanner) {
-        const ctaTl = gsap.timeline({
-            scrollTrigger: {
-                trigger: '.cta-banner',
-                start: 'top 85%',
-                once: true
-            }
-        });
+        const ctaTl = gsap.timeline({ scrollTrigger: st('.cta-banner') });
 
         ctaTl.from('.cta-banner__title', {
             opacity: 0,

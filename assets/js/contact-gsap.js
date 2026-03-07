@@ -1,8 +1,11 @@
 /* =========================================
-   contact.js - 聯絡我們頁 GSAP 動畫
+   contact-gsap.js - 聯絡我們頁 GSAP 動畫
    ========================================= */
 document.addEventListener('DOMContentLoaded', () => {
     gsap.registerPlugin(ScrollTrigger);
+
+    // Helper：快速產生 scrollTrigger 設定
+    const st = (trigger, start = 'top 85%') => ({ trigger, start, once: true });
 
     /* -----------------------------------------
        1. Hero 背景視差
@@ -32,11 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
             stagger: 0.1,
             ease: 'power2.out',
             clearProps: 'all',
-            scrollTrigger: {
-                trigger: '.contact-grid',
-                start: 'top 90%',
-                once: true
-            }
+            scrollTrigger: st('.contact-grid', 'top 90%')
         });
     }
 
@@ -51,11 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
             stagger: 0.08,
             ease: 'power2.out',
             clearProps: 'all',
-            scrollTrigger: {
-                trigger: '.contact-person-grid',
-                start: 'top 90%',
-                once: true
-            }
+            scrollTrigger: st('.contact-person-grid', 'top 90%')
         });
     }
 
