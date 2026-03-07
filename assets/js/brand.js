@@ -18,8 +18,10 @@ document.addEventListener('DOMContentLoaded', function() {
             slidesOffsetBefore: 20,
             slidesOffsetAfter: 20,
 
-            // 啟用滑鼠滾輪控制 (選用，讓電腦版更順)
-            mousewheel: true,
+            // 啟用滑鼠滾輪控制，到底時釋放給頁面繼續滾
+            mousewheel: {
+                releaseOnEdges: true,
+            },
 
             // ★ 關鍵：連動下方的捲動條
             scrollbar: {

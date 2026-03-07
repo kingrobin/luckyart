@@ -377,7 +377,7 @@
 
 /* Swiper 滾動條 */
 .history-timeline__scrollbar {
-    position: relative; width: 200px !important; max-width: 80%; height: 7px; background-color: #f0f0f0; border-radius: 10px; margin: 40px auto 0 auto !important; cursor: pointer; left: 50% !important; transform: translateX(-50%);
+    position: relative; width: 200px !important; max-width: 80%; height: 6px !important; background-color: #f0f0f0; border-radius: 10px; margin: 0 auto !important; cursor: pointer; left: 50% !important; transform: translateX(-50%);
 }
 .history-timeline__scrollbar .swiper-scrollbar-drag {
     background-color: var(--primary-color, #D93724); border-radius: 10px; cursor: grab; transition: background-color 0.3s;
@@ -503,6 +503,11 @@
 .history-card--17 .history-card__img { position: relative; top: 52px; }
 .history-card--18 { width: 130px !important; height: 160px !important; left: -1390px; top: 123px; margin-right: -1390px; }
 
+@media (max-width: 767px) {
+    .history-timeline__wrapper { zoom: 0.7; padding-top: 160px; }
+    .history-timeline__wrapper::before { top: 416px; transform: none; }
+    .history-card__desc { font-size: 1.2rem; }
+}
 
 /* =========================================
    9. About Workshop (創意工作坊)

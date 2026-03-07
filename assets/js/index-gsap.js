@@ -162,27 +162,37 @@ document.addEventListener('DOMContentLoaded', () => {
             scrollTrigger: st('.feature-slide')
         });
 
-        // superman & brother — 垂直滑入
-        gsap.from(['.feature-slide__char--superman', '.feature-slide__char--brother'], {
-            opacity: 0,
-            y: -60,
-            duration: 0.6,
-            stagger: 0.15,
-            ease: 'power2.out',
-            clearProps: 'all',
-            scrollTrigger: st('.feature-slide__visual')
+        // superman — scrub 垂直滑入
+        gsap.from('.feature-slide__char--superman', {
+            y: -240,
+            scrollTrigger: {
+                trigger: '.feature-slide__visual',
+                start: 'top 90%',
+                end: 'top 30%',
+                scrub: 1
+            }
+        });
+        // brother — scrub 垂直滑入（稍微錯開範圍）
+        gsap.from('.feature-slide__char--brother', {
+            y: -160,
+            scrollTrigger: {
+                trigger: '.feature-slide__visual',
+                start: 'top 85%',
+                end: 'top 25%',
+                scrub: 1
+            }
         });
 
-        // sister — 斜向滑入
+        // sister — scrub 斜向滑入
         gsap.from('.feature-slide__char--sister', {
-            opacity: 0,
-            x: 80,
-            y: -60,
-            duration: 0.6,
-            delay: 0.3,
-            ease: 'power2.out',
-            clearProps: 'all',
-            scrollTrigger: st('.feature-slide__visual')
+            x: 150,
+            y: -120,
+            scrollTrigger: {
+                trigger: '.feature-slide__visual',
+                start: 'top 80%',
+                end: 'top 20%',
+                scrub: 1
+            }
         });
 
         // 溜滑梯雲朵漂浮
