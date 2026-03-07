@@ -380,7 +380,7 @@
     position: relative; width: 200px !important; max-width: 80%; height: 7px; background-color: #f0f0f0; border-radius: 10px; margin: 40px auto 0 auto !important; cursor: pointer; left: 50% !important; transform: translateX(-50%);
 }
 .history-timeline__scrollbar .swiper-scrollbar-drag {
-    background-color: var(--primary-color, #D93724); border-radius: 10px; cursor: grab; transition: background-color 0.3s; max-width: 60px;
+    background-color: var(--primary-color, #D93724); border-radius: 10px; cursor: grab; transition: background-color 0.3s;
 }
 .history-timeline__scrollbar .swiper-scrollbar-drag:active { cursor: grabbing; background-color: #b71c1c; }
 
@@ -436,7 +436,7 @@
 .history-card--bottom .history-card__body .history-card__image-box { padding: 0; max-width: 160px; }
 .history-card--bottom .history-card__body .history-card__content { padding: 0 0 0 10px; border-left: 5px solid #f2f2f2; }
 .history-card--top .history-card__body .history-card__content,
-.history-card--top > .history-card__content { padding: 0 0 0 10px; border-left: 5px solid #f2f2f2; }
+.history-card--top > .history-card__content { padding: 0 0 0 10px; border-left: 5px solid #f2f2f2; margin-left: 30px; }
 
 /* 小紅點 */
 .history-card__dot {
@@ -489,14 +489,16 @@
 .history-card--09 { width: 310px !important; height: 200px !important; left: -600px; }
 .history-card--10 { width: 150px !important; height: 100px !important; top: 199px; left: -730px; }
 .history-card--11 { width: 300px !important; height: 370px !important; left: -730px; }
-.history-card--12 { width: 230px !important; height: 200px !important; left: -970px; }
+.history-card--12 { width: 230px !important; height: 200px !important; left: -810px; }
 .history-card--12 .history-card__body { flex-direction: row-reverse; }
+.history-card--12 .history-card__image-box { margin-right: 80px; margin-left: -60px; }
 .history-card--13 { width: 150px !important; height: 100px !important; top: 199px; left: -1030px; }
 .history-card--14 { width: 230px !important; height: 200px !important; left: -1002px; }
 .history-card--15 { width: 350px !important; height: 370px !important; left: -1220px; }
-.history-card--16 { width: 340px !important; height: 200px !important; left: -1260px; }
+.history-card--16 { width: 340px !important; height: 200px !important; left: -1090px; }
 .history-card--16 .history-card__body { flex-direction: row-reverse; }
-.history-card--16.history-card--bottom .history-card__body .history-card__image-box { max-width: 220px; }
+.history-card--16.history-card--bottom .history-card__body .history-card__image-box { max-width: 250px; }
+.history-card--16.history-card--bottom .history-card__body .history-card__content { width: 160px; }
 .history-card--17 { width: 330px !important; height: 370px !important; left: -1430px; }
 .history-card--17 .history-card__img { position: relative; top: 52px; }
 .history-card--18 { width: 130px !important; height: 160px !important; left: -1390px; top: 123px; margin-right: -1390px; }
