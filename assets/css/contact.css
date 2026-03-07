@@ -45,21 +45,8 @@
 /* 波浪連接處 */
 .contact-hero .hero-wave-bottom {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
+    bottom: 0; left: 0;
     z-index: 5;
-    line-height: 0;
-    overflow: hidden;
-}
-
-.contact-hero .hero-wave-bottom svg {
-    width: 100%;
-    height: 35px;
-}
-
-.contact-hero .hero-wave-bottom path {
-    fill: #FFF9DA;
 }
 
 /* --- Hero Desktop (992px+) --- */
@@ -68,10 +55,6 @@
         height: 600px;
         min-height: 60vh;
         padding-top: 20px;
-    }
-
-    .contact-hero .hero-wave-bottom svg {
-        height: 60px;
     }
 
     /* .breadcrumb-on-image 已移至 core.css */
@@ -84,10 +67,11 @@
 
 .contact-info-section {
     background-color: var(--bg-light-yellow);
-    padding: 60px 0 60px;
+    padding: 30px 0 120px;
     position: relative;
 }
 @media (min-width: 992px) {
+    .contact-info-section { padding: 60px 0 60px; }
     .contact-info-section .container { padding-bottom: 120px; }
 }
 
@@ -115,7 +99,7 @@
 .contact-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 15px;
 }
 
 .contact-card {
@@ -124,14 +108,15 @@
     padding: 20px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.05);
     display: flex;
-    flex-direction: column;
-    gap: 20px;
+    flex-direction: row;
+    gap: 15px;
     position: relative;
+    align-items: flex-start;
 }
 
 .card-img-wrap {
-    width: 100%;
-    aspect-ratio: 4/3;
+    width: 33%;
+    aspect-ratio: 1/1;
     border-radius: 15px;
     overflow: hidden;
     flex-shrink: 0;
@@ -153,38 +138,40 @@
 .office-title {
     font-size: 1.1rem;
     font-weight: 800;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
     color: #10669E;
 }
 
 .office-addr {
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: #555;
-    margin-bottom: 15px;
+    margin-bottom: 5px;
     line-height: 1.5;
 }
 
 .office-details {
     list-style: none;
     padding: 0;
-    margin: 0 0 15px 0;
+    margin: 0 0 5px 0;
     color: #666;
-    font-size: 0.9rem;
+    font-size: 1rem;
     line-height: 1.6;
 }
 
 .office-hours h4 {
-    font-size: 0.9rem;
+    font-size: 1rem;
     color: #10669E;
     margin-bottom: 5px;
     font-weight: bold;
+    display: inline;
 }
 
 .office-hours p {
-    font-size: 0.9rem;
+    font-size: 1rem;
     color: #10669E;
     margin: 0;
     line-height: 1.4;
+    display: inline;
 }
 
 
@@ -193,14 +180,19 @@
 
     .contact-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
+        gap: 30px;
     }
+
+    .contact-card { gap: 20px; padding: 30px; align-items: center; }
+
+    .office-title { margin-bottom: 10px; }
+    .office-hours h4 { display: block; }
+    .office-hours p { display: block; }
 
     .contact-card.wide-card {
         grid-column: span 2;
         flex-direction: row;
         align-items: center;
-        padding: 30px;
         margin: 0 60px;
     }
 
@@ -226,7 +218,6 @@
     .contact-card:not(.wide-card) .card-img-wrap {
         width: 40%;
         aspect-ratio: 1/1;
-        margin-bottom: 0;
     }
 
     .contact-card:not(.wide-card) .card-text-wrap {
@@ -244,28 +235,29 @@
 
 .contact-person-section {
     background-color: var(--bg-light-green);
-    padding: 60px 0;
+    padding: 30px 0;
 }
 
 .section-wave {
-    width: 100%;
     height: 80px;
     margin-top: -80px;
-    position: relative;
-    z-index: 2;
     overflow: visible;
-    line-height: 0;
 }
 .section-wave svg {
-    display: block;
-    width: 100%;
     height: 80px;
     position: absolute;
     bottom: 0;
 }
 .section-wave--green path { fill: var(--bg-light-green); }
 
-.wave-mascot { display: none; }
+.wave-mascot {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    z-index: 3;
+}
+.wave-mascot--bro { width: 70px; left: calc(50% - 80px); }
+.wave-mascot--sis { width: 90px; left: calc(50% - 10px); }
 
 @media (min-width: 768px) {
     .section-wave { height: 160px; margin-top: -160px; }
@@ -294,7 +286,7 @@
 .contact-person-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 15px;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -381,6 +373,8 @@
 /* --- Contact Persons Desktop (992px+) --- */
 @media (min-width: 992px) {
 
+    .contact-person-section { padding: 60px 0; }
+
     .contact-person-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 30px;
@@ -405,7 +399,7 @@
 
 .contact-form-section {
     background-color: var(--bg-light-yellow);
-    padding: 50px 0 100px;
+    padding: 50px 0 120px;
     position: relative;
 }
 
@@ -427,7 +421,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
 
 .contact-form-section .form-group.align-top {
@@ -503,9 +497,12 @@
 /* --- Contact Form Desktop (992px+) --- */
 @media (min-width: 992px) {
 
+    .contact-form-section { padding: 50px 0 100px; }
+
     .contact-form-section .form-group {
         flex-direction: row;
         align-items: center;
+        margin-bottom: 20px;
     }
 
     .contact-form-section .form-group.align-top {

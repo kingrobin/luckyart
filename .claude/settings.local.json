@@ -9,7 +9,13 @@
       "Bash(xxd:*)",
       "Bash(wc:*)",
       "Bash(grep:*)",
-      "mcp__Claude_Preview__preview_start"
+      "mcp__Claude_Preview__preview_start",
+      "Bash(convert --version)",
+      "Bash(pip3 install cairosvg pillow -q)",
+      "Bash(python3 -:*)",
+      "Bash(node -e \"const sharp = require\\(''sharp''\\); console.log\\(''sharp ok''\\)\")",
+      "Bash(brew install librsvg)",
+      "Bash(python3:*)"
     ]
   }
 }

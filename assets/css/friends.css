@@ -24,14 +24,7 @@
 .char-hero .hero-wave-bottom {
     position: absolute;
     bottom: 0; left: 0;
-    width: 100%;
     z-index: 15;
-    line-height: 0;
-    overflow: hidden;
-}
-.char-hero .hero-wave-bottom svg {
-    width: 100%;
-    height: 35px;
 }
 
 /* .breadcrumb-nav 已移至 core.css 統一管理 */
@@ -72,8 +65,8 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
-    width: 100%;
+    bottom: 2%;
+    width: 150%;
     height: auto;
     z-index: 2;
     pointer-events: none;
@@ -86,12 +79,14 @@
     z-index: 3;
     pointer-events: none;
 }
+.char-hero__cloud--1 { display: block; width: 120px; right: -50px; top: 110px; }
+.char-hero__cloud--2 { display: block; width: 100px; left: -35px; top: 200px; }
 
 /* 主視覺分層容器 */
 .char-hero__visual {
     width: 100%;
-    max-width: 500px;
-    margin: 0 auto;
+    max-width: 400px;
+    margin: -7% auto -5% auto;
     position: relative;
     z-index: 5;
     aspect-ratio: 897 / 610;
@@ -156,7 +151,27 @@
     background-color: #FFF9E5; /* 溫暖的淺黃色背景 */
     padding: 60px 0 100px 0;
     overflow: hidden;
+    position: relative;
 }
+
+/* 背景裝飾 */
+.bg-deco {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 左側 */
+.bg-deco--l-1 { width: 106px;  height: auto; left: -52px; top: 10%; }
+.bg-deco--l-2 { width: 153px;  height: auto; left: 7px;   top: 40%; }
+.bg-deco--l-3 { width: 148px;  height: auto; left: -89px; top: 70%; }
+
+/* 右側 */
+.bg-deco--r-1 { width: 80px;  height: auto; right: 0; top: 11%; }
+.bg-deco--r-2 { width: 77px;   height: auto; right: 0; top: 25%; }
+.bg-deco--r-3 { width: 129px;  height: auto; right: 0; top: 45%; }
+.bg-deco--r-4 { width: 128px;  height: auto; right: 0; top: 65%; }
+.bg-deco--r-5 { width: 146px;  height: auto; right: 0; top: 85%; }
 
 /* 列表容器：手機版垂直堆疊 */
 .char-list__grid {
@@ -175,9 +190,15 @@
 }
 
 /* 角色頭像 */
-.char-list__avatar {
-    height: 240px;
+.char-list__avatar-wrap {
+    position: relative;
+    height: 200px;
     margin-bottom: 20px;
+}
+
+.char-list__avatar {
+    width: 100%;
+    height: 100%;
     position: relative;
     z-index: 2;
     display: flex;
@@ -221,7 +242,7 @@
 /* 拍立得照片區 */
 .char-list__polaroids {
     display: flex;
-    justify-content: flex-start;
+    justify-content: center;
     gap: 15px;
     position: relative;
     z-index: 1;
@@ -270,6 +291,8 @@
         padding-top: 20px;
     }
 
+    .char-hero__cloud-bottom { bottom: -10%; width: 100%; }
+
     /* 桌面雲朵顯示 */
     .char-hero__cloud { display: block; }
 
@@ -277,8 +300,6 @@
     .char-hero__cloud--1 { width: 202.72px; left: 11.8%;  top: 30%; }
     .char-hero__cloud--2 { width: 202.72px; left: 68.75%; top: 20%; }
     .char-hero__cloud--3 { width: 274px;    left: 76.4%;  top: 32%; }
-
-    .char-hero .hero-wave-bottom svg { height: 60px; }
 
     .char-hero__title img {
         max-width: 500px;
@@ -290,19 +311,32 @@
 
     .char-hero__desc {
         font-size: 1.2rem;
-        margin-bottom: 50px;
+        width: 400px;
+        margin: 0 auto 50px auto;
     }
 
     .char-hero__visual {
-        max-width: 800px;
+        width: 960px;
+        max-width: 960px;
+        margin: -2% auto -3% auto;
         aspect-ratio: 897 / 610;
     }
 
 
 
+    /* --- BG Deco 桌面版 --- */
+    .bg-deco--l-1 { width: 212px; }
+    .bg-deco--l-2 { width: 306px; }
+    .bg-deco--l-3 { width: 295px; }
+    .bg-deco--r-1 { width: 241px; top: 5%; }
+    .bg-deco--r-2 { width: 154px; }
+    .bg-deco--r-3 { width: 258px; }
+    .bg-deco--r-4 { width: 256px; }
+    .bg-deco--r-5 { width: 291px; }
+
     /* --- Character List 調整 (左右交錯版) --- */
     .char-list {
-        padding: 80px 0 120px 0;
+        padding: 80px 0 50px 0;
     }
 
     .char-list__grid {
@@ -323,12 +357,11 @@
     }
 
     /* 頭像跨行設定 */
-    .char-list__avatar {
+    .char-list__avatar-wrap {
         width: 100%;
         height: 400px;
-        max-width: none;
         margin: 0;
-        grid-row: 1 / 5; /* 讓圖片佔據 1~4 行的高度 */
+        grid-row: 1 / 5;
     }
 
     /* 內容元素設定 */
@@ -355,14 +388,44 @@
     .polaroid { width: 150px; }
 
     /* 奇數項 (圖左 / 文右) */
-    .char-list__item:nth-child(odd) .char-list__avatar { grid-column: 1; }
+    .char-list__item:nth-child(odd) .char-list__avatar-wrap { grid-column: 1; }
     .char-list__item:nth-child(odd) .char-list__name-group,
     .char-list__item:nth-child(odd) .char-list__desc,
     .char-list__item:nth-child(odd) .char-list__polaroids { grid-column: 2; }
 
     /* 偶數項 (圖右 / 文左) */
-    .char-list__item:nth-child(even) .char-list__avatar { grid-column: 2; }
+    .char-list__item:nth-child(even) .char-list__avatar-wrap { grid-column: 2; }
     .char-list__item:nth-child(even) .char-list__name-group,
     .char-list__item:nth-child(even) .char-list__desc,
     .char-list__item:nth-child(even) .char-list__polaroids { grid-column: 1; }
+
+    /* --- 角色裝飾桌面版 --- */
+    .char-deco--crayon-1 { width: 120px; height: auto; left: -20px; top: -50px; }
+    .char-deco--crayon-2 { width: 70px; height: auto; right: 0; bottom: -20px; }
+}
+
+/* =========================================
+   角色裝飾小圖
+   ========================================= */
+.char-deco {
+    position: absolute;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* 蠟筆超人 */
+.char-deco--crayon-1 { width: 70px; height: auto; left: -20px; top: -50px; }
+.char-deco--crayon-2 { width: 50px;  height: auto;  right: -20px;  bottom: -20px; }
+
+/* 彩色筆姊姊 */
+.char-deco--sis-1    { width: 80px;  height: 80px;  right: -30px;  bottom: 110px; }
+.char-deco--sis-2    { width: 90px;  height: 90px;  right: -110px; bottom: 80px;  }
+
+/* 粉彩弟弟 */
+.char-deco--bro-1    { width: 70px;  height: 70px;  right: 0;      }
+.char-deco--bro-2    { width: 60px;  height: 60px;  bottom: 30px;  }
+
+/* 彩繪辣媽 */
+.char-deco--mom-1    { width: 70px;  height: 70px;  }
+.char-deco--mom-2    { width: 75px;  height: 75px;  bottom: 30px;  right: 20px;  }
 }

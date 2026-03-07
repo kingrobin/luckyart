@@ -18,12 +18,14 @@
 
         <section class="hero-section">
 
+    <!-- 滿版雲朵：直接相對 hero-section 定位 -->
+    <img src="assets/img/index/hero-cloud-left@2x.png"
+         alt="" class="hero-layer hero-cloud-left">
+    <img src="assets/img/index/hero-cloud-right@2x.png"
+         alt="" class="hero-layer hero-cloud-right">
+
     <!-- 裝飾場景：1680px 置中框，back → front -->
     <div class="hero-scene">
-        <img src="assets/img/index/hero-cloud-left@2x.png"
-             alt="" class="hero-layer hero-cloud-left">
-        <img src="assets/img/index/hero-cloud-right@2x.png"
-             alt="" class="hero-layer hero-cloud-right">
         <img src="assets/img/index/hero-casle@2x.png"
              alt="蠟筆城堡" class="hero-layer hero-casle">
         <img src="assets/img/index/hero-mascot-crayon@2x.png"
@@ -34,10 +36,16 @@
              alt="" class="hero-layer hero-mascot-bro">
         <img src="assets/img/index/hero-mascot-sis@2x.png"
              alt="" class="hero-layer hero-mascot-sis">
-        <div class="hero-layer hero-land"></div>
     </div>
 
+    <!-- Polaroid 裝飾 -->
+    <img src="assets/img/index/hero-polaroid-crayon.png" alt="" class="hero-layer hero-polaroid hero-polaroid--crayon">
+    <img src="assets/img/index/hero-polaroid-bro.png"    alt="" class="hero-layer hero-polaroid hero-polaroid--bro">
+    <img src="assets/img/index/hero-polaroid-sis.png"    alt="" class="hero-layer hero-polaroid hero-polaroid--sisi">
+
     <!-- 滿版圖層：直接相對 hero-section 定位 -->
+    <img src="assets/img/index/hero-mountain.png" alt="" class="hero-layer hero-mountain">
+    <div class="hero-layer hero-land"></div>
     <img src="assets/img/index/hero-bush-left@2x.png"
          alt="" class="hero-layer hero-bush-left">
     <img src="assets/img/index/hero-bush-right@2x.png"
@@ -48,16 +56,11 @@
     <div class="container hero-container">
         <a href="index.html" class="hero-badge"><img src="assets/img/luckyart_badge.svg" alt="蠟筆城堡"></a>
 
-        <div class="hero-info-cloud">
-            <div class="badge-open">OPEN</div>
-            <h3>營業時間</h3>
-            <p class="time">每日 8:30 - 17:30</p>
-            <p class="note">16:00後 停止售票</p>
-            <p class="sub-note">* 寒暑假營業時間以現場公告為主</p>
-        </div>
-
         <div class="hero-text-area">
-            <img src="assets/img/index/hero-title.svg" alt="最好玩的蠟筆城堡" class="hero-title-img">
+            <picture>
+                <source media="(min-width: 992px)" srcset="assets/img/index/hero-title.svg">
+                <img src="assets/img/index/m-hero-title.svg" alt="最好玩的蠟筆城堡" class="hero-title-img">
+            </picture>
             <p class="hero-subtitle">觸摸 / 玩耍 / 思考 / 學習</p>
             <a href="#" class="btn-action btn-red">
                 了解更多
@@ -66,16 +69,24 @@
         </div>
     </div>
 
-    <div class="hero-bottom-wave">
-        <svg viewBox="0 0 1680 90" preserveAspectRatio="xMidYMin slice">
-            <path d="M2592.86 19.0885C2547.72 43.4347 2497.35 44.5441 2451.62 22.2217L2438.81 15.9702C2393.08 -6.3521 2342.71 -5.24273 2297.57 19.1035C2252.42 43.4497 2202.05 44.559 2156.32 22.2367L2143.51 15.9852C2097.78 -6.33711 2047.42 -5.22774 2002.27 19.1185C1957.12 43.4647 1906.76 44.574 1861.03 22.2517L1848.22 16.0002C1802.49 -6.32211 1752.12 -5.21274 1706.97 19.1335C1661.83 43.4797 1611.46 44.589 1565.73 22.2667L1552.92 16.0152C1507.19 -6.30712 1456.82 -5.19775 1411.68 19.1484C1366.53 43.4946 1316.16 44.604 1270.43 22.2817L1257.63 16.0302C1211.89 -6.29213 1161.53 -5.18276 1116.38 19.1634C1071.24 43.5096 1020.87 44.619 975.136 22.2967L962.329 16.0452C916.597 -6.27714 866.229 -5.16777 821.084 19.1784C775.939 43.5246 725.572 44.634 679.839 22.3117L667.033 16.0602C621.3 -6.26215 570.933 -5.15278 525.788 19.1934C480.643 43.5396 430.276 44.649 384.543 22.3266L371.737 16.0752C326.004 -6.24716 275.637 -5.13779 230.492 19.2084C185.347 43.5546 134.979 44.664 89.2466 22.3416L76.4401 16.0902C30.7073 -6.23217 -19.6598 -5.1228 -64.8048 19.2234C-109.95 43.5696 -160.317 44.679 -206.05 22.3566L-218.856 16.1052C-264.589 -6.21717 -314.956 -5.1078 -360.101 19.2384C-405.246 43.5846 -455.613 44.694 -501.346 22.3716L-514.153 16.1202C-559.885 -6.20218 -610.253 -5.09281 -655.398 19.2534C-700.543 43.5996 -750.91 44.709 -796.643 22.3866L-809.449 16.1352C-855.182 -6.18719 -905.549 -5.07782 -950.694 19.2684L-1021 56.927V1957H2818V56.927L2734.11 15.9702C2688.37 -6.3521 2638.01 -5.24273 2592.86 19.1035V19.0885Z" fill="#ffffff"/>
+    <div class="hero-bottom-wave wave-lg">
+        <svg viewBox="0 0 1680 81" preserveAspectRatio="xMidYMid meet">
+            <path fill="#ffffff" d="M3680.79 30.9863C3605.55 61.5793 3521.61 62.9733 3445.4 34.9234L3424.05 27.068C3347.83 -0.981941 3263.89 0.412075 3188.66 31.0051C3113.42 61.5981 3029.48 62.9922 2953.26 34.9423L2931.92 27.0868C2855.7 -0.963104 2771.76 0.430914 2696.52 31.024C2621.28 61.617 2537.34 63.011 2461.12 34.9611L2439.78 27.1056C2363.56 -0.944265 2279.62 0.449753 2204.39 31.0428C2129.15 61.6358 2045.21 63.0298 1968.99 34.9799L1947.65 27.1245C1871.43 -0.925428 1787.49 0.46859 1712.25 31.0616C1637.01 61.6547 1553.07 63.0487 1476.86 34.9988L1455.51 27.1433C1379.3 -0.90659 1295.35 0.487427 1220.12 31.0805C1144.88 61.6735 1060.94 63.0675 984.721 35.0176L963.377 27.1621C887.16 -0.887753 803.219 0.506266 727.981 31.0993C652.744 61.6923 568.803 63.0864 492.585 35.0365L471.242 27.181C395.025 -0.868914 311.084 0.525105 235.846 31.1181C160.608 61.7112 76.6675 63.1052 0.450195 35.0553L-20.8928 27.1998C-97.1102 -0.850077 -181.051 0.543943 -256.289 31.137C-331.527 61.73 -415.467 63.124 -491.684 35.0741L-513.028 27.2187C-589.245 -0.83124 -673.186 0.56278 -748.423 31.1558C-823.661 61.7489 -907.602 63.1429 -983.82 35.093L-1005.16 27.2375C-1081.38 -0.812401 -1165.32 0.581619 -1240.56 31.1747C-1315.8 61.7677 -1399.74 63.1617 -1475.95 35.1118L-1497.3 27.2563C-1573.52 -0.793562 -1657.46 0.600458 -1732.69 31.1935C-1807.93 61.7865 -1891.87 63.1805 -1968.09 35.1307L-1989.43 27.2752C-2065.65 -0.774723 -2149.59 0.619295 -2224.83 31.2123L-2342 78.5336L-2342 522H4056L4056 78.5336L3916.19 27.068C3839.97 -0.981941 3756.03 0.412075 3680.79 31.0051V30.9863Z"/>
         </svg>
     </div>
 </section>
 
+<div class="hero-info-cloud">
+    <div class="hero-info-cloud__inner">
+        <div class="badge-open">OPEN</div>
+        <h3>營業時間</h3>
+        <p class="time">每日 8:30 -17:30</p>
+        <p class="note">16:00後 停止售票</p>
+    </div>
+    <p class="sub-note">* 寒暑假營業時間以現場公告為主</p>
+</div>
 
 <section class="features-section">
-    <div class="wave-decoration-top"></div>
 
     <div class="container">
         
@@ -154,12 +165,12 @@
 
     </div>
 
-    <!-- 溜滑梯區塊底部波浪 -->
-    <div class="features-wave-bottom">
+    <div class="wave-decoration-bottom wave-sm">
         <svg viewBox="0 0 1680 90" preserveAspectRatio="xMidYMin slice">
             <path d="M2592.86 19.0885C2547.72 43.4347 2497.35 44.5441 2451.62 22.2217L2438.81 15.9702C2393.08 -6.3521 2342.71 -5.24273 2297.57 19.1035C2252.42 43.4497 2202.05 44.559 2156.32 22.2367L2143.51 15.9852C2097.78 -6.33711 2047.42 -5.22774 2002.27 19.1185C1957.12 43.4647 1906.76 44.574 1861.03 22.2517L1848.22 16.0002C1802.49 -6.32211 1752.12 -5.21274 1706.97 19.1335C1661.83 43.4797 1611.46 44.589 1565.73 22.2667L1552.92 16.0152C1507.19 -6.30712 1456.82 -5.19775 1411.68 19.1484C1366.53 43.4946 1316.16 44.604 1270.43 22.2817L1257.63 16.0302C1211.89 -6.29213 1161.53 -5.18276 1116.38 19.1634C1071.24 43.5096 1020.87 44.619 975.136 22.2967L962.329 16.0452C916.597 -6.27714 866.229 -5.16777 821.084 19.1784C775.939 43.5246 725.572 44.634 679.839 22.3117L667.033 16.0602C621.3 -6.26215 570.933 -5.15278 525.788 19.1934C480.643 43.5396 430.276 44.649 384.543 22.3266L371.737 16.0752C326.004 -6.24716 275.637 -5.13779 230.492 19.2084C185.347 43.5546 134.979 44.664 89.2466 22.3416L76.4401 16.0902C30.7073 -6.23217 -19.6598 -5.1228 -64.8048 19.2234C-109.95 43.5696 -160.317 44.679 -206.05 22.3566L-218.856 16.1052C-264.589 -6.21717 -314.956 -5.1078 -360.101 19.2384C-405.246 43.5846 -455.613 44.694 -501.346 22.3716L-514.153 16.1202C-559.885 -6.20218 -610.253 -5.09281 -655.398 19.2534C-700.543 43.5996 -750.91 44.709 -796.643 22.3866L-809.449 16.1352C-855.182 -6.18719 -905.549 -5.07782 -950.694 19.2684L-1021 56.927V1957H2818V56.927L2734.11 15.9702C2688.37 -6.3521 2638.01 -5.24273 2592.86 19.1035V19.0885Z" fill="#FFF9DA"/>
         </svg>
     </div>
+
 </section>
 
 <section class="product-section">
@@ -267,11 +278,11 @@
 
 </div> <div class="product-actions">
             <a href="#" class="btn-action btn-red">
-                了解更多 
+                了解更多
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="white"><path d="M0 10C0 15.5234 4.47656 20 10 20C15.5234 20 20 15.5234 20 10C20 4.47656 15.5234 0 10 0C4.47656 0 0 4.47656 0 10ZM9.63281 4.74219L14.0078 9.11719C14.2539 9.35938 14.375 9.67969 14.375 10C14.375 10.3203 14.2529 10.6398 14.0088 10.8836L9.63379 15.2586C9.14551 15.7469 8.35449 15.7469 7.86621 15.2586C7.37793 14.7703 7.37793 13.9793 7.86621 13.491L11.3594 10L7.86797 6.50859C7.37969 6.02031 7.37969 5.2293 7.86797 4.74102C8.35625 4.25273 9.14453 4.25391 9.63281 4.74219Z"/></svg>
             </a>
             <a href="#" class="btn-action btn-yellow">
-                線上購物 
+                線上購物
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
             </a>
         </div>
@@ -375,9 +386,15 @@
 </section>
 
 <section class="brand-section">
+    <!-- 品牌裝飾圖 -->
+    <img src="assets/img/index/brand-deco-1.png" alt="" class="brand-deco brand-deco--1">
+    <img src="assets/img/index/brand-deco-2.png" alt="" class="brand-deco brand-deco--2">
+    <img src="assets/img/index/brand-deco-3.png" alt="" class="brand-deco brand-deco--3">
+    <img src="assets/img/index/brand-deco-4.png" alt="" class="brand-deco brand-deco--4">
+    <img src="assets/img/index/brand-deco-5.png" alt="" class="brand-deco brand-deco--5">
                   <div class="brand-visual side-left">
             <div class="blob-image-wrapper blob-left">
-                <img src="assets/img/index/brand-visual-1.jpg" alt="畫畫的孩子">
+                <img src="assets/img/index/brand-visual-1.png" alt="畫畫的孩子">
             </div>
             <!-- <div class="deco-doodle doodle-wave"></div>
             <div class="deco-doodle doodle-flower-red"></div>
@@ -385,17 +402,15 @@
         </div>
         <div class="brand-visual side-right">
             <div class="blob-image-wrapper">
-                <img src="assets/img/index/brand-visual-1.png" alt="畫畫的孩子">
+                <img src="assets/img/index/brand-visual-2.png" alt="畫畫的孩子">
             </div>
             <!-- <div class="deco-doodle doodle-spiral"></div>
             <div class="deco-doodle doodle-diamond"></div> -->
 
         </div>
-        <div class="brand-visual character-mascot">
-            <img src="assets/img/index/mascot-table-left.png" alt="桌子" class="mascot-item mascot-table mascot-table--left">
-            <img src="assets/img/index/mascot-char-left.png" alt="角色-蠟筆小綠" class="mascot-item mascot-char mascot-char--left">
-            <img src="assets/img/index/mascot-table-right.png" alt="桌子" class="mascot-item mascot-table mascot-table--right">
-            <img src="assets/img/index/mascot-char-right.png" alt="角色-蠟筆小白" class="mascot-item mascot-char mascot-char--right">
+        <div class="brand-mascots">
+            <img src="assets/img/index/brand-mascot-left@2x.png" alt="角色裝飾" class="brand-mascot brand-mascot--left">
+            <img src="assets/img/index/brand-mascot-right@2x.png" alt="角色裝飾" class="brand-mascot brand-mascot--right">
         </div>
     <div class="container brand-container">
         <div class="brand-content">
@@ -439,7 +454,7 @@
         </div>
 
         <div class="quality-content">
-            <div class="quality-title-group">
+            <div class="section-header">
                 <h2 class="quality-title">安心品質看得見</h2>
                 <div class="section-deco-line" style="background-color: #10669E;"></div>
             </div>
