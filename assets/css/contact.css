@@ -498,6 +498,8 @@
 @media (min-width: 992px) {
 
     .contact-form-section { padding: 50px 0 100px; }
+    .contact-form-section .bg-deco--l-2 { width: 236px; left: 7px; top: 40%; }
+    .contact-form-section .bg-deco--r-1 { width: 181px; right: 0; top: 11%; }
 
     .contact-form-section .form-group {
         flex-direction: row;

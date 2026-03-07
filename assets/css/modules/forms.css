@@ -265,7 +265,7 @@ textarea.form-control {
     margin: 0 auto 20px;
     border-radius: 50%;
     background-color: #EAF4FB;
-    overflow: hidden;
+    overflow: visible;
     display: flex;
     align-items: center;
     justify-content: center;
