@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搜尋結果 | 蜡藝蜡筆城堡</title>
+    <link rel="stylesheet" href="assets/css/product.css">
+    <script src="assets/js/global.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="inject-header"></div>
+
+    <main>
+
+        <div class="product-filter-bar sticky-top">
+            <div class="container filter-container">
+                <nav class="filter-nav">
+                    <ul class="filter-list">
+                        <li><a href="#" class="filter-link">人體彩繪</a></li>
+                        <li><a href="#" class="filter-link">蠟筆</a></li>
+                        <li><a href="#" class="filter-link">繪圖用品</a></li>
+                        <li><a href="#" class="filter-link">特殊用途</a></li>
+                        <li><a href="#" class="filter-link">專業彩妝</a></li>
+                        <li><a href="#" class="filter-link">小夥伴周邊</a></li>
+                    </ul>
+                </nav>
+                <div class="filter-search">
+                    <form action="search_result.html" class="search-form">
+                        <input type="text" placeholder="請輸入產品名稱或型號" class="search-input" value="蠟筆">
+                        <button type="submit" class="search-btn">搜尋</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <section class="category-section category-section--not-found">
+            <div class="container">
+
+                <div class="category-header">
+                    <h2 class="cat-title"><span style="color: var(--primary-color, #D93724);">'原子筆'</span> 搜尋結果</h2>
+                    <span style="color:#888; font-size:0.9rem;">共 0 件商品</span>
+                </div>
+
+                <div class="not-found-wrapper" style="display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 60px 20px;">
+                    <img src="assets/img/product/not-found.png" alt="找不到搜尋結果" class="not-found-img">
+                    <p style="color: #888; font-size: 1rem; margin-top: 20px;">很抱歉，無法搜尋到符合關鍵字的產品</p>
+                    <p style="color: #888; font-size: 0.9rem;">請簡化或嘗試其他關鍵字搜尋</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="inject-footer" style="min-height: 100px;"></div>
+</body>
+</html>

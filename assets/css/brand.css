@@ -375,66 +375,77 @@
 .history-header { width: fit-content; margin: 0 auto 40px auto; text-align: center; }
 .history-header__title { font-size: 1.8rem; color: #444; font-weight: 800; margin-bottom: 10px; letter-spacing: 3px; }
 
-/* 主外框 */
-.history-timeline { position: relative; width: 100%; }
+/* Swiper 滾動條 */
+.history-timeline__scrollbar {
+    position: relative; width: 200px !important; max-width: 80%; height: 7px; background-color: #f0f0f0; border-radius: 10px; margin: 40px auto 0 auto !important; cursor: pointer; left: 50% !important; transform: translateX(-50%);
+}
+.history-timeline__scrollbar .swiper-scrollbar-drag {
+    background-color: var(--primary-color, #D93724); border-radius: 10px; cursor: grab; transition: background-color 0.3s; max-width: 60px;
+}
+.history-timeline__scrollbar .swiper-scrollbar-drag:active { cursor: grabbing; background-color: #b71c1c; }
+
+/* --- Timeline 樣式 --- */
+
+/* 主外框：紅線貫穿中間 */
 .history-timeline__wrapper {
-    display: flex; flex-wrap: nowrap; align-items: stretch; margin-bottom: 110px;
-    background: linear-gradient(
-        transparent calc(50% - 5px),
-        var(--primary-color, #D93724) calc(50% - 5px),
-        var(--primary-color, #D93724) calc(50% + 5px),
-        transparent calc(50% + 5px)
-    );
+    display: flex; flex-wrap: nowrap; align-items: stretch;
+    min-height: 620px; padding-left: 30px; padding-top: 100px;
+    position: relative;
+}
+.history-timeline__wrapper::before {
+    content: '';
+    position: absolute;
+    left: 90px;
+    top: 50%;
+    width: 5000px;
+    height: 6px;
+    transform: translateY(-50%);
+    background-color: var(--primary-color, #D93724);
+    z-index: 1;
 }
 
-/* 單一卡片骨架 */
+/* 卡片骨架 */
 .history-card {
-    flex-shrink: 0; height: 460px; display: flex; flex-direction: column; position: relative; z-index: 2; overflow: hidden;
+    flex-shrink: 0;
+    display: flex; flex-direction: column;
+    position: relative; z-index: 2; overflow: visible;
 }
-.swiper-slide.history-card { width: 230px !important; }
+.swiper-slide.history-card { overflow: visible; }
 .swiper-slide.history-card--ending { width: 130px !important; height: auto; overflow: visible; justify-content: center; }
 
-/* 圖文不拉伸 */
+/* 圖文區塊 */
+.history-card__image-box { max-width: 350px; }
+.history-card__img { width: 100%; height: auto; display: block; }
 .history-card__image-box, .history-card__content {
     flex: none; display: flex; flex-direction: column; padding: 5px 12px;
 }
 
-/* 連接點：絕對定位在紅線上 */
-.history-card__connector {
-    position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%);
-    display: flex; align-items: center; justify-content: center; z-index: 3; pointer-events: none;
+/* 連接點（暫時隱藏） */
+.history-card__connector { display: none; }
+
+/* 上圖下文 */
+.history-card--top {
+    display: flex !important; flex-direction: column; align-items: center; text-align: center; top: -130px; justify-content: flex-end;
 }
 
-/* ★ 上方卡片：圖+文都在紅線上方 */
-.history-card--top { justify-content: flex-end; }
-.history-card--top .history-card__image-box { order: 1; }
-.history-card--top .history-card__content { order: 2; }
-.history-card--top::after { content: ''; flex-shrink: 0; height: 230px; order: 9; }
-
-/* ★ 下方卡片：圖+文橫排在紅線下方 */
-.history-card--bottom { justify-content: flex-start; overflow: visible; }
-.history-card--bottom::before { content: ''; flex-shrink: 0; height: 230px; order: 0; }
+/* 左圖右文 */
+.history-card--bottom { top: 290px; }
 .history-card--bottom .history-card__body {
-    position: absolute;
-    top: calc(50% + 15px);
-    left: 0;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-    padding: 5px 12px;
+    display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 5px 12px;
 }
-.history-card--bottom .history-card__body .history-card__image-box,
-.history-card--bottom .history-card__body .history-card__content {
-    padding: 0;
-}
+.history-card--bottom .history-card__body .history-card__image-box { padding: 0; max-width: 160px; }
+.history-card--bottom .history-card__body .history-card__content { padding: 0 0 0 10px; border-left: 5px solid #f2f2f2; }
+.history-card--top .history-card__body .history-card__content,
+.history-card--top > .history-card__content { padding: 0 0 0 10px; border-left: 5px solid #f2f2f2; }
 
-/* 一般紅點（小） */
+/* 小紅點 */
 .history-card__dot {
-    width: 18px; height: 18px; background-color: var(--primary-color, #D93724); border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 3px var(--primary-color, #D93724); position: relative; z-index: 2;
+    width: 18px; height: 18px; background-color: var(--primary-color, #D93724);
+    border-radius: 50%; border: 3px solid #fff;
+    box-shadow: 0 0 0 3px var(--primary-color, #D93724); position: relative; z-index: 2;
 }
 
-/* 年代圓點 + 年份文字（分離式：文字在上或下） */
+/* 年代圓點 */
 .history-card__decade {
     position: relative; z-index: 2;
     display: flex; flex-direction: column; align-items: center; gap: 4px;
@@ -442,47 +453,53 @@
     letter-spacing: 1px; white-space: nowrap;
 }
 .history-card__decade::after {
-    content: '';
-    width: 30px; height: 30px;
-    background-color: var(--primary-color, #D93724);
-    border-radius: 50%;
-    box-shadow: 0 2px 8px rgba(217, 55, 36, 0.3);
-    flex-shrink: 0;
+    content: ''; width: 30px; height: 30px;
+    background-color: var(--primary-color, #D93724); border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(217, 55, 36, 0.3); flex-shrink: 0;
 }
-/* --bottom: 圓點在上、年份在下 */
 .history-card--bottom .history-card__decade { flex-direction: column-reverse; }
-/* 有 decade 時隱藏小紅點 */
 .history-card__decade + .history-card__dot { display: none; }
 
-/* 純年代佔位卡 */
-.history-card--spacer {
-    overflow: visible; justify-content: center; align-items: center;
-}
+/* 年代佔位卡 */
+.history-card--spacer { overflow: visible; justify-content: center; align-items: center; }
 .history-card--spacer::before, .history-card--spacer::after { display: none; }
 .history-card--spacer .history-card__connector { position: static; transform: none; }
-.history-card--spacer .history-card__decade { font-size: 0.85rem; }
+.history-card--spacer .history-card__decade { font-family: 'Nunito', sans-serif; font-size: 2rem; }
 
 /* 結尾卡 */
 .history-card--ending::before, .history-card--ending::after { display: none; }
+.history-timeline__ending-img { width: 130px; height: auto; }
 
-/* 圖片與文字樣式 */
-.history-card__img {
-    width: auto; height: auto; display: block;
-}
-.history-card__image-box--circle .history-card__img { border-radius: 50%; margin: 0 auto; width: 185px; height: 185px; object-fit: cover; }
-.history-card__year { font-size: 1.3rem; color: var(--primary-color, #D93724); font-weight: 800; margin-bottom: 3px; }
+/* 文字樣式 */
+.history-card__content { text-align: left; width: 100%; }
+.history-card__year { font-family: 'Nunito', sans-serif; font-size: 1.3rem; color: var(--primary-color, #D93724); font-weight: 800; margin-bottom: 3px; }
 .history-card__subtitle { font-size: 1rem; color: #333; font-weight: 700; margin-bottom: 5px; }
 .history-card__desc { font-size: 0.85rem; color: #666; line-height: 1.5; }
-.history-timeline__ending-img { width: auto; height: auto; }
 
-/* 底部連動捲動條 */
-.history-timeline__scrollbar {
-    position: relative; width: 200px; max-width: 80%; height: 8px; background-color: #f0f0f0; border-radius: 10px; margin: 40px auto 0 auto; cursor: pointer;
-}
-.history-timeline__scrollbar .swiper-scrollbar-drag {
-    background-color: var(--primary-color, #D93724); border-radius: 10px; cursor: grab; transition: background-color 0.3s;
-}
-.history-timeline__scrollbar .swiper-scrollbar-drag:active { cursor: grabbing; background-color: #b71c1c; }
+/* 各卡片個別尺寸 */
+.history-card--01 { width: 150px !important; height: 100px !important; top: 199px; }
+.history-card--02 { width: 230px !important; height: 370px !important; }
+.history-card--03 { margin-left: -20px; width: 230px !important; height: 200px !important; }
+.history-card--03 .history-card__body { flex-direction: row-reverse; }
+.history-card--04 { width: 310px !important; height: 370px !important; left: -190px; }
+.history-card--05 { width: 150px !important; height: 100px !important; top: 199px; left: -305px; }
+.history-card--06 { width: 230px !important; height: 370px !important; left: -300px; }
+.history-card--07 { width: 230px !important; height: 200px !important; left: -510px; }
+.history-card--08 { width: 310px !important; height: 370px !important; left: -490px; }
+.history-card--09 { width: 310px !important; height: 200px !important; left: -600px; }
+.history-card--10 { width: 150px !important; height: 100px !important; top: 199px; left: -730px; }
+.history-card--11 { width: 300px !important; height: 370px !important; left: -730px; }
+.history-card--12 { width: 230px !important; height: 200px !important; left: -970px; }
+.history-card--12 .history-card__body { flex-direction: row-reverse; }
+.history-card--13 { width: 150px !important; height: 100px !important; top: 199px; left: -1030px; }
+.history-card--14 { width: 230px !important; height: 200px !important; left: -1002px; }
+.history-card--15 { width: 350px !important; height: 370px !important; left: -1220px; }
+.history-card--16 { width: 340px !important; height: 200px !important; left: -1260px; }
+.history-card--16 .history-card__body { flex-direction: row-reverse; }
+.history-card--16.history-card--bottom .history-card__body .history-card__image-box { max-width: 220px; }
+.history-card--17 { width: 330px !important; height: 370px !important; left: -1430px; }
+.history-card--17 .history-card__img { position: relative; top: 52px; }
+.history-card--18 { width: 130px !important; height: 160px !important; left: -1390px; top: 123px; margin-right: -1390px; }
 
 
 /* =========================================
@@ -686,22 +703,7 @@ main > section.cta-banner {
     .qa-cert-text h3 { font-size: 1.3rem; margin-top: 10px; }
     .qa-icons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 60px; max-width: 900px; margin: 60px auto 0 auto; }
 
-    /* --- History Timeline --- */
-    .history-section { padding: 100px 0; }
-    .history-header { margin-bottom: 60px; }
-    .history-header__title { font-size: 2.5rem; margin-bottom: 15px; letter-spacing: 5px; }
-    .history-card { height: 580px; }
-    .swiper-slide.history-card { width: 300px !important; }
-    .swiper-slide.history-card--ending { width: 180px !important; }
-    .history-card--top::after { height: 290px; }
-    .history-card--bottom::before { height: 290px; }
-    .history-card--spacer { height: 580px; }
-    .history-card__image-box, .history-card__content { padding: 8px 18px; }
-    .history-card__decade { font-size: 0.9rem; }
-    .history-card--spacer .history-card__decade { font-size: 2.5rem; }
-    .history-card__year { font-size: 1.5rem; }
-    .history-card__subtitle { font-size: 1.1rem; margin-bottom: 10px; }
-    .history-card__desc { font-size: 0.95rem; line-height: 1.6; }
+    /* --- History Timeline (桌面版，待重新設定) --- */
 
     /* --- About Workshop --- */
     .about-workshop { padding: 100px 0 0 0; overflow: visible; }

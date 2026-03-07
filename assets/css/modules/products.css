@@ -9,6 +9,7 @@
     gap: 15px;
     margin-bottom: 50px;
 }
+.product-grid .product-card:last-child { display: none; }
 
 .product-card {
     border-radius: 20px;
@@ -224,6 +225,7 @@
         grid-template-columns: repeat(4, 1fr); /* 桌面版 4 欄 */
         gap: 30px;
     }
+    .product-grid .product-card:last-child { display: flex; }
 
     .product-card {
         padding: 15px;
