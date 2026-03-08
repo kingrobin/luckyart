@@ -196,7 +196,7 @@
     align-items: center;
     gap: 0;
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: -50px;
 }
 .feature-row:last-child { margin-bottom: 0; }
 
@@ -767,6 +767,7 @@
         width: 160px;
         height: auto;
         z-index: 10;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.05));
     }
 
     /* --- Hero：scene wrapper + 圖層（設計稿直接 px，1680px 置中） --- */
@@ -851,8 +852,8 @@
     .brand-visual.side-left { left: calc(50% - 30%); right: auto; transform: translateX(-50%); }
     .brand-visual.side-right { right: calc(50% - 30%); left: auto; transform: translateX(50%); }
     .brand-mascots { position: absolute; width: 354px; height: auto; right: 15%; bottom: 5%; left: auto; }
-    .brand-mascot--right { width: 171px; height: auto; }
-    .brand-mascot--left { width: 170px; height: auto; }
+    .brand-mascot--right { width: 150px; height: auto; }
+    .brand-mascot--left { width: 150px; height: auto; }
 
     /* --- Brand Decorations --- */
     .brand-deco--3 { position: absolute; width: 57px; height: auto; left: 10%; top: 0; }
@@ -943,7 +944,7 @@
     }
 
     /* --- Products：4 欄 --- */
-    .product-section { padding: 60px 0; }
+    .product-section { padding: 60px 0 20px 0; }
     .product-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
 
     /* 產品區角色 — 桌面版覆蓋 */
@@ -956,6 +957,23 @@
     .product-deco--1 { width: 149px; right: 10%;  top: 0;     }
     .product-deco--2 { width: 122px; left: 6.43%; top: 9.63%; }
     .product-deco--3 { width: 203px; right: 5%;   bottom: 130px; }
+
+}
+
+
+/* =========================================
+   RWD: 1024px (iPad Pro 直式)
+   ========================================= */
+@media (min-width: 1024px) and (max-width: 1199px) {
+
+    .page-home .hero-section { min-height: 75vh; }
+
+    .hero-polaroid--crayon { right: 3%;  top: 32%; }
+    .hero-polaroid--bro    { left: 5%;  top: 27%; }
+    .hero-polaroid--sisi   { right: 17%; top: 37%; }
+
+    .hero-car { display: none; }
+    .hero-badge { left: 2%; }
 
 }
 

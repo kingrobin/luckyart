@@ -54,6 +54,47 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* -----------------------------------------
+       1b-2. Hero — 角色待機動畫（進場後啟動）
+       ----------------------------------------- */
+    // Superman — 卡通彈跳（squash & stretch）
+    const superman = document.querySelector('.char-hero__char--superman');
+    if (superman) {
+        const tl = gsap.timeline({ delay: 0.9 });
+        tl.to(superman, { y: '-4%', scaleX: 0.98, scaleY: 1.03, duration: 0.25, ease: 'power2.out' })
+          .to(superman, { y: 0, scaleX: 1.03, scaleY: 0.98, duration: 0.12, ease: 'power2.in' })
+          .to(superman, { scaleX: 1, scaleY: 1, duration: 0.3, ease: 'elastic.out(1, 0.4)' });
+    }
+
+    // Brother — 走路左右搖擺
+    const brother = document.querySelector('.char-hero__char--brother');
+    if (brother) {
+        const tl = gsap.timeline({ repeat: -1, delay: 1.0 });
+        tl.to(brother, { x: '2%', y: '-3%', rotation: 2, scaleY: 1.01, duration: 0.4, ease: 'sine.inOut' })
+          .to(brother, { x: 0, y: 0, rotation: 0, scaleY: 0.98, duration: 0.35, ease: 'sine.inOut' })
+          .to(brother, { x: '-2%', y: '-3%', rotation: -2, scaleY: 1.01, duration: 0.4, ease: 'sine.inOut' })
+          .to(brother, { x: 0, y: 0, rotation: 0, scaleY: 1, duration: 0.35, ease: 'sine.inOut' });
+    }
+
+    // Sister — 扭腰搖擺
+    const sister = document.querySelector('.char-hero__char--sister');
+    if (sister) {
+        const tl = gsap.timeline({ repeat: -1, delay: 1.2 });
+        tl.to(sister, { skewX: -3, rotation: 2, duration: 0.7, ease: 'sine.inOut' })
+          .to(sister, { skewX: 0, rotation: 0, duration: 0.4, ease: 'sine.inOut' })
+          .to(sister, { skewX: 3, rotation: -2, duration: 0.7, ease: 'sine.inOut' })
+          .to(sister, { skewX: 0, rotation: 0, duration: 0.4, ease: 'sine.inOut' });
+    }
+
+    // Mom — 左右輕搖
+    const mom = document.querySelector('.char-hero__char--mom');
+    if (mom) {
+        gsap.to(mom, {
+            rotation: 4, transformOrigin: 'bottom center',
+            duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.1
+        });
+    }
+
+    /* -----------------------------------------
        1c. Hero — 雲朵漂浮
        ----------------------------------------- */
     const clouds = gsap.utils.toArray('.char-hero__cloud');

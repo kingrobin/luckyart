@@ -423,6 +423,30 @@
 }
 
 /* =========================================
+   iPad Pro 直式 (1024px~1199px) — 回復手機選單
+   ========================================= */
+@media (min-width: 1024px) and (max-width: 1199px) {
+
+    .desktop-only { display: none !important; }
+    .mobile-only { display: flex !important; }
+    .mobile-menu-overlay { display: flex !important; }
+
+    /* header-inner 回復手機版 layout */
+    .header-inner {
+        height: 70px;
+        justify-content: center;
+        position: relative;
+    }
+    .header-logo {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* =========================================
    5. Large Screen Optimization (1920px+ 大螢幕優化)
    ========================================= */
 @media (min-width: 1920px) {

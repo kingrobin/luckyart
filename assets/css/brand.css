@@ -341,7 +341,7 @@
 .qa-deco-mascot img, .qa-deco-beaker img { width: 100%; height: auto; }
 
 .qa-content-box {
-    background-color: #FFFBEA; border-radius: 20px; padding: 40px 20px 30px 20px; text-align: center;
+    background-color: #FFFBEA; border-radius: 20px; padding: 40px 20px 30px 20px; text-align: center; border: 5px solid #FFFFFF;
 }
 
 .cert-slider-container { margin-bottom: 30px; position: relative; }
@@ -506,6 +506,10 @@
 @media (max-width: 767px) {
     .history-timeline__wrapper { zoom: 0.7; padding-top: 160px; }
     .history-timeline__wrapper::before { top: 416px; transform: none; }
+    .history-card__year { font-size: 2rem; }
+    .history-card__subtitle { font-size: 1.5rem; }
+    .history-card--04 .history-card__desc { width: 140px; }
+    .history-card--12 .history-card__image-box { margin-right: 40px; margin-left: -30px; }
     .history-card__desc { font-size: 1.2rem; }
 }
 
@@ -635,7 +639,7 @@ main > section.cta-banner {
 
 
     /* --- Factory Section --- */
-    .factory-section { padding: 50px 0; }
+    .factory-section { padding: 50px 0 0 0; }
     .factory-layout { flex-direction: row; gap: 40px; align-items: flex-start; }
     .factory-imgs-mobile { position: static; padding-bottom: 0; }
     .factory-imgs-mobile .factory-main-img { position: static; width: auto; }
