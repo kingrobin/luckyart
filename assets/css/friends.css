@@ -108,7 +108,7 @@
 }
 
 /* 粉彩弟弟 (左) */
-.char-hero__char--brother {
+.char-hero__char--bro {
     left: 10.14%;
     top: 32%;
     width: 28.39%;
@@ -116,7 +116,7 @@
 }
 
 /* 彩色筆姊姊 */
-.char-hero__char--sister {
+.char-hero__char--sis {
     left: 21.6%;
     top: 0%;
     width: 22.53%;
@@ -124,7 +124,7 @@
 }
 
 /* 蠟筆超人 (中間) */
-.char-hero__char--superman {
+.char-hero__char--crayon {
     left: 32.78%;
     top: 5.1%;
     width: 34.26%;
@@ -177,6 +177,7 @@
     position: relative;
     height: 200px;
     margin-bottom: 20px;
+    z-index: 2;
 }
 
 .char-list__avatar {
@@ -199,6 +200,11 @@
 
 .char-list__avatar-wrap:hover img {
     transform: translateY(-10px) scale(1.05);
+}
+
+/* 粉彩弟弟個別尺寸調整（桌機限定） */
+@media (min-width: 992px) {
+    .char-list__item:nth-child(3) .char-list__avatar-wrap { height: 320px; }
 }
 
 /* 名稱 + 底線 wrapper */
@@ -305,6 +311,8 @@
         width: 400px;
         margin: 0 auto 50px auto;
     }
+
+    .char-hero .container { max-width: 1460px; }
 
     .char-hero__visual {
         width: 960px;
@@ -420,3 +428,6 @@
     .char-deco--mom-1    { width: 70px; height: 70px; top: 80px; left: -30px; }
     .char-deco--mom-2    { width: 75px; height: 75px; bottom: 30px; right: 20px; }
 }
+
+/* 周邊商品：最後一張卡不隱藏 */
+.merch-section .product-grid .product-card:last-child { display: flex; }

@@ -34,8 +34,22 @@
 }
 
 /* 手機版雲朵 */
-.hero-cloud-left  { width: 30%; left: 0;  bottom: 32%; }
-.hero-cloud-right { width: 30%; right: 0; bottom: 32%; }
+.hero-cloud-left  { width: 30%; left: -20px;  bottom: 32%; }
+.hero-cloud-right { width: 30%; right: -20px; bottom: 32%; }
+
+/* 手機版左上角雲朵裝飾 */
+.hero-cloud-mobile {
+    position: absolute;
+    top: 60px;
+    left: -40px;
+    width: 29%;
+    height: auto;
+    z-index: 1;
+    pointer-events: none;
+}
+@media (min-width: 992px) {
+    .hero-cloud-mobile { display: none; }
+}
 
 /* 手機版山脈 */
 .hero-mountain {
@@ -165,8 +179,8 @@
     position: absolute;
 }
 .hero-polaroid--crayon { width: 113.15px; height: auto;  right: -5%;      top: 192.34px; transform: rotate(-8deg); }
-.hero-polaroid--bro    { width: 108.81px; height: auto;  left: -30px;     top: 17%;      transform: rotate(13deg); }
-.hero-polaroid--sisi   { width: 107.19px; height: auto;  right: -5%;      top: 10%;      transform: rotate(7deg); }
+.hero-polaroid--bro    { width: 108.81px; height: auto;  left: -30px;     top: 34%;      transform: rotate(13deg); }
+.hero-polaroid--sis   { width: 107.19px; height: auto;  right: -5%;      top: 10%;      transform: rotate(7deg); }
 
 .hero-bottom-wave {
     position: absolute;
@@ -196,7 +210,7 @@
     align-items: center;
     gap: 0;
     text-align: center;
-    margin-bottom: -50px;
+    margin-bottom: 60px;
 }
 .feature-row:last-child { margin-bottom: 0; }
 
@@ -254,7 +268,7 @@
 }
 
 /* 超人 — 前方底部中央，最大 */
-.feature-slide__char--superman {
+.feature-slide__char--crayon {
     left: 40px;
     bottom: 110px;
     width: 35%;
@@ -262,14 +276,14 @@
 }
 
 /* 哥哥 — 彩虹右上 */
-.feature-slide__char--brother {
+.feature-slide__char--bro {
     right: 0;
     top: 50px;
     width: 18%;
 }
 
 /* 姊姊 — 彩虹中段 */
-.feature-slide__char--sister {
+.feature-slide__char--sis {
     right: 26%;
     top: 23%;
     width: 18%;
@@ -368,9 +382,9 @@
     position: absolute; z-index: 10; height: auto;
     filter: drop-shadow(0 2px 5px rgba(0,0,0,0.1));
 }
-.deco-pin      { top: 60%; left: 0;   width: 58px; transform: rotate(-10deg); }
-.deco-flower   { bottom: -10px; right: 0;  width: 72px; }
-.deco-pinwheel { top: 0;   right: 0;  width: 79px; }
+.deco-pin      { top: 60%; left: 0;   width: 32px; transform: rotate(-10deg); }
+.deco-flower   { bottom: -10px; right: 0;  width: 41px; }
+.deco-pinwheel { top: 0;   right: 0;  width: 44px; }
 
 
 /* =========================================
@@ -492,7 +506,7 @@
 .brand-section { background-color: var(--bg-light-yellow); padding: 70px 0 220px 0; overflow: hidden; position: relative; }
 
 /* 品牌裝飾元素 */
-.brand-deco { position: absolute; }
+.brand-deco { position: absolute; z-index: 3; }
 .brand-deco--1 { width: 67px; height: auto; left: -13px; top: 150px; }
 .brand-deco--2 { width: 51px; height: auto; left: 40px; }
 .brand-deco--3 { width: 24px; height: auto; left: 10px; top: 30px; }
@@ -503,7 +517,7 @@
 .brand-container { display: flex; flex-direction: column; gap: 40px; align-items: center; justify-content: space-between; position: relative; }
 .brand-visual { display: none; }
 
-.blob-image-wrapper { width: 30vw; }
+.blob-image-wrapper { width: 30vw; position: relative; z-index: 1; }
 .blob-image-wrapper img { width: 100%; height: auto; }
 
 .side-left { left: 0; bottom: 60px; }
@@ -685,8 +699,9 @@
     .product-actions { flex-direction: row; }
 
     /* DIY 裝飾桌面版尺寸 */
-    .deco-pin    { left: -20px; width: 72px; }
-    .deco-flower { right: 20px; width: 86px; }
+    .deco-pin      { left: -20px; width: 72px; }
+    .deco-flower   { right: 20px; width: 86px; }
+    .deco-pinwheel { width: 79px; }
 
 }
 
@@ -785,7 +800,7 @@
         left: calc(50% - 840px);
         bottom: -12%;
         pointer-events: none;
-        transform: scale(0.95);
+        transform: scale(0.85);
         transform-origin: center bottom;
         z-index: 4;
     }
@@ -831,9 +846,9 @@
         position: absolute;
         z-index: 4;
     }
-    .hero-polaroid--crayon { width: 180px; height: auto; left: auto; right: 13%; top: 42%; transform: rotate(13deg);  }
-    .hero-polaroid--sisi   { width: 180px; height: auto; left: auto; right: 24%; top: 37%; transform: rotate(-8deg);  }
-    .hero-polaroid--bro    { width: 180px; height: auto; left: 5%;  top: 30%; transform: rotate(7deg);   }
+    .hero-polaroid--crayon { width: 160px; height: auto; left: auto; right: 13%; top: 42%; transform: rotate(13deg);  }
+    .hero-polaroid--sis   { width: 160px; height: auto; left: auto; right: 24%; top: 37%; transform: rotate(-8deg);  }
+    .hero-polaroid--bro    { width: 160px; height: auto; left: 5%;  top: 30%; transform: rotate(7deg);   }
 
     /* --- Hero：資訊雲朵絕對定位 --- */
     .hero-info-cloud {
@@ -915,21 +930,21 @@
     }
 
     /* 超人哥哥 — 彩虹左下，最大 */
-    .feature-slide__char--superman {
+    .feature-slide__char--crayon {
         left: 10%;
         bottom: 0;
         width: 30%;
     }
 
     /* 妹妹（網子）— 彩虹中段偏右 */
-    .feature-slide__char--sister {
+    .feature-slide__char--sis {
         right: 25%;
         bottom: 140px;
         width: 15%;
     }
 
     /* 哥哥（綠）— 彩虹右上 */
-    .feature-slide__char--brother {
+    .feature-slide__char--bro {
         right: 5%;
         bottom: 280px;
         width: 13%;
@@ -966,11 +981,11 @@
    ========================================= */
 @media (min-width: 1024px) and (max-width: 1199px) {
 
-    .page-home .hero-section { min-height: 75vh; }
+    .page-home .hero-section { min-height: 60vh; }
 
     .hero-polaroid--crayon { right: 3%;  top: 32%; }
     .hero-polaroid--bro    { left: 5%;  top: 27%; }
-    .hero-polaroid--sisi   { right: 17%; top: 37%; }
+    .hero-polaroid--sis   { right: 17%; top: 37%; }
 
     .hero-car { display: none; }
     .hero-badge { left: 2%; }
@@ -1001,7 +1016,7 @@
         height: 181.05px;
     }
     .hero-polaroid--crayon { width: 242.2px; height: 181.05px; right: 13%; top: 35%; }
-    .hero-polaroid--sisi   { width: 242.2px; height: 181.05px; right: 24%; top: 30%; }
+    .hero-polaroid--sis   { width: 242.2px; height: 181.05px; right: 24%; top: 30%; }
     .hero-polaroid--bro    { width: 242.2px; height: 181.05px; left: 13%;  top: 30%; }
 
     /* 營業時間復原 */

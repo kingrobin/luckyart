@@ -37,9 +37,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const heroChars = gsap.utils.toArray([
-        '.char-hero__char--superman',
-        '.char-hero__char--sister',
-        '.char-hero__char--brother',
+        '.char-hero__char--crayon',
+        '.char-hero__char--sis',
+        '.char-hero__char--bro',
         '.char-hero__char--mom'
     ]);
     gsap.from(heroChars, {
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
        1b-2. Hero — 角色待機動畫（進場後啟動）
        ----------------------------------------- */
     // Superman — 卡通彈跳（squash & stretch）
-    const superman = document.querySelector('.char-hero__char--superman');
+    const superman = document.querySelector('.char-hero__char--crayon');
     if (superman) {
         const tl = gsap.timeline({ delay: 0.9 });
         tl.to(superman, { y: '-4%', scaleX: 0.98, scaleY: 1.03, duration: 0.25, ease: 'power2.out' })
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Brother — 走路左右搖擺
-    const brother = document.querySelector('.char-hero__char--brother');
+    const brother = document.querySelector('.char-hero__char--bro');
     if (brother) {
         const tl = gsap.timeline({ repeat: -1, delay: 1.0 });
         tl.to(brother, { x: '2%', y: '-3%', rotation: 2, scaleY: 1.01, duration: 0.4, ease: 'sine.inOut' })
@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Sister — 扭腰搖擺
-    const sister = document.querySelector('.char-hero__char--sister');
+    const sister = document.querySelector('.char-hero__char--sis');
     if (sister) {
         const tl = gsap.timeline({ repeat: -1, delay: 1.2 });
         tl.to(sister, { skewX: -3, rotation: 2, duration: 0.7, ease: 'sine.inOut' })

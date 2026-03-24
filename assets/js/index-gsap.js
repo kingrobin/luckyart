@@ -76,6 +76,49 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* -----------------------------------------
+       1b-3. Hero — 角色待機動畫（good-walk 風格）
+       ----------------------------------------- */
+    // crayon — 彈跳（good-jump 風格）
+    const heroCrayon = document.querySelector('.hero-mascot-crayon');
+    if (heroCrayon) {
+        const tl = gsap.timeline({ repeat: -1, repeatDelay: 6.0, delay: 1.0 });
+        tl.to(heroCrayon, { y: '-6%', scale: 1.03, duration: 0.3, ease: 'power2.out' })
+          .to(heroCrayon, { y: 0, scale: 1, duration: 0.2, ease: 'power2.in' })
+          .to(heroCrayon, { y: '-3%', scale: 1.01, duration: 0.18, ease: 'power2.out' })
+          .to(heroCrayon, { y: 0, scale: 1, duration: 0.15, ease: 'power2.in' });
+    }
+
+    // mom — 扭腰擺動
+    const heroMom = document.querySelector('.hero-mascot-mom');
+    if (heroMom) {
+        const tl = gsap.timeline({ repeat: -1, repeatDelay: 4.0, delay: 1.3 });
+        tl.to(heroMom, { skewX: -3, rotation: 2, duration: 0.6, ease: 'sine.inOut' })
+          .to(heroMom, { skewX: 0, rotation: 0, duration: 0.35, ease: 'sine.inOut' })
+          .to(heroMom, { skewX: 3, rotation: -2, duration: 0.6, ease: 'sine.inOut' })
+          .to(heroMom, { skewX: 0, rotation: 0, duration: 0.35, ease: 'sine.inOut' });
+    }
+
+    // bro — 走路三步後停住
+    const heroBro = document.querySelector('.hero-mascot-bro');
+    if (heroBro) {
+        const tl = gsap.timeline({ repeat: -1, repeatDelay: 3.0, delay: 1.6 });
+        tl.to(heroBro, { x: '4%', y: '-6%', rotation: 4, scaleY: 1.02, duration: 0.28, ease: 'sine.inOut' })
+          .to(heroBro, { x: 0, y: 0, rotation: 0, scaleY: 0.95, duration: 0.22, ease: 'sine.inOut' })
+          .to(heroBro, { x: '-4%', y: '-6%', rotation: -4, scaleY: 1.02, duration: 0.28, ease: 'sine.inOut' })
+          .to(heroBro, { x: 0, y: 0, rotation: 0, scaleY: 1, duration: 0.25, ease: 'back.out(1.5)' });
+    }
+
+    // sis — 三步走
+    const heroSis = document.querySelector('.hero-mascot-sis');
+    if (heroSis) {
+        const tl = gsap.timeline({ repeat: -1, repeatDelay: 3.8, delay: 1.9 });
+        tl.to(heroSis, { x: '4%', y: '-6%', rotation: 4, scaleY: 1.02, duration: 0.28, ease: 'sine.inOut' })
+          .to(heroSis, { x: 0, y: 0, rotation: 0, scaleY: 0.95, duration: 0.22, ease: 'sine.inOut' })
+          .to(heroSis, { x: '-4%', y: '-6%', rotation: -4, scaleY: 1.02, duration: 0.28, ease: 'sine.inOut' })
+          .to(heroSis, { x: 0, y: 0, rotation: 0, scaleY: 1, duration: 0.25, ease: 'back.out(1.5)' });
+    }
+
+    /* -----------------------------------------
        1c. Hero — 雲朵漂浮
        ----------------------------------------- */
     const heroClouds = gsap.utils.toArray(['.hero-cloud-left', '.hero-cloud-right']);
@@ -88,6 +131,22 @@ document.addEventListener('DOMContentLoaded', () => {
             yoyo: true,
             repeat: -1
         });
+    });
+
+    // 手機版左上角雲朵漂浮
+    const mmCloud = gsap.matchMedia();
+    mmCloud.add('(max-width: 991px)', () => {
+        const mobileCloud = document.querySelector('.hero-cloud-mobile');
+        if (mobileCloud) {
+            gsap.to(mobileCloud, {
+                x: '+=12',
+                y: '+=8',
+                duration: 4,
+                ease: 'sine.inOut',
+                yoyo: true,
+                repeat: -1
+            });
+        }
     });
 
     /* -----------------------------------------
@@ -162,37 +221,37 @@ document.addEventListener('DOMContentLoaded', () => {
             scrollTrigger: st('.feature-slide')
         });
 
-        // superman — scrub 垂直滑入
-        gsap.from('.feature-slide__char--superman', {
-            y: -240,
-            scrollTrigger: {
-                trigger: '.feature-slide__visual',
-                start: 'top 90%',
-                end: 'top 30%',
-                scrub: 1
-            }
-        });
-        // brother — scrub 垂直滑入（稍微錯開範圍）
-        gsap.from('.feature-slide__char--brother', {
-            y: -160,
-            scrollTrigger: {
-                trigger: '.feature-slide__visual',
-                start: 'top 85%',
-                end: 'top 25%',
-                scrub: 1
-            }
-        });
-
-        // sister — scrub 斜向滑入
-        gsap.from('.feature-slide__char--sister', {
-            x: 150,
-            y: -120,
-            scrollTrigger: {
-                trigger: '.feature-slide__visual',
-                start: 'top 80%',
-                end: 'top 20%',
-                scrub: 1
-            }
+        // 角色 scrub 滑入 — 桌機限定（手機版直接顯示在 CSS 位置）
+        const mm = gsap.matchMedia();
+        mm.add('(min-width: 992px)', () => {
+            gsap.from('.feature-slide__char--crayon', {
+                y: -240,
+                scrollTrigger: {
+                    trigger: '.feature-slide__visual',
+                    start: 'top 90%',
+                    end: 'top 30%',
+                    scrub: 1
+                }
+            });
+            gsap.from('.feature-slide__char--bro', {
+                y: -160,
+                scrollTrigger: {
+                    trigger: '.feature-slide__visual',
+                    start: 'top 85%',
+                    end: 'top 25%',
+                    scrub: 1
+                }
+            });
+            gsap.from('.feature-slide__char--sis', {
+                x: 150,
+                y: -120,
+                scrollTrigger: {
+                    trigger: '.feature-slide__visual',
+                    start: 'top 80%',
+                    end: 'top 20%',
+                    scrub: 1
+                }
+            });
         });
 
         // 溜滑梯雲朵漂浮
@@ -254,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
        6. 品牌區 — blob 圖淡入 + deco 漂浮
        ----------------------------------------- */
     const brandBlobs = gsap.utils.toArray('.blob-image-wrapper');
-    brandBlobs.forEach(blob => {
+    brandBlobs.forEach((blob, i) => {
         gsap.from(blob, {
             opacity: 0,
             scale: 0.85,
@@ -262,6 +321,15 @@ document.addEventListener('DOMContentLoaded', () => {
             ease: 'power2.out',
             clearProps: 'all',
             scrollTrigger: st(blob)
+        });
+        // 雲朵漂浮
+        gsap.to(blob, {
+            y: i % 2 === 0 ? '+=10' : '-=10',
+            duration: 3 + (i * 0.6),
+            ease: 'sine.inOut',
+            yoyo: true,
+            repeat: -1,
+            delay: i * 0.4
         });
     });
 

@@ -15,7 +15,8 @@
       "Bash(python3 -:*)",
       "Bash(node -e \"const sharp = require\\(''sharp''\\); console.log\\(''sharp ok''\\)\")",
       "Bash(brew install librsvg)",
-      "Bash(python3:*)"
+      "Bash(python3:*)",
+      "WebFetch(domain:www.babyfoodlion.com)"
     ]
   }
 }
