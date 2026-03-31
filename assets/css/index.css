@@ -1007,17 +1007,17 @@
     .hero-scene {
         width: 1680px;
         left: calc(50% - 840px);
-        transform: scale(1);
+        transform: scale(0.85);
     }
 
-    /* Polaroid 復原 */
+    /* Polaroid 縮小比例 */
     .hero-polaroid {
-        width: 242.2px;
-        height: 181.05px;
+        width: 180px;
+        height: auto;
     }
-    .hero-polaroid--crayon { width: 242.2px; height: 181.05px; right: 13%; top: 35%; }
-    .hero-polaroid--sis   { width: 242.2px; height: 181.05px; right: 24%; top: 30%; }
-    .hero-polaroid--bro    { width: 242.2px; height: 181.05px; left: 13%;  top: 30%; }
+    .hero-polaroid--crayon { width: 180px; height: auto; right: 13%; top: 35%; }
+    .hero-polaroid--sis   { width: 180px; height: auto; right: 24%; top: 30%; }
+    .hero-polaroid--bro    { width: 180px; height: auto; left: 13%;  top: 30%; }
 
     /* 營業時間復原 */
     .hero-info-cloud {
@@ -1035,4 +1035,12 @@
         width: 2120px;
         left: calc(50% - 1060px);
     }
+
+    /* 2K 螢幕的 Polaroid 適度放大 */
+    .hero-polaroid {
+        width: 250px;
+    }
+    .hero-polaroid--crayon { width: 250px; right: 13%; top: 35%; }
+    .hero-polaroid--sis   { width: 250px; right: 24%; top: 30%; }
+    .hero-polaroid--bro    { width: 250px; left: 13%;  top: 30%; }
 }

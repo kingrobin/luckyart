@@ -225,29 +225,29 @@ document.addEventListener('DOMContentLoaded', () => {
         const mm = gsap.matchMedia();
         mm.add('(min-width: 992px)', () => {
             gsap.from('.feature-slide__char--crayon', {
-                y: -240,
+                y: -120,
                 scrollTrigger: {
                     trigger: '.feature-slide__visual',
-                    start: 'top 90%',
+                    start: 'top 70%',
                     end: 'top 30%',
                     scrub: 1
                 }
             });
             gsap.from('.feature-slide__char--bro', {
-                y: -160,
+                y: -80,
                 scrollTrigger: {
                     trigger: '.feature-slide__visual',
-                    start: 'top 85%',
+                    start: 'top 65%',
                     end: 'top 25%',
                     scrub: 1
                 }
             });
             gsap.from('.feature-slide__char--sis', {
                 x: 150,
-                y: -120,
+                y: -60,
                 scrollTrigger: {
                     trigger: '.feature-slide__visual',
-                    start: 'top 80%',
+                    start: 'top 60%',
                     end: 'top 20%',
                     scrub: 1
                 }
