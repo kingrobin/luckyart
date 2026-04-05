@@ -193,6 +193,7 @@
     padding: 12px 20px; border-radius: 50px; text-decoration: none; font-weight: 700;
     transition: all 0.3s; min-width: 180px; width: auto; flex: 1;
 }
+.oem-section .btn-action::after { display: none; }
 .btn-red { background-color: #E74C3C; color: #fff; box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3); }
 .btn-red:hover { background-color: #c0392b; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(231, 76, 60, 0.4); }
 .btn-blue { background-color: #10669E; color: #fff; box-shadow: 0 4px 10px rgba(16, 102, 158, 0.3); }
