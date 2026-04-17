@@ -701,7 +701,7 @@ main > section.cta-banner {
     /* --- Production Section --- */
     .production-section { padding: 50px 0 0; }
     .production-slider-wrapper { width: 80%; margin: 0 auto; padding: 0; }
-    .production-card { min-width: calc(50% - 10px); }
+    .production-card { min-width: calc(33.333% - 14px); }
     .prev-btn { left: -20px; width: 50px; height: 50px; }
     .next-btn { right: -20px; width: 50px; height: 50px; }
 
