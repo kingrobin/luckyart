@@ -87,7 +87,7 @@ h2 {font-size: 1.6rem; line-height: 1.3; letter-spacing: 2px; margin-bottom: 5px
 .btn-action:hover {
     background-color: #b71c1c;
     transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(211, 47, 47, 0.4);
+    /* box-shadow: 0 6px 15px rgba(211, 47, 47, 0.4); */
 }
 .btn-action:hover::after { transform: translateX(2px); }
 
