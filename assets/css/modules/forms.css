@@ -66,6 +66,22 @@ textarea.form-control {
     height: auto; /* textarea 維持自動高度 */
 }
 
+/* select 自訂箭頭 */
+.form-input-wrap:has(select)::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid #999;
+    border-bottom: 1.5px solid #999;
+    rotate: 45deg;
+    margin-top: -3px;
+}
+
 .form-control:focus {
     outline: none;
     border-color: #10669E;

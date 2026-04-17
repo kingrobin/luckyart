@@ -111,7 +111,7 @@
 .char-hero__char--bro {
     left: 10.14%;
     top: 32%;
-    width: 28.39%;
+    width: 15%;
     z-index: 4;
 }
 
@@ -180,6 +180,8 @@
     z-index: 2;
 }
 
+.char-list__item:nth-child(3) .char-list__avatar-wrap { height: 170px; }
+
 .char-list__avatar {
     width: 100%;
     height: 100%;
@@ -205,6 +207,7 @@
 /* 粉彩弟弟個別尺寸調整（桌機限定） */
 @media (min-width: 992px) {
     .char-list__item:nth-child(3) .char-list__avatar-wrap { height: 320px; }
+
 }
 
 /* 名稱 + 底線 wrapper */
@@ -284,6 +287,8 @@
 @media (min-width: 992px) {
 
     /* --- Hero Section 調整 --- */
+    .char-hero__char--bro { width: 28.39%; }
+
     .char-hero {
         padding-top: 20px;
     }

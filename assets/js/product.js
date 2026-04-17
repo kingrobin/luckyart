@@ -50,6 +50,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 goToThumb(currentThumbIndex + 1);
             });
         }
+
+        // 規格按鈕 → 跳到對應縮圖
+        const variantBtns = document.querySelectorAll('.variant-btn');
+        variantBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                variantBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const thumbIndex = parseInt(this.dataset.thumbIndex);
+                if (!isNaN(thumbIndex)) goToThumb(thumbIndex);
+            });
+        });
+
     }
 
     /* =========================================

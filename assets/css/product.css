@@ -12,10 +12,8 @@
     background-color: #f9f9f9;
     padding: 15px 0;
     border-bottom: 1px solid #eee;
-    margin-bottom: 30px; /* 統一間距 */
+    margin-bottom: 0;
 }
-
-/* .sticky-top 已移至 core.css */
 
 /* 手機版預設：垂直排列 */
 .filter-container {
@@ -68,18 +66,42 @@
     width: 100%;
     max-width: 400px;
 }
+
+/* 桌機版 search（在 sticky bar 內）：手機隱藏 */
+.filter-search--desktop { display: none; }
+
+/* 手機版 search（不 sticky） */
+.product-search-mobile {
+    background-color: #f9f9f9;
+    padding: 10px 0 12px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 30px;
+}
 .search-form {
     display: flex;
+    align-items: center;
     gap: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 0 0 0 14px;
+    background: #fff;
+}
+.search-form::before {
+    content: '';
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    background: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 .search-input {
     flex: 1;
-    padding: 8px 15px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
+    padding: 10px 0;
+    border: none;
     font-size: 0.95rem;
     outline: none;
+    background: transparent;
 }
+.search-input:focus { border-color: transparent; }
 .search-input:focus { border-color: #aaa; }
 .search-btn {
     background-color: #D32F2F;
@@ -175,9 +197,11 @@
 .oem-intro { max-width: 800px; margin: 0 auto 50px auto; color: #555; line-height: 1.8; text-align: center; }
 
 .oem-services-grid {
-    display: grid; grid-template-columns: 1fr; gap: 30px; max-width: 400px; margin: 0 auto 15px auto;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 500px; margin: 0 auto 15px auto;
 }
 .service-item { text-align: center; }
+.oem-services-grid .service-item:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: 50%; margin: 0 auto; }
+
 .service-img {
     width: 100%; border-radius: 15px; overflow: hidden; margin-bottom: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
 }
@@ -191,7 +215,7 @@
 .oem-section .btn-action {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     padding: 12px 20px; border-radius: 50px; text-decoration: none; font-weight: 700;
-    transition: all 0.3s; min-width: 180px; width: auto; flex: 1;
+    transition: all 0.3s; min-width: 120px; width: auto; flex: none;
 }
 .oem-section .btn-action::after { display: none; }
 .btn-red { background-color: #E74C3C; color: #fff; box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3); }
@@ -220,7 +244,7 @@
 /* .breadcrumb-nav 已移至 core.css 統一管理 */
 
 /* --- 商品左圖右文佈局 --- */
-.product-hero-layout { display: flex; flex-direction: column; gap: 40px; }
+.product-hero-layout { display: flex; flex-direction: column; gap: 20px; }
 .product-gallery { width: 100%; }
 
 /* 主圖 hover zoom 提示 */
@@ -256,7 +280,7 @@
 
 .main-image img { width: 100%; border-radius: 8px; background-color: #fcfcfc; border: 1px solid #eee; display: block; }
 
-.thumbnail-list { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 15px; }
+.thumbnail-list { display: none; align-items: center; justify-content: center; gap: 10px; margin-top: 15px; }
 .thumbnail-list img {
     width: 70px; height: 70px; object-fit: contain; border: 2px solid transparent;
     border-radius: 4px; cursor: pointer; transition: border-color 0.2s; background-color: #fcfcfc;
@@ -265,24 +289,26 @@
 .nav-arrow { background: none; border: none; font-size: 1.2rem; color: #666; cursor: pointer; padding: 5px; }
 
 /* 右側資訊區 */
-.product-info-panel { width: 100%; }
+.product-info-panel { width: 100%; display: flex; flex-direction: column; }
+.product-info-panel .product-variants { order: -1; }
 .product-title { font-size: 1.6rem; color: #333; margin: 0 0 5px 0; line-height: 1.3; }
 .tag-new-text { color: #D32F2F; font-weight: bold; margin-right: 5px; }
-.product-model { color: #888; font-size: 0.95rem; margin-bottom: 15px; }
-.product-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 25px; }
+.product-model { color: #888; font-size: 0.95rem; margin-bottom: 8px; }
+.product-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
 .product-info-panel .tag { font-size: 1rem; }
 .age-text { font-size: 0.9rem; color: #666; margin-left: 5px; }
-.product-features { color: #555; line-height: 1.8; margin-bottom: 25px; padding-left: 20px; }
+.product-features { color: #555; line-height: 1.8; margin-bottom: 12px; padding-left: 20px; }
 
-.product-price-block { display: flex; align-items: baseline; gap: 15px; margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px solid #eee; }
+.product-price-block { display: flex; align-items: baseline; gap: 5px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #eee; }
 .price-current { font-size: 1.5rem; font-weight: bold; color: #D32F2F; }
+.product-price-block .price-current { font-size: 2rem; }
 .price-origin { font-size: 1.1rem; color: #999; text-decoration: line-through; }
 
-.product-variants { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+.product-variants { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
 .variant-btn { background-color: #fff; border: 1px solid #ccc; color: #555; padding: 8px 18px; border-radius: 4px; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; }
 .variant-btn.active, .variant-btn:hover { background-color: var(--primary-color); border-color: var(--primary-color); color: #fff; font-weight: bold; }
 
-.product-actions { margin-bottom: 30px; }
+.product-actions { margin-bottom: 15px; margin-top: 0; }
 .btn-add-to-cart {
     width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px;
     background-color: var(--orange-color, #FB673E); color: #fff; border: none; padding: 15px 30px; border-radius: 8px;
@@ -296,7 +322,7 @@
 .contact-link { color: #D32F2F; text-decoration: underline; }
 
 /* --- 分隔線與下半部內容區塊 --- */
-.section-divider { border: 0; height: 1px; background-color: #eee; margin: 50px 0; }
+.section-divider { border: 0; height: 1px; background-color: #eee; margin: 30px 0; }
 .product-marketing-content { text-align: center; max-width: 800px; margin: 0 auto; }
 .marketing-text { font-size: 1.1rem; color: #444; line-height: 1.8; margin-bottom: 30px; }
 .marketing-image img { max-width: 100%; height: auto; border-radius: 8px; }
@@ -420,6 +446,7 @@
 
     /* 合作諮詢區塊 (OEM) */
     .oem-services-grid { grid-template-columns: repeat(3, 1fr); max-width: 1000px; margin-bottom: 50px; }
+    .oem-services-grid .service-item:last-child:nth-child(odd) { grid-column: auto; max-width: none; margin: 0; }
     .wave-top-decoration svg { height: 60px; }
     .oem-section { padding-top: 80px; }
     .oem-section .btn-action { width: auto; flex: none; }
@@ -434,9 +461,14 @@ main > section.category-section--not-found:last-child { padding-bottom: 0; }
 @media (min-width: 992px) {
 
 
+    .thumbnail-list { display: flex; }
+    .section-divider { margin: 50px 0; }
     .filter-container { flex-direction: row; justify-content: space-between; }
     .filter-search { width: auto; min-width: 300px; }
     .filter-list { width: auto; justify-content: flex-start; gap: 40px; }
+    .filter-search--desktop { display: block; }
+    .product-search-mobile { display: none; }
+    .product-filter-bar { margin-bottom: 30px; }
 
     /* 搜尋無結果圖片 - 桌面版縮小 */
     .not-found-img { max-width: 50%; }
@@ -453,6 +485,13 @@ main > section.category-section--not-found:last-child { padding-bottom: 0; }
         top: 120px;
     }
     .product-info-panel { flex: 1; }
+    .product-info-panel .product-variants { order: 0; }
+    .product-model { margin-bottom: 15px; }
+    .product-tags { margin-bottom: 25px; }
+    .product-features { margin-bottom: 25px; }
+    .product-price-block { margin-bottom: 25px; padding-bottom: 25px; }
+    .product-variants { margin-bottom: 30px; }
+    .product-actions { margin-bottom: 30px; }
     .product-actions {
         display: flex;
         justify-content: left;

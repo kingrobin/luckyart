@@ -300,6 +300,11 @@
    ========================================= */
 @media (min-width: 992px) {
 
+    .related-products__card-title { margin: 0 0 8px; }
+    .related-products__card-desc { line-height: 1.6; }
+    /* 移至下方 base 後覆寫 */
+    .related-products__card { gap: 20px; }
+
     .news-section {
         padding: 30px 0 0 0;
     }
@@ -497,6 +502,7 @@
     padding: 30px 0 120px;
     margin-top: 0;
 }
+.related-products h2 { color: var(--blue-color); }
 
 .related-products__title {
     text-align: center;
@@ -524,14 +530,14 @@
 .related-products__card {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
     background: #fff;
     border-radius: 16px;
     padding: 20px 25px;
 }
 .related-products__card-image {
     flex-shrink: 0;
-    width: 130px; height: 130px;
+    width: 120px; height: auto;
 }
 .related-products__card-image img {
     width: 100%;
@@ -546,12 +552,12 @@
     font-size: 1.15rem;
     font-weight: 800;
     color: #333;
-    margin: 0 0 8px;
+    margin: 0 0 3px;
 }
 .related-products__card-desc {
     font-size: 0.9rem;
     color: #777;
-    line-height: 1.6;
+    line-height: 1.3;
     margin: 0 0 5px;
 }
 .related-products__card-btn {
@@ -630,4 +636,8 @@
 @media (min-width: 768px) {
     .section-wave { height: 160px; }
     .section-wave svg { height: 100px; }
+}
+
+@media (min-width: 992px) {
+    .related-products__card-image { width: 180px; height: auto; }
 }

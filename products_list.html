@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>人體彩繪 | 產品列表 | 蜡藝蜡筆城堡</title>
+    <title>人體彩繪 | 產品列表 | 蜡藝蠟筆城堡</title>
     <link rel="stylesheet" href="assets/css/product.css">
     <script src="assets/js/global.js" defer></script>
     
@@ -29,6 +29,21 @@
                         <li><a href="#" class="filter-link">小夥伴周邊</a></li>
                     </ul>
                 </nav>
+
+                <!-- 桌機版 search（手機隱藏） -->
+                <div class="filter-search filter-search--desktop">
+                    <form action="search_result.html" class="search-form">
+                        <input type="text" placeholder="請輸入產品名稱或型號" class="search-input">
+                        <button type="submit" class="search-btn">搜尋</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 手機版 search（不 sticky，桌機隱藏） -->
+        <div class="product-search-mobile">
+            <div class="container">
                 <div class="filter-search">
                     <form action="search_result.html" class="search-form">
                         <input type="text" placeholder="請輸入產品名稱或型號" class="search-input">

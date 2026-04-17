@@ -66,6 +66,7 @@ function initMobileMenu() {
         triggerBtn.addEventListener('click', () => {
             menuOverlay.classList.add('is-active');
             document.body.style.overflow = 'hidden'; // 鎖定背景捲動
+            document.body.classList.add('mobile-menu-open');
         });
     }
 
@@ -74,6 +75,7 @@ function initMobileMenu() {
         closeBtn.addEventListener('click', () => {
             menuOverlay.classList.remove('is-active');
             document.body.style.overflow = ''; // 解鎖背景
+            document.body.classList.remove('mobile-menu-open');
         });
     }
 
@@ -524,8 +526,8 @@ function initProductionSlider() {
     // 動態產生分頁點
     const generateDots = () => {
         const isDesktop = window.matchMedia("(min-width: 992px)").matches;
-        // 電腦版一次滾動 3 張，手機版 1 張，計算總頁數
-        const itemsPerPage = isDesktop ? 3 : 1;
+        // 電腦版一次顯示 2 張，手機版 1 張，計算總頁數
+        const itemsPerPage = isDesktop ? 2 : 1;
         const pageCount = Math.ceil(cards.length / itemsPerPage);
 
         dotsContainer.innerHTML = '';
@@ -571,7 +573,8 @@ function initProductionSlider() {
             if (track.scrollLeft >= maxScrollLeft - 10) {
                 track.scrollTo({ left: 0, behavior: 'smooth' }); // 回到開頭
             } else {
-                track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+                const step = cards[0].offsetWidth + 20;
+                track.scrollBy({ left: step, behavior: 'smooth' });
             }
         });
     }
@@ -582,7 +585,8 @@ function initProductionSlider() {
             if (track.scrollLeft <= 10) {
                 track.scrollTo({ left: maxScrollLeft, behavior: 'smooth' }); // 跳到最後
             } else {
-                track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+                const step = cards[0].offsetWidth + 20;
+                track.scrollBy({ left: -step, behavior: 'smooth' });
             }
         });
     }

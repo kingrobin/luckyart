@@ -9,7 +9,7 @@
     left: 0;
     top: 0;
     z-index: 1000;
-    padding: 10px 0;
+    padding: 8px 0;
     transition: all 0.3s ease;
 }
 
@@ -18,7 +18,8 @@
     align-items: center;
     justify-content: flex-end; /* 手機版：漢堡按鈕靠右 */
     position: relative;
-    height: 60px;
+    height: auto;
+    min-height: 60px;
 }
 
 /* Logo - 手機版：絕對定位置中 */
@@ -36,7 +37,7 @@
 }
 
 .header-logo img {
-    max-height: 75px;
+    max-height: 70px;
     width: auto;
     display: block;
     transition: height 0.3s ease;
@@ -98,7 +99,7 @@
     align-items: center;
     flex-shrink: 0;
 }
-.mobile-logo { height: 75px; margin: 2px auto; padding-left: 28px; }
+.mobile-logo { height: 70px; margin: 2px auto; padding-left: 28px; }
 .mobile-close-btn { background: none; border: none; cursor: pointer; }
 
 /* 選單內容區 */
@@ -227,6 +228,7 @@
     .mobile-only, .mobile-menu-overlay { display: none !important; }
 
     /* --- Header Layout 重置 --- */
+    .site-header { padding: 10px 0; }
     .header-inner {
         height: auto;
         justify-content: space-between;

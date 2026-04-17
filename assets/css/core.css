@@ -40,9 +40,9 @@ body {
     color: var(--text-dark);
     background-color: #fff;
     /* ★ 重要：配合 Fixed Header 的全站設定 */
-    padding-top: 80px;
+    padding-top: 72px;
 }
-h2 {font-size: 1.6rem; line-height: 1.3; letter-spacing: 2px; margin-bottom: 5px; font-weight: 800;}
+h2 {font-size: 1.6rem; line-height: 1.3; letter-spacing: 2px; margin-bottom: 5px; font-weight: 500;}
 
 /* 5. Utilities (通用元件) */
 .mobile-br { display: block; }
@@ -120,6 +120,12 @@ h2 {font-size: 1.6rem; line-height: 1.3; letter-spacing: 2px; margin-bottom: 5px
     transform: translateY(0);
 }
 
+/* 手機選單開啟時隱藏 go-top */
+body.mobile-menu-open .go-top-wrapper {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
 /* 圓形按鈕本體 */
 .go-top-circle {
     width: 40px;
@@ -182,7 +188,7 @@ h2 {font-size: 1.6rem; line-height: 1.3; letter-spacing: 2px; margin-bottom: 5px
 /* 黏性置頂（內頁 subnav 共用） */
 .sticky-top {
     position: sticky;
-    top: 80px;
+    top: 72px;
     z-index: 900;
 }
 
@@ -207,9 +213,9 @@ h2 {font-size: 1.6rem; line-height: 1.3; letter-spacing: 2px; margin-bottom: 5px
     color: #666;
     transition: color 0.2s;
 }
-.breadcrumb-nav a:hover { color: var(--primary-color); }
+.breadcrumb-nav a:hover { color: var(--blue-color); }
 .breadcrumb-nav .separator { color: #ccc; font-size: 0.8rem; }
-.breadcrumb-nav .current { color: var(--primary-color); font-weight: 600; }
+.breadcrumb-nav .current { color: var(--blue-color); font-weight: 600; }
 
 /* 麵包屑變體：疊在 Hero 圖片上 */
 /* .breadcrumb-nav.breadcrumb-on-image { color: #fff; }*/
@@ -358,7 +364,7 @@ main > section:last-child {
     position: absolute;
     pointer-events: none;
     z-index: 0;
-    display: none;
+    display: block;
 }
 @media (min-width: 768px) {
     .bg-deco { display: block; }

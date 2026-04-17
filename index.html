@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>全新改版首頁 | 蜡藝蜡筆城堡</title>
+    <title>首頁 | 蜡藝蠟筆城堡</title>
     <link rel="stylesheet" href="assets/css/index.css">
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
@@ -83,8 +83,8 @@
 
 <div class="hero-info-cloud">
     <div class="hero-info-cloud__inner">
-        <div class="badge-open">OPEN</div>
-        <h3>營業時間</h3>
+        <img src="assets/img/index/open-board.svg" alt="OPEN" class="badge-open">
+        <img src="assets/img/index/text_Opening-hours.svg" alt="營業時間" class="hero-info-cloud__title-img">
         <p class="time">每日 8:30 -17:30</p>
         <p class="note">16:00後 停止售票</p>
     </div>
@@ -475,6 +475,38 @@
 
     <div id="inject-footer" style="min-height: 100px;"></div>
 
+    <!-- 首頁 Popup -->
+    <div class="popup-overlay" id="indexPopup">
+        <div class="popup-box">
+            <button class="popup-close" id="popupClose">&times;</button>
+            <h3 class="popup-title">除夕休館，初一開工</h3>
+            <p class="popup-body">龍帶如意迎好春 各位朋友 龍年開運走春行程排好了嗎？蜡筆城堡 在 2/9（除夕）當天休館一日 養精蓄銳 新年頭天 2/10（初一）我們開門迎貴賓，邀大家一同玩顏色。</p>
+            <button class="popup-ok" id="popupOk">OK</button>
+        </div>
+    </div>
+
+    <!-- 首頁 Popup JS -->
+    <script>
+    (function () {
+        var STORAGE_KEY = 'luckyart_popup_seen';
+        // if (localStorage.getItem(STORAGE_KEY)) return; // 測試中：每次都顯示
+        var overlay = document.getElementById('indexPopup');
+        var closeBtn = document.getElementById('popupClose');
+        var okBtn = document.getElementById('popupOk');
+        function closePopup() {
+            overlay.classList.remove('is-visible');
+            localStorage.setItem(STORAGE_KEY, '1');
+        }
+        window.addEventListener('load', function () {
+            setTimeout(function () { overlay.classList.add('is-visible'); }, 500);
+        });
+        closeBtn.addEventListener('click', closePopup);
+        okBtn.addEventListener('click', closePopup);
+        overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) closePopup();
+        });
+    })();
+    </script>
 
 </body>
 </html>
