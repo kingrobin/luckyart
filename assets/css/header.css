@@ -385,7 +385,8 @@
     .lang-menu {
         position: absolute;
         top: 120%;
-        right: 0;
+        left: 50%;
+        transform: translateX(-50%);
         background-color: #fff;
         border-radius: 12px;
         box-shadow: 0 5px 20px rgba(0,0,0,0.15);
@@ -394,14 +395,12 @@
         z-index: 100;
         opacity: 0;
         visibility: hidden;
-        transform: translateY(-10px);
-        transition: all 0.3s ease;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
     .lang-dropdown:hover .lang-menu {
         opacity: 1;
         visibility: visible;
-        transform: translateY(0);
     }
 
     .lang-item {
