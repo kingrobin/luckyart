@@ -436,3 +436,14 @@
 
 /* 周邊商品：最後一張卡不隱藏 */
 .merch-section .product-grid .product-card:last-child { display: flex; }
+
+/* 手機版 margin-bottom 0 */
+.merch-section .product-grid { margin-bottom: 0; }
+
+/* 手機版 product-actions margin-top 10, margin-bottom 20 */
+.merch-section .product-actions { margin-top: 10px; margin-bottom: 20px; }
+
+@media (min-width: 992px) {
+    .merch-section .product-grid { margin-bottom: 50px; }
+    .merch-section .product-actions { margin-top: 40px; }
+}

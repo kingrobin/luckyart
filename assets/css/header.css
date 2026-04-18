@@ -190,6 +190,8 @@
     max-height: 0;
     opacity: 0;
     transition: max-height 0.3s ease, opacity 0.3s ease;
+    background-color: #fff;
+    border-radius: 8px;
 }
 .mobile-lang-dropdown.open .mobile-lang-menu {
     max-height: 150px;
@@ -198,7 +200,7 @@
 .mobile-lang-menu li a {
     display: block;
     padding: 10px 20px;
-    color: #fff;
+    color: #333;
     text-decoration: none;
     font-size: 15px;
     text-align: center;

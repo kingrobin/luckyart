@@ -194,7 +194,7 @@
     color: var(--blue-color);
     margin-bottom: 10px;
     font-size: 2rem;
-    font-weight: 800;
+    font-weight: 500;
 }
 
 .factory-layout {
@@ -575,6 +575,13 @@ main > section.cta-banner {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 50px; font-size: 1.05rem; font-weight: bold; text-decoration: none; transition: all 0.3s ease; width: 100%; max-width: 280px;
 }
 .btn__icon { width: 20px; height: 20px; fill: currentColor; }
+
+/* 超小螢幕 (≤ 400px) */
+@media (max-width: 400px) {
+    .cta-banner__actions { gap: 5px; }
+    .btn { padding: 10px 15px;  gap: 3px; }
+    .btn__icon { width: 16px; height: 16px; }
+}
 
 .btn--red { background-color: var(--primary-color, #D93724); color: #fff; box-shadow: 0 4px 10px rgba(217, 55, 36, 0.2); }
 .btn--red:hover { background-color: #b71c1c; transform: translateY(-3px); box-shadow: 0 6px 15px rgba(217, 55, 36, 0.4); }

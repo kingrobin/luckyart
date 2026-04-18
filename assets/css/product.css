@@ -27,6 +27,28 @@
 .filter-nav {
     width: 100%;
     min-width: 0;
+    position: relative;
+}
+
+/* 手機版滾動提示箭頭 */
+.filter-scroll-hint {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 5px;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    background: linear-gradient(to right, transparent, #fff 60%);
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.2s ease;
+}
+.filter-scroll-hint.hidden { opacity: 0; }
+
+@media (min-width: 992px) {
+    .filter-scroll-hint { display: none; }
 }
 
 /* 主分類導航 (手機版可橫向捲動) */

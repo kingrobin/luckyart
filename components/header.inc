@@ -7,6 +7,7 @@
 
         <nav class="header-nav desktop-only">
             <ul class="nav-list">
+                <li class="nav-item"><a href="index.html" class="nav-link">首頁</a></li>
                 <li class="nav-item has-dropdown">
                     <a href="#" class="nav-link">關於品牌 <svg class="icon-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor"><path d="M1 1L5 5L9 1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     <ul class="dropdown-menu">
@@ -66,6 +67,7 @@
 
         <div class="mobile-menu-content">
             <ul class="mobile-nav-list">
+                <li class="mobile-nav-item"><a href="index.html">首頁</a></li>
                 <li class="mobile-nav-item has-accordion">
                     <div class="accordion-header">
                         <span>關於品牌</span>

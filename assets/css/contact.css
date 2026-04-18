@@ -477,34 +477,34 @@
 
 /* 送出按鈕 — 手機版較寬 */
 .btn-submit {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    background-color: #D32F2F;
-    color: #fff;
-    border: none;
-    padding: 12px 50px;
-    border-radius: 50px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
     width: 100%;
     max-width: 300px;
 }
 
 .btn-submit:hover {
     background-color: #b71c1c;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(211, 47, 47, 0.4);
+    transform: translateY(-3px);
 }
+
+/* contact-form-section bg-deco 手機隱藏 */
+.contact-form-section .bg-deco { display: none; }
 
 /* --- Contact Form Desktop (992px+) --- */
 @media (min-width: 992px) {
 
     .contact-form-section { padding: 50px 0 100px; }
+    .contact-form-section .bg-deco { display: block; }
     .contact-form-section .bg-deco--l-2 { width: 236px; left: 7px; top: 40%; }
     .contact-form-section .bg-deco--r-1 { width: 181px; right: 0; top: 11%; }
 

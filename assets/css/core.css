@@ -7,6 +7,7 @@
 @import url("footer.css"); 
 
 /* 2. Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap");
 
 
 /* 3. Variables */
@@ -42,6 +43,7 @@ body {
     /* ★ 重要：配合 Fixed Header 的全站設定 */
     padding-top: 72px;
 }
+h1, h2 { font-family: "Noto Sans TC", sans-serif; }
 h2 {font-size: 1.6rem; line-height: 1.3; letter-spacing: 2px; margin-bottom: 5px; font-weight: 500;}
 
 /* 5. Utilities (通用元件) */
@@ -302,7 +304,7 @@ body.mobile-menu-open .go-top-wrapper {
 /* 標題裝飾線（SVG mask，background-color 控色） */
 .section-deco-line {
     display: block;
-    width: 100%;
+    width: 103%;
     height: 9px;
     margin: 0 auto 0 auto;
     -webkit-mask-image: url('../img/icons/deco-line.svg');
@@ -311,8 +313,8 @@ body.mobile-menu-open .go-top-wrapper {
     mask-size: auto 100%;
     -webkit-mask-repeat: repeat-x;
     mask-repeat: repeat-x;
-    -webkit-mask-position: center;
-    mask-position: center;
+    -webkit-mask-position: left;
+    mask-position: left;
 }
 
 /* 共用波浪元件 ---------------------------------- */
@@ -339,7 +341,7 @@ body.mobile-menu-open .go-top-wrapper {
 }
 
 @media (min-width: 992px) {
-    .wave-sm svg { height: 60px; }
+    .wave-sm svg { height: 60px; margin-bottom: -1px; }
 }
 
 /* Footer 波浪銜接：最後一個 section 預留底部空間 */

@@ -526,8 +526,8 @@ function initProductionSlider() {
     // 動態產生分頁點
     const generateDots = () => {
         const isDesktop = window.matchMedia("(min-width: 992px)").matches;
-        // 電腦版一次顯示 2 張，手機版 1 張，計算總頁數
-        const itemsPerPage = isDesktop ? 2 : 1;
+        // 電腦版一次顯示 3 張，手機版 1 張，計算總頁數
+        const itemsPerPage = isDesktop ? 3 : 1;
         const pageCount = Math.ceil(cards.length / itemsPerPage);
 
         dotsContainer.innerHTML = '';
@@ -536,10 +536,10 @@ function initProductionSlider() {
             const dot = document.createElement('span');
             dot.classList.add('dot-drop');
             if (i === 0) dot.classList.add('active');
-            
+
             dot.addEventListener('click', () => {
-                // 點擊跳轉到對應位置 (容器寬度 * 頁碼)
-                const scrollTarget = track.clientWidth * i;
+                const maxScroll = track.scrollWidth - track.clientWidth;
+                const scrollTarget = pageCount > 1 ? maxScroll * (i / (pageCount - 1)) : 0;
                 track.scrollTo({ left: scrollTarget, behavior: 'smooth' });
             });
 
@@ -548,14 +548,17 @@ function initProductionSlider() {
         updateActiveDot();
     };
 
-    // 更新目前亮燈的點
+    // 更新目前亮燈的點（用 scroll 比例計算）
     const updateActiveDot = () => {
         const dots = Array.from(dotsContainer.children);
-        if (dots.length === 0) return;
+        if (dots.length <= 1) return;
 
-        // 計算目前捲動到第幾頁
-        let pageIndex = Math.round(track.scrollLeft / track.clientWidth);
-        
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (maxScroll <= 0) return;
+
+        const fraction = track.scrollLeft / maxScroll;
+        let pageIndex = Math.round(fraction * (dots.length - 1));
+
         if (pageIndex >= dots.length) pageIndex = dots.length - 1;
         if (pageIndex < 0) pageIndex = 0;
 
@@ -606,3 +609,20 @@ function initProductionSlider() {
     // 監聽原生捲動事件來更新圓點
     track.addEventListener('scroll', updateActiveDot);
 }
+
+/* =========================================
+   Filter Nav Scroll Hint
+   ========================================= */
+document.addEventListener('DOMContentLoaded', () => {
+    const filterList = document.querySelector('.filter-list');
+    const hint = document.querySelector('.filter-scroll-hint');
+    if (!filterList || !hint) return;
+
+    const update = () => {
+        const atEnd = filterList.scrollLeft + filterList.clientWidth >= filterList.scrollWidth - 4;
+        hint.classList.toggle('hidden', atEnd);
+    };
+
+    filterList.addEventListener('scroll', update, { passive: true });
+    update();
+});
