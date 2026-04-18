@@ -393,7 +393,6 @@
 .product-section {
     background-color: var(--bg-light-yellow);
     padding: 20px 0;
-    font-family: "微軟正黑體", sans-serif;
     position: relative;
     overflow: hidden;
 }
@@ -1008,7 +1007,6 @@
 
     /* Hero 補回 header 高度 (110px header + 40px 原始 padding) */
     .page-home .hero-section { padding-top: 150px; }
-    .hero-text-area { margin-top: -35px; }
 
     .hero-scene {
         width: 1680px;
