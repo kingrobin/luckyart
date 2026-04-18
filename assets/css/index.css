@@ -1011,7 +1011,12 @@
     .hero-scene {
         width: 1680px;
         left: calc(50% - 840px);
-        transform: scale(0.85);
+        transform: scale(1);
+    }
+
+    .hero-text-area {
+        transform: scale(1.2);
+        margin-top: 5%;
     }
 
     /* Polaroid 還原原始尺寸 */

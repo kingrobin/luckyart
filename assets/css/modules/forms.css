@@ -313,8 +313,9 @@ textarea.form-control {
 .form-modal__email {
     font-size: 1rem;
     font-weight: 600;
-    color: #E08A56;
+    color: var(--primary-color);
     margin: 0 0 12px;
+    font-weight: normal;
     word-break: break-all;
 }
 
@@ -324,6 +325,7 @@ textarea.form-control {
     font-weight: 800;
     color: var(--text-dark);
     margin: 0;
+    font-family: 'Nunito', Arial, sans-serif;
 }
 
 /* OK 按鈕 */
@@ -339,6 +341,7 @@ textarea.form-control {
     cursor: pointer;
     transition: background-color 0.2s;
     letter-spacing: 2px;
+    font-family: 'Nunito', Arial, sans-serif;
 }
 
 .form-modal__ok:hover {

@@ -477,7 +477,11 @@
 
 /* 搜尋無結果 */
 .not-found-img { max-width: 100%; height: auto; }
-main > section.category-section--not-found:last-child { padding-bottom: 0; }
+main > section.category-section--not-found:last-child { padding-bottom: 0; padding-top: 20px; }
+
+@media (min-width: 992px) {
+    main > section.category-section--not-found:last-child { padding-top: 0; }
+}
 
 /* --- 992px+ (桌面) --- */
 @media (min-width: 992px) {

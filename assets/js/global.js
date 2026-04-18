@@ -13,9 +13,10 @@ function initApp() {
     // 傳入 callback 確保載入後才執行相關邏輯
     loadComponent('inject-header', 'components/header.inc', initMobileMenu);
     loadComponent('inject-footer', 'components/footer.inc', initGoTopButton);
+    loadComponent('inject-chat', 'components/chat-panel.inc', initChatPanel);
 
-    // 2. 初始化線上客服面板 (有按鈕才執行，其他頁面自動跳過)
-    initChatPanel();
+    // 2. 初始化線上客服面板 (無 inject-chat 的頁面，直接初始化 inline HTML)
+    if (!document.getElementById('inject-chat')) initChatPanel();
 
     // 3. 初始化表單驗證 (有表單才執行)
     initFormValidation();
@@ -368,7 +369,9 @@ function initFormValidation() {
         const emailField = form.querySelector('input[type="email"]');
         const emailDisplay = document.getElementById('modalUserEmail');
         if (emailField && emailDisplay) {
-            emailDisplay.textContent = emailField.value.trim();
+            const emailVal = emailField.value.trim();
+            emailDisplay.textContent = emailVal;
+            emailDisplay.href = 'mailto:' + emailVal;
         }
 
         // 顯示 modal

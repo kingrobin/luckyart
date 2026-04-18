@@ -16,7 +16,10 @@
     overflow: hidden;
 }
 
+.reservation-section .bg-deco { display: none; }
+
 @media (min-width: 992px) {
+    .reservation-section .bg-deco { display: block; }
     .reservation-section .bg-deco--l-2 { width: 236px; left: 7px; top: 40%; }
     .reservation-section .bg-deco--r-1 { width: 181px; right: 0; top: 11%; }
 }
