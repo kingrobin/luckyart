@@ -498,7 +498,7 @@
 /* =========================================
    7. Related Products (相關產品推薦)
    ========================================= */
-section.related-products {
+main > section.related-products {
     background: #FFF9DA;
     padding: 30px 0 120px;
     margin-top: 0;
@@ -605,7 +605,7 @@ section.related-products {
    ========================================= */
 @media (min-width: 576px) {
 
-    section.related-products {
+    main > section.related-products {
         padding: 20px 0 160px;
     }
 
