@@ -337,8 +337,8 @@ body.mobile-menu-open .go-top-wrapper {
 /* wave-lg：大波浪（寬弧形） */
 .wave-lg svg {
     display: block;
-    width: 100%;
-    height: auto;
+    height: 100%;
+    width: auto;
 }
 
 /* wave-sm：小波浪（密集鋸齒） */
@@ -349,7 +349,7 @@ body.mobile-menu-open .go-top-wrapper {
 }
 
 @media (min-width: 992px) {
-     .wave-sm svg { /*height: 60px;*/height: 100%; margin-bottom: -1px; } 
+     .wave-sm svg { /*height: 60px;*/height: 100%; margin-bottom: -2px; } 
 }
 
 /* Footer 波浪銜接：最後一個 section 預留底部空間 */
