@@ -86,8 +86,8 @@
                     </div>
                     <ul class="accordion-content">
                         <li><a href="#">蠟筆城堡</a></li>
-                        <li><a href="reservation.html">預約狀況表</a></li>
-                        <li><a href="#">團體預約</a></li>
+                        <li><a href="#">預約狀況表</a></li>
+                        <li><a href="reservation.html">團體預約</a></li>
                         <li><a href="#">專案體驗</a></li>
                     </ul>
                 </li>

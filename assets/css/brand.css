@@ -37,7 +37,7 @@
 
 
 .main-title {
-    font-size: 2rem;
+    font-size: 1.6rem;
     font-weight: 600;
     color: var(--primary-color);
     line-height: 1.3;
@@ -193,8 +193,6 @@
 .factory-title {
     color: var(--blue-color);
     margin-bottom: 10px;
-    font-size: 2rem;
-    font-weight: 500;
 }
 
 .factory-layout {

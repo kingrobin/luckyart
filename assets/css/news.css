@@ -599,6 +599,10 @@ main > section.related-products {
     flex-shrink: 0;
 }
 
+@media (max-width: 400px) {
+    .related-products__card-btn { font-size: 0.8rem; padding: 10px 20px; }
+}
+
 
 /* =========================================
    RWD: 576px+ (大手機 / 橫向)

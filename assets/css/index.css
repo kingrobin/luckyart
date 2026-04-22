@@ -581,6 +581,10 @@
 /* .quality-divider 已改用 .section-deco-line */
 .quality-desc { font-size: 1.1rem; line-height: 1.8; color: #555; margin-bottom: 40px; text-align: center; }
 
+@media (max-width: 400px) {
+    .quality-desc { font-size: 1rem; }
+}
+
 /* 證書 — 手機版：等距同角度排列 */
 .cert-group {
     position: relative;
