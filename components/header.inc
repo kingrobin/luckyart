@@ -18,14 +18,14 @@
                 <li class="nav-item has-dropdown">
                     <a href="#" class="nav-link">蠟筆城堡 <svg class="icon-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor"><path d="M1 1L5 5L9 1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     <ul class="dropdown-menu">
-                        <li><a href="#">蠟筆城堡</a></li>
-                        <li><a href="#">預約狀況表</a></li>
+                        <li><a href="castle.html">蠟筆城堡</a></li>
+                        <li><a href="booking.html">預約狀況表</a></li>
                         <li><a href="reservation.html">團體預約</a></li>
-                        <li><a href="#">專案體驗</a></li>
+                        <li><a href="course.html">專案體驗</a></li>
                     </ul>
                 </li>
-                <li class="nav-item"><a href="#" class="nav-link">彩虹溜滑梯</a></li>
-                <li class="nav-item"><a href="#" class="nav-link">參觀資訊</a></li>
+                <li class="nav-item"><a href="slide.html" class="nav-link">彩虹溜滑梯</a></li>
+                <li class="nav-item"><a href="guide.html" class="nav-link">參觀資訊</a></li>
                 <li class="nav-item"><a href="products_index.html" class="nav-link">產品介紹</a></li>
                 <li class="nav-item"><a href="news_index.html" class="nav-link">產品知識/遊記分享</a></li>
                 <li class="nav-item"><a href="contact.html" class="nav-link">聯絡我們</a></li>
@@ -85,15 +85,15 @@
                         <svg class="arrow" width="23" height="23" viewBox="0 0 23 23" fill="none"><circle cx="11.5" cy="11.5" r="11.5" fill="white"/><path d="M16.8826 11.1328L12.5076 15.5078C12.2654 15.7539 11.9451 15.875 11.6248 15.875C11.3045 15.875 10.985 15.7529 10.7412 15.5088L6.36621 11.1338C5.87793 10.6455 5.87793 9.85449 6.36621 9.36621C6.85449 8.87793 7.64551 8.87793 8.13379 9.36621L11.6248 12.8594L15.1162 9.36797C15.6045 8.87969 16.3955 8.87969 16.8838 9.36797C17.3721 9.85625 17.3709 10.6445 16.8826 11.1328Z" fill="#D93724"/></svg>
                     </div>
                     <ul class="accordion-content">
-                        <li><a href="#">蠟筆城堡</a></li>
-                        <li><a href="#">預約狀況表</a></li>
+                        <li><a href="castle.html">蠟筆城堡</a></li>
+                        <li><a href="booking.html">預約狀況表</a></li>
                         <li><a href="reservation.html">團體預約</a></li>
-                        <li><a href="#">專案體驗</a></li>
+                        <li><a href="course.html">專案體驗</a></li>
                     </ul>
                 </li>
 
-                <li class="mobile-nav-item"><a href="#">彩虹溜滑梯</a></li>
-                <li class="mobile-nav-item"><a href="#">參觀資訊</a></li>
+                <li class="mobile-nav-item"><a href="slide.html">彩虹溜滑梯</a></li>
+                <li class="mobile-nav-item"><a href="guide.html">參觀資訊</a></li>
                 <li class="mobile-nav-item"><a href="products_index.html">產品介紹</a></li>
                 <li class="mobile-nav-item"><a href="news_index.html">產品知識/遊記分享</a></li>
                 <li class="mobile-nav-item"><a href="contact.html">聯絡我們</a></li>

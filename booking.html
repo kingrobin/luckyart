@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>預約狀況表 | 蜡藝蜡筆城堡</title>
+    <meta name="keywords" content="" />
+    <meta name="description" content="" />
+    <!-- fb og -->
+    <meta property="og:title" content="蜡藝蜡筆城堡">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="">
+    <meta property="og:site_name" content="" />
+    <meta property="og:description" content="">
+    <meta property="og:image" content="assets/legacy/img/og-image.jpg">
+    <meta content="zh_TW" property="og:locale">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+    <!-- Legacy CSS（先載入，新站 core.css 才能覆蓋衝突） -->
+    <link rel="stylesheet" href="assets/legacy/css/bootstrap.css">
+    <link rel="stylesheet" href="assets/legacy/css/custom.css">
+    <link rel="stylesheet" href="assets/legacy/css/booking.css">
+
+    <!-- 新站 core CSS（含 header / footer / 變數） -->
+    <link rel="stylesheet" href="assets/css/core.css">
+
+    <!-- Google Fonts (新站) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+    <!-- jQuery 必須在 head 載入（custom.js 需要） -->
+    <script src="assets/legacy/js/vendor/jquery.min.js"></script>
+
+    <!-- 新站 global.js（負責注入 header / footer + mobile menu + go-top） -->
+    <script src="assets/js/global.js" defer></script>
+</head>
+
+<body class="legacy-page page-booking">
+
+    <!-- 新站 Header 注入點 -->
+    <div id="inject-header"></div>
+
+    <div id="main" class="pt-8 mt-0 bg-cloud-top">
+        <div class="container px-3">
+            <div class="text-center">
+                <div class="px-8 px-md-0">
+                    <img class="img-fluid" src="assets/legacy/img/page/booking/title-main_tw.png" srcset="assets/legacy/img/page/booking/title-main_tw@2x.png 2x" alt="預約狀況表">
+                </div>
+                <div class="pt-3 pb-4">
+                    <p>
+                        <span class="font-weight-bold">開放時間</span> 8:30 ~ 18:00（16:30後停止售票）<br>
+                        30人以下無需預約，請直接購票入館。
+                    </p>
+                    <a class="btn btn-primary rounded-lg" href="contact.html">
+                        30人以上團體預約<img class="ml-1" src="assets/legacy/img/ui/icon-pixalarw-white.png" alt="">
+                    </a>
+                </div>
+                <img class="img-fluid object superman" src="assets/legacy/img/page/booking/superman.png" srcset="assets/legacy/img/page/booking/superman@2x.png 2x" alt="">
+            </div>
+        </div>
+        <div class="container-fluid bg-cloud-bottom">
+            <div class="container px-0 px-lg-3">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-xl-10">
+                        <div class="row no-gutters rounded-lg py-4 px-2 px-lg-4 py-lg-12 bg-calendar">
+                            <div class="col-12">
+                                <div class="row justify-content-center align-items-center text-center mb-6">
+                                    <div class="col-auto">
+                                        <a class="btn-cal" href="#"><i class="icon-cal-left"></i></a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="h2 m-0">2017年4月</div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <a class="btn-cal" href="#"><i class="icon-cal-right"></i></a>
+                                    </div>
+                                </div>
+
+                                <div class="row justify-content-between align-items-center">
+                                    <div class="col-12">
+                                        <div class="row no-gutters align-items-center">
+                                            <div class="col-lg-auto col-md-3 col-6 mb-2 pr-3 d-lg-block d-none">
+                                                <div class="font-weight-bold">預約人數</div>
+                                            </div>
+                                            <div class="col-auto mb-2"><div class="state"><i class="state-1"></i><span>少</span></div></div>
+                                            <div class="col-auto mb-2"><div class="state"><i class="state-2"></i><span>超過150人</span></div></div>
+                                            <div class="col-auto mb-2"><div class="state"><i class="state-3"></i><span>超過250人</span></div></div>
+                                            <div class="col-auto mb-2"><div class="state"><i class="state-4"></i><span>超過400人</span></div></div>
+                                        </div>
+                                        <div class="row no-gutters align-items-center">
+                                            <div class="col-lg-auto col-md-3 col-6 mb-2 pr-3 d-lg-block d-none">
+                                                <div class="font-weight-bold">Number of guests on the reservation</div>
+                                            </div>
+                                            <div class="col-auto mb-2"><div class="state"><i class="state-1"></i><span>less</span></div></div>
+                                            <div class="col-auto mb-2"><div class="state"><i class="state-2"></i><span>More than 150</span></div></div>
+                                            <div class="col-auto mb-2"><div class="state"><i class="state-3"></i><span>More than 250</span></div></div>
+                                            <div class="col-auto mb-2"><div class="state"><i class="state-4"></i><span>More than 400</span></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="table-rwd">
+                                    <table class="table table-bordered table-calendar" border="0" cellspacing="0" cellpadding="0" id="rv_calendar">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col" class="d-md-none time">時段</th>
+                                                <th scope="col">一</th>
+                                                <th scope="col">二</th>
+                                                <th scope="col">三</th>
+                                                <th scope="col">四</th>
+                                                <th scope="col">五</th>
+                                                <th scope="col">六</th>
+                                                <th scope="col">日</th>
+                                            </tr>
+                                        </thead>
+                                        <tr>
+                                            <td class="d-md-none time">
+                                                <ul class="list-unstyled">
+                                                    <li>08:30-10:00</li>
+                                                    <li>10:00-12:00</li>
+                                                    <li>12:00-14:00</li>
+                                                    <li>14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="一" class="empty">27</td>
+                                            <td data-th="二" class="empty">28</td>
+                                            <td data-th="三" class="empty">29</td>
+                                            <td data-th="四" class="empty">30</td>
+                                            <td data-th="五" class="empty">31</td>
+                                            <td data-th="六"><div class="rv_date active">1</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="green">10:00-12:00</li>
+                                                    <li class="yellow">12:00-14:00</li>
+                                                    <li class="yellow">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="日"><div class="rv_date">2</div>
+                                                <ul class="rv_period">
+                                                    <li class="yellow">8:30-10:00</li>
+                                                    <li class="blue">10:00-12:00</li>
+                                                    <li class="blue">12:00-14:00</li>
+                                                    <li class="red">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="d-md-none time">
+                                                <ul class="list-unstyled">
+                                                    <li>08:30-10:00</li>
+                                                    <li>10:00-12:00</li>
+                                                    <li>12:00-14:00</li>
+                                                    <li>14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="一"><div class="rv_date">3</div>
+                                                <ul class="rv_period">
+                                                    <li class="blue">8:30-10:00</li>
+                                                    <li class="red">10:00-12:00</li>
+                                                    <li class="red">12:00-14:00</li>
+                                                    <li class="red">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="二"><div class="rv_date">4</div>
+                                                <ul class="rv_period">
+                                                    <li class="yellow">8:30-10:00</li>
+                                                    <li class="blue">10:00-12:00</li>
+                                                    <li class="red">12:00-14:00</li>
+                                                    <li class="blue">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="三"><div class="rv_date">5</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="green">10:00-12:00</li>
+                                                    <li class="green">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="四"><div class="rv_date">6</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="green">10:00-12:00</li>
+                                                    <li class="green">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="五"><div class="rv_date">7</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="green">10:00-12:00</li>
+                                                    <li class="green">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="六"><div class="rv_date">8</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="yellow">10:00-12:00</li>
+                                                    <li class="yellow">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="日"><div class="rv_date">9</div>
+                                                <ul class="rv_period">
+                                                    <li class="yellow">8:30-10:00</li>
+                                                    <li class="blue">10:00-12:00</li>
+                                                    <li class="red">12:00-14:00</li>
+                                                    <li class="red">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="d-md-none time">
+                                                <ul class="list-unstyled">
+                                                    <li>08:30-10:00</li>
+                                                    <li>10:00-12:00</li>
+                                                    <li>12:00-14:00</li>
+                                                    <li>14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="一"><div class="rv_date">10</div>
+                                                <ul class="rv_period">
+                                                    <li class="blue">8:30-10:00</li>
+                                                    <li class="red">10:00-12:00</li>
+                                                    <li class="red">12:00-14:00</li>
+                                                    <li class="red">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="二"><div class="rv_date">11</div>
+                                                <ul class="rv_period">
+                                                    <li class="yellow">8:30-10:00</li>
+                                                    <li class="blue">10:00-12:00</li>
+                                                    <li class="red">12:00-14:00</li>
+                                                    <li class="blue">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="三"><div class="rv_date">12</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="green">10:00-12:00</li>
+                                                    <li class="green">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="四"><div class="rv_date">13</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="green">10:00-12:00</li>
+                                                    <li class="green">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="五"><div class="rv_date">14</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="green">10:00-12:00</li>
+                                                    <li class="green">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="六"><div class="rv_date">15</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="yellow">10:00-12:00</li>
+                                                    <li class="yellow">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="日"><div class="rv_date">16</div>
+                                                <ul class="rv_period">
+                                                    <li class="yellow">8:30-10:00</li>
+                                                    <li class="blue">10:00-12:00</li>
+                                                    <li class="red">12:00-14:00</li>
+                                                    <li class="red">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="d-md-none time">
+                                                <ul class="list-unstyled">
+                                                    <li>08:30-10:00</li>
+                                                    <li>10:00-12:00</li>
+                                                    <li>12:00-14:00</li>
+                                                    <li>14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="一"><div class="rv_date">17</div>
+                                                <ul class="rv_period">
+                                                    <li class="blue">8:30-10:00</li>
+                                                    <li class="red">10:00-12:00</li>
+                                                    <li class="red">12:00-14:00</li>
+                                                    <li class="red">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="二"><div class="rv_date">18</div>
+                                                <ul class="rv_period">
+                                                    <li class="yellow">8:30-10:00</li>
+                                                    <li class="blue">10:00-12:00</li>
+                                                    <li class="red">12:00-14:00</li>
+                                                    <li class="blue">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="三"><div class="rv_date">19</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="green">10:00-12:00</li>
+                                                    <li class="green">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="四"><div class="rv_date">20</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="green">10:00-12:00</li>
+                                                    <li class="green">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="五"><div class="rv_date">21</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="green">10:00-12:00</li>
+                                                    <li class="green">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="六"><div class="rv_date">22</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="yellow">10:00-12:00</li>
+                                                    <li class="yellow">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="日"><div class="rv_date">23</div>
+                                                <ul class="rv_period">
+                                                    <li class="yellow">8:30-10:00</li>
+                                                    <li class="blue">10:00-12:00</li>
+                                                    <li class="red">12:00-14:00</li>
+                                                    <li class="red">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="d-md-none time">
+                                                <ul class="list-unstyled">
+                                                    <li>08:30-10:00</li>
+                                                    <li>10:00-12:00</li>
+                                                    <li>12:00-14:00</li>
+                                                    <li>14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="一"><div class="rv_date">24</div>
+                                                <ul class="rv_period">
+                                                    <li class="blue">8:30-10:00</li>
+                                                    <li class="red">10:00-12:00</li>
+                                                    <li class="red">12:00-14:00</li>
+                                                    <li class="red">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="二"><div class="rv_date">25</div>
+                                                <ul class="rv_period">
+                                                    <li class="yellow">8:30-10:00</li>
+                                                    <li class="blue">10:00-12:00</li>
+                                                    <li class="red">12:00-14:00</li>
+                                                    <li class="blue">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="三"><div class="rv_date">26</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="green">10:00-12:00</li>
+                                                    <li class="green">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="四"><div class="rv_date">27</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="green">10:00-12:00</li>
+                                                    <li class="green">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="五"><div class="rv_date">28</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="green">10:00-12:00</li>
+                                                    <li class="green">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="六"><div class="rv_date">29</div>
+                                                <ul class="rv_period">
+                                                    <li class="green">8:30-10:00</li>
+                                                    <li class="yellow">10:00-12:00</li>
+                                                    <li class="yellow">12:00-14:00</li>
+                                                    <li class="green">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                            <td data-th="日"><div class="rv_date">30</div>
+                                                <ul class="rv_period">
+                                                    <li class="yellow">8:30-10:00</li>
+                                                    <li class="blue">10:00-12:00</li>
+                                                    <li class="red">12:00-14:00</li>
+                                                    <li class="red">14:00-17:00</li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新站 Footer 注入點 -->
+    <div id="inject-footer"></div>
+
+    <div id="fb-root"></div>
+
+    <!-- Legacy JS -->
+    <script src="assets/legacy/js/vendor/bootstrap.bundle.min.js"></script>
+    <script src="assets/legacy/js/vendor/jquery.slick.min.js"></script>
+    <script src="assets/legacy/js/custom.js"></script>
+</body>
+</html>
