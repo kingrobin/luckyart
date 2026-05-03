@@ -142,7 +142,7 @@
 }
 
 /* [獨家] - 橘 */
-.tag-exclusive {
+.tag-only {
     background-color: var(--orange-color);
     color: #fff;
 }
