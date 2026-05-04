@@ -36,13 +36,13 @@
 ## 新增舊頁的 SOP（給未來的自己 / Claude）
 
 1. 從 `legacy.luckyart/` 複製對應 HTML 到 `v3.luckyart/` root。
-2. 補齊頁面專屬的 CSS（如 `castle.css`）到 `assets/legacy/css/`。
-3. 補齊頁面用到的圖片資料夾（如 `img/page/castle/`）到 `assets/legacy/img/page/`。
+2. 補齊頁面專屬的 CSS（如 `castle.css`）到 `assets/site/css/`。
+3. 補齊頁面用到的圖片資料夾（如 `img/page/castle/`）到 `assets/site/img/page/`。
 4. 改造 HTML：
-   - `<head>`：替換為新站 fonts + core.css + global.js + 改寫 legacy 路徑為 `assets/legacy/...`
+   - `<head>`：替換為新站 fonts + core.css + global.js + 改寫 legacy 路徑為 `assets/site/...`
    - `<body>`：加 `class="legacy-page page-XXX"`；移除舊 `#header`、`#module-mobile-menu`、`.pushy`、`.site-overlay`、`#module-footer`、舊 `#footer`
    - 加 `<div id="inject-header"></div>` 與 `<div id="inject-footer"></div>`
    - 移除 `.push` class（Pushy 已不用）
-   - JS 區塊：移除 `jquery.pushy.min.js`、`jquery.scrollUp.min.js`、`function/module.js`；保留 jQuery / bootstrap.bundle / slick / custom.js（路徑改 legacy）
+   - JS 區塊：移除 `jquery.pushy.min.js`、`jquery.scrollUp.min.js`、`function/module.js`；保留 jQuery / bootstrap.bundle / slick / custom.js（路徑改 site）
 5. 在本表登錄使用的資產。
 6. 若 header.inc 內該頁的選單連結還是 `href="#"`，順手補上。
