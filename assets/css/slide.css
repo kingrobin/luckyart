@@ -1,4 +1,4 @@
-body { background: url(../img/page/slide/bg-cloud-bottom.png) #c3eee9 no-repeat center bottom; }
+body { background-color: #c3eee9; }
 
 .bg-cloud-top { background: url(../img/page/slide/bg-cloud-top-pc.jpg) no-repeat center -5%; }
 @media (max-width: 991.98px) { .bg-cloud-top { background-size: 30%; background-position: right 0; background: url(../img/page/slide/bg-cloud-top-mb.png) no-repeat right -5%; } }

@@ -236,7 +236,7 @@
     background-image: url('../img/icons/bg-wavy-circle.svg'); background-repeat: no-repeat; background-position: center; background-size: contain;
 }
 .icon-wavy-circle img { width: 55%; height: 55%; display: block; }
-.factory-icon-item h3 { font-size: 1.1rem; color: #333; margin-bottom: 0; font-weight: 800; }
+.factory-icon-item h3 { font-size: 1.1rem; color: #333; margin-bottom: 0; font-weight: 500; }
 .factory-icon-item span { font-size: 0.9rem; color: #666; line-height: 1.4; }
 
 
@@ -271,7 +271,7 @@
 .icon-blob-wrapper svg { width: 48px; height: 48px; }
 .icon-blob-wrapper img { width: 60px; height: 60px; }
 
-.card-content h3 { font-size: 1.25rem; color: #333; font-weight: 800; margin-bottom: 5px; }
+.card-content h3 { font-size: 1.25rem; color: #333; font-weight: 500; margin-bottom: 5px; }
 .card-content p { font-size: 1rem; color: #666; line-height: 1.6; margin: 0; text-align: justify; }
 
 
@@ -376,7 +376,7 @@
     background-color: #ffffff; padding: 60px 0; overflow: hidden;
 }
 .history-header { width: fit-content; margin: 0 auto 40px auto; text-align: center; }
-.history-header__title { font-size: 1.8rem; color: #444; font-weight: 800; margin-bottom: 10px; letter-spacing: 3px; }
+.history-header__title { font-size: 1.8rem; color: #444; font-weight: 500; margin-bottom: 10px; letter-spacing: 3px; }
 
 /* Swiper 滾動條 */
 .history-timeline__scrollbar {
@@ -385,7 +385,7 @@
 .history-timeline__scrollbar .swiper-scrollbar-drag {
     background-color: var(--primary-color, #D93724); border-radius: 10px; cursor: grab; transition: background-color 0.3s;
 }
-.history-timeline__scrollbar .swiper-scrollbar-drag:active { cursor: grabbing; background-color: #b71c1c; }
+.history-timeline__scrollbar .swiper-scrollbar-drag:active { cursor: grabbing; background-color: var(--primary-color-dark, #b71c1c); }
 
 /* --- Timeline 樣式 --- */
 
@@ -564,7 +564,7 @@ main > section.cta-banner {
     background-color: #FFDE2A; padding: 60px 0 160px 0; text-align: center;
 }
 .cta-banner__container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
-.cta-banner__title { font-size: 1.6rem; color: #333; font-weight: 800; line-height: 1.5; margin-bottom: 15px; letter-spacing: 1px; }
+.cta-banner__title { font-size: 1.6rem; color: #333; font-weight: 500; line-height: 1.5; margin-bottom: 15px; letter-spacing: 1px; }
 .cta-banner__text { font-size: 1rem; color: #444; line-height: 1.8; margin-bottom: 35px; }
 
 .cta-banner__actions { display: flex; flex-direction: row; justify-content: center; gap: 15px; }
@@ -582,7 +582,7 @@ main > section.cta-banner {
 }
 
 .btn--red { background-color: var(--primary-color, #D93724); color: #fff; box-shadow: 0 4px 10px rgba(217, 55, 36, 0.2); }
-.btn--red:hover { background-color: #b71c1c; transform: translateY(-3px); box-shadow: 0 6px 15px rgba(217, 55, 36, 0.4); }
+.btn--red:hover { background-color: var(--primary-color-dark, #b71c1c); transform: translateY(-3px); box-shadow: 0 6px 15px rgba(217, 55, 36, 0.4); }
 .btn--blue { background-color: var(--blue-color, #10669E); color: #fff; box-shadow: 0 4px 10px rgba(16, 102, 158, 0.2); }
 .btn--blue:hover { background-color: #0b4a75; transform: translateY(-3px); box-shadow: 0 6px 15px rgba(16, 102, 158, 0.4); }
 .btn--yellow { background-color: #f39c12; color: #fff; box-shadow: 0 4px 10px rgba(243, 156, 18, 0.2); }

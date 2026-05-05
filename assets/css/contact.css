@@ -142,7 +142,7 @@
 
 .office-title {
     font-size: 1.1rem;
-    font-weight: 800;
+    font-weight: 500;
     margin-bottom: 5px;
     color: #10669E;
 }
@@ -345,7 +345,7 @@
 
 .person-name {
     font-size: 1.1rem;
-    font-weight: 800;
+    font-weight: 500;
     color: #333;
     margin-bottom: 5px;
 }
@@ -492,7 +492,7 @@
 }
 
 .btn-submit:hover {
-    background-color: #b71c1c;
+    background-color: var(--primary-color-dark, #b71c1c);
     transform: translateY(-3px);
 }
 

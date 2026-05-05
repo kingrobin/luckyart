@@ -265,7 +265,7 @@ textarea.form-control {
 }
 
 .form-modal__close:hover {
-    background-color: #b71c1c;
+    background-color: var(--primary-color-dark, #b71c1c);
 }
 
 /* 內容區 */
@@ -296,7 +296,7 @@ textarea.form-control {
 /* 標題 */
 .form-modal__title {
     font-size: 1.3rem;
-    font-weight: 800;
+    font-weight: 500;
     color: var(--text-dark);
     margin: 0 0 16px;
 }
@@ -345,7 +345,7 @@ textarea.form-control {
 }
 
 .form-modal__ok:hover {
-    background-color: #b71c1c;
+    background-color: var(--primary-color-dark, #b71c1c);
 }
 
 

@@ -3,8 +3,6 @@ body { background: url(../img/ui/bg-triangle-orange.png); }
 .bg-cloud-top { background: url(../img/page/course/bg-cloud-top.png) no-repeat right -5%; }
 @media (max-width: 767.98px) { .bg-cloud-top { background-size: 30%; background-position: right 0; } }
 
-.bg-cloud-bottom { background: url(../img/page/course/bg-cloud-bottom.png) no-repeat right 200px; }
-@media (max-width: 767.98px) { .bg-cloud-bottom { background-size: cover; } }
 
 #footer { background-color: #fff7ec; }
 

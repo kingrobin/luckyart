@@ -519,3 +519,28 @@
         font-size: 1.2rem;
     }
 }
+
+/* ============================================================
+   Nav Active 狀態（PHP 工程師依當前頁加 .active 即可）
+   ============================================================ */
+
+/* 桌機頂層 + 手機頂層 nav 連結 */
+.site-header .nav-link.active,
+.site-header .mobile-nav-item > a.active {
+    color: var(--primary-color, #D93724);
+    font-weight: bold;
+}
+
+/* 桌機 dropdown / 手機 accordion 內子項 */
+.site-header .dropdown-menu a.active,
+.site-header .accordion-content a.active {
+    color: var(--primary-color, #D93724);
+    font-weight: bold;
+}
+
+/* 子項 active 時，父 dropdown / accordion trigger 也跟著紅 */
+.site-header .has-dropdown.active > .nav-link,
+.site-header .has-accordion.active > .accordion-header > span {
+    color: var(--primary-color, #D93724);
+    font-weight: bold;
+}

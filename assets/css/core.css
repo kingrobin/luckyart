@@ -13,6 +13,7 @@
 /* 3. Variables */
 :root {
     --primary-color: #D93724; /* 品牌紅 */
+    --primary-color-dark: #b71c1c; /* 品牌紅深色（hover 用）*/
     --blue-color: #10669E;    /* 品牌藍 */
     --green-color: #05B550;   /* 品牌綠 */
     --orange-color: #FB673E;  /* 品牌橘 */
@@ -90,7 +91,7 @@ h2 {font-size: 1.6rem; line-height: 1.3; letter-spacing: 2px; margin-bottom: 5px
 }
 
 .btn-action:hover {
-    background-color: #b71c1c;
+    background-color: var(--primary-color-dark, #b71c1c);
     transform: translateY(-3px);
     /* box-shadow: 0 6px 15px rgba(211, 47, 47, 0.4); */
 }
@@ -158,7 +159,7 @@ body.mobile-menu-open .go-top-wrapper {
 /* Hover 互動效果 */
 .go-top-wrapper:hover .go-top-circle {
     transform: translateY(-5px); /* 微微上浮 */
-    background-color: #b71c1c;   /* 深一點的紅色 (模擬 btn-action 的 hover) */
+    background-color: var(--primary-color-dark, #b71c1c);   /* 深一點的紅色 (模擬 btn-action 的 hover) */
     /* box-shadow: 0 6px 15px rgba(211, 47, 47, 0.4); */
 }
 

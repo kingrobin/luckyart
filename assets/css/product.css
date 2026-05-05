@@ -79,7 +79,7 @@
 .filter-link:hover,
 .filter-link.active {
     color: #D32F2F;
-    font-weight: 800;
+    font-weight: 500;
     border-bottom: 3px solid #D32F2F;
 }
 
@@ -135,7 +135,7 @@
     font-weight: bold;
     white-space: nowrap;
 }
-.search-btn:hover { background-color: #b71c1c; }
+.search-btn:hover { background-color: var(--primary-color-dark, #b71c1c); }
 
 
 /* 次分類選單 (Sub Category Nav) */
@@ -334,7 +334,7 @@
 .btn-add-to-cart {
     width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px;
     background-color: var(--orange-color, #FB673E); color: #fff; border: none; padding: 15px 30px; border-radius: 8px;
-    font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: background-color 0.3s;
+    font-size: 1.1rem; text-decoration: none; font-weight: bold; cursor: pointer; transition: background-color 0.3s;
 }
 .btn-add-to-cart:hover { background-color: #e8552e; }
 

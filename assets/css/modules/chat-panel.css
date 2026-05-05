@@ -35,7 +35,7 @@
 
 .floating-chat-btn:hover .floating-chat-btn__icon {
     transform: translateY(-3px);
-    background-color: #b71c1c;
+    background-color: var(--primary-color-dark, #b71c1c);
 }
 
 .floating-chat-btn__icon svg {
@@ -138,7 +138,7 @@ body.mobile-menu-open .floating-chat-btn {
 /* 標題：線上客服 */
 .chat-panel__title {
     font-size: 1.4rem;
-    font-weight: 800;
+    font-weight: 500;
     color: var(--text-dark);
     margin: 0 0 5px;
 }

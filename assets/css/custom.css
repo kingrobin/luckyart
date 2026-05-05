@@ -729,6 +729,6 @@ html[data-useragent*='MSIE 10.0'] .my-auto { position: relative; top: 50%; trans
 }
 
 /* slide 頁底色：用 page-slide 蓋過 body.legacy-page 的米黃預設 */
-body.legacy-page.page-slide {
-    background: url(../img/page/slide/bg-cloud-bottom.png) #c3eee9 no-repeat center bottom;
-}
+body.legacy-page.page-slide { background: #c3eee9; }
+
+body.legacy-page.page-course { background: #fff3e0; }

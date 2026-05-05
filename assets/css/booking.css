@@ -56,8 +56,6 @@ body { background: url(../img/ui/bg-dot-green.png); }
 .bg-cloud-top { background: url(../img/page/booking/bg-cloud-top.png) no-repeat right -5%; }
 @media (max-width: 767.98px) { .bg-cloud-top { background-size: 30%; background-position: right 0; } }
 
-.bg-cloud-bottom { background: url(../img/page/booking/bg-cloud-bottom.png) no-repeat center -10%; }
-@media (max-width: 767.98px) { .bg-cloud-bottom { background-size: cover; } }
 
 .bg-cloud-color { background: #edfff4; }
 

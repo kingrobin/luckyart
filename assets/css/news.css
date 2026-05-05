@@ -53,7 +53,7 @@
 .filter-link:hover,
 .filter-link.active {
     color: #D32F2F;
-    font-weight: 800;
+    font-weight: 500;
     border-bottom: 3px solid #D32F2F;
 }
 
@@ -77,7 +77,7 @@
 
 .news-section__title {
     font-size: 1.3rem;
-    font-weight: 800;
+    font-weight: 500;
     color: #2c3e50;
     margin: 0;
 }
@@ -94,7 +94,7 @@
     transition: opacity 0.3s;
 }
 .news-section__more:hover {
-    opacity: 0.7;
+    color: var(--primary-color-dark, #b71c1c);
 }
 .news-section__more svg {
     flex-shrink: 0;
@@ -342,7 +342,7 @@
 }
 .article-header__title {
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 500;
     color: #2c3e50;
     line-height: 1.5;
     margin: 0 0 12px;
@@ -389,7 +389,7 @@
 /* 標題 */
 .article-content h2 {
     font-size: 1.35rem;
-    font-weight: 800;
+    font-weight: 500;
     color: #10669E;
     margin: 40px 0 18px;
     line-height: 1.5;
@@ -508,7 +508,7 @@ main > section.related-products {
 .related-products__title {
     text-align: center;
     font-size: 1.2rem;
-    font-weight: 800;
+    font-weight: 500;
     color: #10669E;
     margin: 0 0 8px;
     letter-spacing: 0;
@@ -551,7 +551,7 @@ main > section.related-products {
 }
 .related-products__card-title {
     font-size: 1.15rem;
-    font-weight: 800;
+    font-weight: 500;
     color: #333;
     margin: 0 0 3px;
 }

@@ -1139,6 +1139,6 @@
     transition: background-color 0.2s, transform 0.2s;
 }
 .popup-ok:hover {
-    background-color: #b71c1c;
+    background-color: var(--primary-color-dark, #b71c1c);
     transform: translateY(-2px);
 }
