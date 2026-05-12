@@ -398,3 +398,7 @@ main > section:last-child {
     .bg-deco--r-4 { width: 256px; right: 0; top: 65%; }
     .bg-deco--r-5 { width: 291px; right: 0; top: 85%; }
 }
+/* btn-action 返回版：箭頭翻轉並放到文字左邊 */
+.btn-action--back { flex-direction: row-reverse; }
+.btn-action--back::after { transform: scaleX(-1); }
+.btn-action--back:hover::after { transform: scaleX(-1) translateX(2px); }

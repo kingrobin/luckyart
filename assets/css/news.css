@@ -662,3 +662,32 @@ main > section.related-products {
 @media (min-width: 992px) {
     .related-products__card-image { width: 180px; height: auto; }
 }
+
+/* ============================================================
+   影片版文章 (news_detail_video.html)
+   ============================================================ */
+.article-detail--video .article-container { max-width: 1200px; }
+
+.article-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 0 0 40px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #000;
+}
+.article-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 返回按鈕在文章詳細頁置中 */
+.article-detail .btn-action--back {
+    display: flex;
+    width: fit-content;
+    margin: 30px auto 0;
+}
