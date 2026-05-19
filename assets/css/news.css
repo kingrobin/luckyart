@@ -354,11 +354,13 @@
     font-size: 0.85rem;
     color: #888;
 }
+.article-header__meta > span { margin-right: 8px; }
 .article-header__author {
     font-weight: 600;
     color: #666;
 }
-.article-header__author::after {
+.article-header__author::after,
+.article-header__date::after {
     content: "|";
     margin-left: 8px;
     color: #ccc;
@@ -689,5 +691,18 @@ main > section.related-products {
 .article-detail .btn-action--back {
     display: flex;
     width: fit-content;
-    margin: 30px auto 0;
+    margin: 30px auto 40px;
 }
+
+/* 轉載來源 */
+.article-header__source { color: #888; }
+.article-header__source a {
+    color: var(--primary-color, #D93724);
+    text-decoration: underline;
+}
+.article-header__source a:hover {
+    color: var(--primary-color-dark, #b71c1c);
+}
+
+/* 防呆：無相關產品區塊時，文章底部仍與 footer 保持距離 */
+.article-detail { padding-bottom: 60px; }

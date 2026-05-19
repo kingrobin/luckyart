@@ -136,7 +136,7 @@ body .navbar-collapse .btn-success:hover, body .navbar-collapse .btn-success:foc
 .nav-prod .nav-item { margin-left: 5px; }
 .nav-prod .nav-item:first-child { margin-left: 0; }
 .nav-prod .nav-link { padding: 15px 40px; background-color: #f2f2f2; color: #000; -moz-border-radius: 10px 10px 0 0; -webkit-border-radius: 10px; border-radius: 10px 10px 0 0; }
-.nav-prod .nav-link span { display: block; font-size: 1.5rem; }
+.nav-prod .nav-link span { display: block; font-size: 1rem; }
 .nav-prod .nav-link:hover { background-color: #e7e7e7; }
 .nav-prod .nav-link.active { background-image: url(../img/ui/bg-body.jpg); color: #f00; }
 

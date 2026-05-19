@@ -447,3 +447,18 @@
     .merch-section .product-grid { margin-bottom: 50px; }
     .merch-section .product-actions { margin-top: 40px; }
 }
+
+/* ============================================================
+   merch-section 單卡片置中（寬度同原本 4 欄的單欄寬）
+   ============================================================ */
+.merch-section .product-grid > .product-card:only-child {
+    grid-column: 1 / -1;     /* 跨滿所有 grid 軌道 */
+    justify-self: center;    /* 在跨欄內水平置中 */
+    display: flex;           /* 防被全域 :last-child {display:none} 隱藏 */
+    width: calc((100% - 60px) / 4);  /* 桌機 4 欄寬度 */
+}
+@media (max-width: 1023px) {
+    .merch-section .product-grid > .product-card:only-child {
+        width: calc((100% - 15px) / 2);  /* 手機 2 欄寬度 */
+    }
+}
