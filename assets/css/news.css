@@ -359,10 +359,10 @@
     font-weight: 600;
     color: #666;
 }
-.article-header__author::after,
-.article-header__date::after {
+/* 分隔線放在「下一個 sibling 的 ::before」— 沒有後續元素就不會有多餘的線 */
+.article-header__meta > * + *::before {
     content: "|";
-    margin-left: 8px;
+    margin-right: 8px;
     color: #ccc;
 }
 
