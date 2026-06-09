@@ -222,7 +222,7 @@
 /* 文字內容 */
 .char-list__name {
     font-size: 1.8rem;
-    font-weight: 900;
+    font-weight: 600;
     margin-bottom: 8px;
     letter-spacing: 2px;
 }

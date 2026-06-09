@@ -69,3 +69,5 @@ body { background: #ffe7e3; }
 .shine.shine4 { background-image: url(../img/page/castle/service-shine4@2x.png); }
 
 .border-white-5 { border: 5px solid #fff; }
+
+:lang(en) .show-wall-inner .mt-4{ font-size: 0.8rem; line-height: 1.3; width: 80%; }
