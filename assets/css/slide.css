@@ -403,6 +403,42 @@
     .price-card__unit     { font-size: 0.9375rem; }
 }
 
+/* --- 大螢幕 (1920px 以上)：照片放大、版心加寬，文字等比放大 --- */
+@media (min-width: 1920px) {
+    .slide-intro { padding: 80px 0 120px 0; }
+
+    .slide-intro .container { max-width: 1520px; }
+
+    .slide-intro__inner { gap: clamp(80px, 4.5vw, 110px); }
+
+    .slide-intro__photo {
+        width: clamp(640px, 33vw, 780px);
+        max-width: none;
+    }
+
+    .slide-intro__content { width: 560px; }
+    .slide-intro__title img { width: 560px; }
+
+    .slide-intro__desc { font-size: 1.4375rem; }
+
+    .slide-intro__prices { gap: 18px; margin-top: 16px; }
+
+    .price-card { padding: 15px 32px 18px 22px; }
+    .price-card__label    { font-size: 1.0625rem; }
+    .price-card__currency { font-size: 1.4375rem; }
+    .price-card__num      { font-size: 2.625rem; }
+    .price-card__unit     { font-size: 1.0625rem; }
+
+    .slide-intro__note { font-size: 0.9375rem; }
+
+    .slide-intro__deco {
+        top: auto;
+        bottom: 12%;
+        right: -220px;
+        width: 160px;
+    }
+}
+
 /* =========================================
    3. Slide Feature Section (不銹鋼條專利 + 圖片)
    Block: .slide-feature
@@ -612,7 +648,8 @@
     .slide-feature__superhero {
         right: auto;
         bottom: auto;
-        left: 36px;
+        /* 對齊文字區中線：左 padding + (標題寬 469px - 超人寬) / 2 */
+        left: calc(clamp(60px, 10.5vw, 176px) + (469px - clamp(190px, 15vw, 270px)) / 2);
         top: calc(-1 * clamp(150px, 13vw, 233px));
         width: clamp(190px, 15vw, 270px);
     }
@@ -914,6 +951,17 @@
     height: auto;
 }
 
+/* 綠色小人圖層：與彩虹帶同尺寸疊在上面 */
+.slide-rules__rider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    overflow: hidden;               /* 小人溜出畫面時裁掉，不撐出水平捲軸 */
+}
+.slide-rules__rider--desktop { display: none; }
+
 .slide-rules .container {
     position: relative;
     z-index: 2;
@@ -1004,6 +1052,9 @@
     .slide-rules { padding-top: 16.4vw; }
 
     .slide-rules__band { top: -13.5vw; }
+
+    .slide-rules__rider--desktop { display: block; }
+    .slide-rules__rider--mobile  { display: none; }
 
     /* 左文右圖，人物往下延伸到 footer 波浪後 */
     .slide-rules__inner {
