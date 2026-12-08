@@ -322,6 +322,21 @@ body.mobile-menu-open .go-top-wrapper {
     mask-position: left;
 }
 
+/* 水滴形輪播圓點（全站共用：brand cert-dots、slide gallery） */
+.dot-drop {
+    width: 13px; height: 21px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: all 0.3s;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 21'%3E%3Cpath d='M11.6495 6.8525C11.6181 6.843 11.5842 6.836 11.5527 6.829L7.979 0.38C7.86 0.165 7.565 0.02 7.236 0.014L6.164 0C5.835-.005 5.537.132 5.411.344L1.66 6.695C1.626 6.702 1.595 6.709 1.561 6.716C.743 6.907.17 7.642.16 8.474L0 18.525C-.012 19.355.54 20.103 1.353 20.316C4.654 21.179 8.119 21.227 11.441 20.452C12.259 20.261 12.833 19.527 12.843 18.697L13 8.643C13.012 7.811 12.46 7.063 11.647 6.85Z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 21'%3E%3Cpath d='M11.6495 6.8525C11.6181 6.843 11.5842 6.836 11.5527 6.829L7.979 0.38C7.86 0.165 7.565 0.02 7.236 0.014L6.164 0C5.835-.005 5.537.132 5.411.344L1.66 6.695C1.626 6.702 1.595 6.709 1.561 6.716C.743 6.907.17 7.642.16 8.474L0 18.525C-.012 19.355.54 20.103 1.353 20.316C4.654 21.179 8.119 21.227 11.441 20.452C12.259 20.261 12.833 19.527 12.843 18.697L13 8.643C13.012 7.811 12.46 7.063 11.647 6.85Z'/%3E%3C/svg%3E");
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+.dot-drop.active { background-color: var(--blue-color, #10669E); transform: scale(1.2); }
+
 /* 共用波浪元件 ---------------------------------- */
 .wave-lg,
 .wave-sm {
@@ -416,4 +431,3 @@ main > section:last-child {
     letter-spacing: 0;
     line-height: 1.1;
 }
-

@@ -1,11 +1,1059 @@
-body { background-color: #c3eee9; }
+/* =========================================
+   slide.css - 彩虹溜滑梯頁專用樣式 — Mobile-First
+   ========================================= */
+@import url("core.css");
 
-.bg-cloud-top { background: url(../img/page/slide/bg-cloud-top-pc.jpg) no-repeat center -5%; }
-@media (max-width: 991.98px) { .bg-cloud-top { background-size: 30%; background-position: right 0; background: url(../img/page/slide/bg-cloud-top-mb.png) no-repeat right -5%; } }
+/* =========================================
+   1. Slide Hero Section (主視覺)
+   Block: .slide-hero
+   ========================================= */
 
-.bg-superman { background-image: url("../img/page/slide/superman.png"); background-repeat: no-repeat; background-position: 10% bottom; }
-@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (min--moz-device-pixel-ratio: 2), only screen and (-o-min-device-pixel-ratio: 2 / 1), only screen and (min-device-pixel-ratio: 2), only screen and (min-resolution: 1.25dppx), only screen and (min-resolution: 2dppx) { .bg-superman { background-image: url("../img/page/slide/superman@2x.png"); -moz-background-size: 142px, 125px; -o-background-size: 142px, 125px; -webkit-background-size: 142px, 125px; background-size: 142px, 125px; } }
-@media (max-width: 991.98px) { .bg-superman { background: none; } }
+/* --- 基礎設定 (手機版預設) --- */
+.slide-hero {
+    position: relative;
+    overflow: hidden;
+    background-color: #000;
+    color: #fff;
+    text-align: center;
+    padding: 15px 0 90px 0;    /* 底部預留波浪高度 */
+}
 
-.list-notice li { position: relative; counter-increment: item; margin: 0 0 8px 20px; }
-.list-notice li:before { position: absolute; left: 0; top: 0; z-index: -1; width: 27px; height: 27px; background: #1594c3; color: #fff; text-align: center; line-height: 27px; border-radius: 50%; content: counter(item); }
+/* 背景圖 */
+.slide-hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* 上下暗色漸層（讓麵包屑與文字可讀） */
+.slide-hero::before,
+.slide-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+.slide-hero::before {
+    top: 0;
+    height: 20%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+}
+.slide-hero::after {
+    bottom: 0;
+    height: 40%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.85));
+}
+
+/* 波浪連接處 */
+.slide-hero .hero-wave-bottom {
+    position: absolute;
+    bottom: -1px; left: 0;
+    z-index: 15;
+}
+
+.slide-hero .container {
+    position: relative;
+    z-index: 10;
+}
+
+/* 麵包屑：疊在深色圖上改白字 */
+.slide-hero .breadcrumb-nav,
+.slide-hero .breadcrumb-nav a,
+.slide-hero .breadcrumb-nav .current { color: #fff; font-weight: 400; }
+.slide-hero .breadcrumb-nav a:hover { color: var(--yellow-color); }
+
+/* 建築結構專利徽章 */
+.slide-hero__badge {
+    position: absolute;
+    top: 0;
+    right: 16px;
+    width: 80px;
+    height: auto;
+}
+
+/* 內容容器 */
+.slide-hero__content {
+    margin-top: 50px;
+}
+
+/* Logo 標題圖 */
+.slide-hero__logo {
+    display: block;
+    line-height: 0;
+}
+.slide-hero__logo img {
+    width: 190px;
+    max-width: 60%;
+    height: auto;
+}
+
+/* 主標題 */
+.slide-hero__title {
+    margin: 12px 0 0 0;
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.05em;
+}
+.slide-hero__title-line { display: block; }
+.slide-hero__title-line + .slide-hero__title-line { margin-top: 4px; }
+.slide-hero__title-num { font-family: "Bowlby One", sans-serif; font-weight: 400; }
+
+/* 描述文字 */
+.slide-hero__desc {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin: 12px 0 0 0;
+}
+
+/* 數據列 */
+.slide-hero__stats {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 40px 0 0 0;
+    padding: 0;
+}
+
+.slide-hero__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.slide-hero__stat-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.slide-hero__stat-value {
+    font-family: "Bowlby One", sans-serif;
+    font-size: 2.4rem;
+    line-height: 1;
+}
+
+.slide-hero__stat-unit {
+    margin-left: 2px;
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 900;
+}
+
+.slide-hero__stat-tag {
+    margin-top: 2px;
+    padding: 1px 10px;
+    border-radius: 100px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.6;
+    white-space: nowrap;
+}
+.slide-hero__stat--height .slide-hero__stat-tag { background-color: var(--primary-color); }
+.slide-hero__stat--length .slide-hero__stat-tag { background-color: var(--green-color); }
+.slide-hero__stat--speed  .slide-hero__stat-tag { background-color: var(--orange-color); }
+
+/* --- 桌面版 (992px 以上) --- */
+@media (min-width: 992px) {
+    .slide-hero {
+        padding: 27px 0 175px 0;
+    }
+
+    .slide-hero::before { height: 14%; }
+    .slide-hero::after  { height: 45%; }
+
+    .slide-hero__badge {
+        top: 85px;
+        right: 40px;
+        width: 140px;
+    }
+
+    .slide-hero__content { margin-top: 67px; }
+
+    .slide-hero__logo img {
+        width: 307px;
+        max-width: none;
+    }
+
+    .slide-hero__title {
+        margin-top: 25px;
+        font-size: 4.375rem;
+    }
+    .slide-hero__title-line + .slide-hero__title-line { margin-top: 11px; }
+
+    .slide-hero__desc {
+        font-size: 1.0625rem;
+        margin-top: 21px;
+    }
+
+    .slide-hero__stats {
+        gap: 4rem;
+        margin-top: 30px;
+    }
+
+    .slide-hero__stat-label { font-size: 1.0625rem; }
+    .slide-hero__stat-value { font-size: 3.75rem; }
+    .slide-hero__stat-unit  { font-size: 1.25rem; }
+    .slide-hero__stat-tag {
+        margin-top: 2px;
+        padding: 3px 16px;
+        font-size: 1.0625rem;
+    }
+}
+
+/* --- 大螢幕 (1920px 以上)：hero 上下空間跟著螢幕放大 --- */
+@media (min-width: 1920px) {
+    .slide-hero { padding-bottom: clamp(230px, 12vw, 320px); }
+    .slide-hero__content { margin-top: clamp(115px, 6vw, 170px); }
+}
+
+/* =========================================
+   2. Slide Intro Section (全台最高 + 票價)
+   Block: .slide-intro / .price-card
+   ========================================= */
+
+/* --- 基礎設定 (手機版預設) --- */
+.slide-intro {
+    position: relative;
+    padding: 17px 0 33px 0;
+    background: linear-gradient(to bottom, #E6F5FF 0%, #F5FBFF 35%, #E6F5FF 100%);
+}
+
+/* 手機版：垂直置中堆疊 */
+.slide-intro__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* 圓形照片 */
+.slide-intro__photo {
+    width: 220px;
+    max-width: 60%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+}
+.slide-intro__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 標題 (SVG 圖片) */
+.slide-intro__title {
+    margin: 13px 0 0 0;
+    line-height: 0;
+}
+.slide-intro__title img {
+    width: 248px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* 描述文字 */
+.slide-intro__desc {
+    margin: 4px 0 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: #3c3c3c;
+}
+
+/* 票價卡列 */
+.slide-intro__prices {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 11px;
+}
+
+/* 備註 */
+.slide-intro__note {
+    margin: 10px 0 0 0;
+    font-size: 0.8125rem;
+    line-height: 20px;
+    color: #3c3c3c;
+    text-align: left;
+}
+
+/* 彩虹小角色：手機版疊在照片右下 */
+.slide-intro__deco {
+    position: absolute;
+    top: 195px;
+    left: calc(50% + 89px);
+    width: 60px;
+    height: auto;
+    pointer-events: none;
+}
+
+/* --- 票價卡 Block: .price-card --- */
+.price-card {
+    --price-color: #0068AE;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 9px 14px 12px 14px;
+    background-color: #fff;
+    border-radius: 8px;
+    color: var(--price-color);
+    text-align: left;
+}
+.price-card--group { --price-color: var(--orange-color); }
+
+/* 左側色條 + 文字 */
+.price-card__label,
+.price-card__value {
+    padding-left: 10px;
+    border-left: 2px solid var(--price-color);
+}
+
+.price-card__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.6;
+    white-space: nowrap;
+}
+
+.price-card__value {
+    padding-top: 4px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+.price-card__currency { font-size: 0.9375rem; }
+.price-card__num      { font-size: 1.6875rem; font-weight: 700; }
+.price-card__unit {
+    margin-left: 2px;
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 900;
+}
+
+/* --- 桌面版 (992px 以上) --- */
+@media (min-width: 992px) {
+    .slide-intro {
+        padding: 57px 0 94px 0;
+    }
+
+    /* 左圖右文 */
+    .slide-intro__inner {
+        flex-direction: row;
+        justify-content: center;
+        gap: 59px;
+        text-align: left;
+    }
+
+    .slide-intro__photo {
+        flex-shrink: 0;
+        width: 500px;
+        max-width: 42%;
+    }
+
+    .slide-intro__content { width: 465px; }
+
+    .slide-intro__title { margin: 0; }
+    .slide-intro__title img { width: 462px; }
+
+    .slide-intro__desc {
+        margin-top: 21px;
+        font-size: 1.25rem;
+    }
+
+    .slide-intro__prices {
+        justify-content: flex-start;
+        gap: 15px;
+        margin-top: 10px;
+    }
+
+    .slide-intro__note {
+        margin-top: 14px;
+        font-size: 0.875rem;
+        line-height: 1.3;
+    }
+
+    /* 彩虹小角色：票價卡右側 */
+    .slide-intro__deco {
+        top: 349px;
+        left: auto;
+        right: -197px;
+        width: 141px;
+    }
+
+    .price-card {
+        padding: 12px 26px 15px 18px;
+        border-radius: 10px;
+    }
+    .price-card__label,
+    .price-card__value { padding-left: 13px; }
+    .price-card__label    { font-size: 0.9375rem; }
+    .price-card__currency { font-size: 1.25rem; }
+    .price-card__num      { font-size: 2.1875rem; }
+    .price-card__unit     { font-size: 0.9375rem; }
+}
+
+/* =========================================
+   3. Slide Feature Section (不銹鋼條專利 + 圖片)
+   Block: .slide-feature
+   ========================================= */
+
+/* --- 基礎設定 (手機版預設) --- */
+.slide-feature {
+    position: relative;
+    overflow: hidden;
+    padding: 17px 0 36px 0;
+    background-color: #FFDC14;
+}
+
+/* 背景花紋（30% 透明度） */
+.slide-feature::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('../img/slide/feature-bg-pattern.png') repeat left top;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.slide-feature__inner {
+    position: relative;
+    z-index: 1;
+    padding: 0 19px;
+}
+
+/* 圖片區 */
+.slide-feature__gallery { position: relative; }
+.slide-feature__media   { position: relative; }
+
+/* 手機版：1 大 2 小靜態 grid（Swiper 只在桌機初始化） */
+.slide-feature__swiper .swiper-wrapper {
+    display: grid;
+    grid-template-columns: 117fr 116fr 80fr;
+    gap: 12px;
+}
+.slide-feature__slide {
+    border-radius: 15px;
+    overflow: hidden;
+    aspect-ratio: 117 / 107;
+}
+.slide-feature__slide:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 337 / 311;
+}
+.slide-feature__slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.slide-feature__dots { display: none; }
+
+/* 專利貼紙 */
+.slide-feature__patent {
+    position: absolute;
+    top: 50%;
+    left: -28px;
+    width: 123px;
+    height: auto;
+    transform: rotate(-30deg);      /* SVG 內建順時針 15°，手機版要逆時針 15° */
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* 蠟筆瓶 icon：手機版佔 grid 第三格 */
+.slide-feature__icon {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 24%;
+    height: auto;
+    pointer-events: none;
+}
+
+/* 文字區 */
+.slide-feature__text {
+    position: relative;
+    margin-top: 21px;
+    padding-bottom: 64px;           /* 預留超人位置 */
+}
+
+.slide-feature__title {
+    margin: 0;
+    line-height: 0;
+}
+.slide-feature__title img {
+    width: 328px;
+    max-width: 100%;
+    height: auto;
+}
+
+.slide-feature__desc {
+    margin: 5px 0 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: #3c3c3c;
+}
+
+/* 飛行超人：手機版在描述下方右側，不壓文字 */
+.slide-feature__superhero {
+    position: absolute;
+    right: -6px;
+    bottom: -8px;
+    width: 112px;
+    height: auto;
+    pointer-events: none;
+}
+
+/* --- 桌面版 (992px 以上) --- */
+@media (min-width: 992px) {
+    .slide-feature {
+        padding: 37px 0;
+    }
+
+    /* 左圖右文各佔一半：照片左側留白 */
+    .slide-feature__inner {
+        display: flex;
+        align-items: center;
+        padding: 0 0 0 37px;            /* 同上下 padding */
+    }
+
+    .slide-feature__gallery {
+        position: static;               /* icon 改相對 inner 定位 */
+        flex: 0 0 calc(50% - 37px);
+        min-width: 0;
+    }
+
+    /* 還原 Swiper 輪播排列 */
+    .slide-feature__swiper {
+        border-radius: 30px;
+        overflow: hidden;
+    }
+    .slide-feature__swiper .swiper-wrapper {
+        display: flex;
+        gap: 0;
+    }
+    /* 固定高度、寬度跟螢幕走：螢幕越寬，照片左右露出越多 */
+    .slide-feature__swiper .slide-feature__slide,
+    .slide-feature__swiper .slide-feature__slide:first-child {
+        border-radius: 0;
+        aspect-ratio: auto;
+        height: clamp(480px, 42.4vw, 713px);
+    }
+
+    /* 底部暗色漸層 + 水滴圓點 */
+    .slide-feature__swiper::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 21%;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.7));
+        z-index: 2;
+        pointer-events: none;
+    }
+    /* 圓點離照片底 = section 上下 padding；用 Swiper 變數蓋過它預設的 8px */
+    .slide-feature__swiper { --swiper-pagination-bottom: 37px; }
+    .slide-feature__dots {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 37px;
+        z-index: 3;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+    .slide-feature__dots .dot-drop.active { background-color: #C6232C; }
+
+    .slide-feature__patent {
+        top: auto;
+        left: auto;
+        right: -83px;
+        bottom: 6px;
+        width: 258px;
+        transform: none;
+    }
+
+    /* 蠟筆瓶：以中線往右定位，大螢幕不會被甩到最右邊 */
+    .slide-feature__icon {
+        right: auto;
+        left: calc(50% + min(530px, 50vw - 290px));
+        bottom: -7px;
+        width: clamp(160px, 15vw, 250px);
+    }
+
+    .slide-feature__text {
+        position: relative;
+        flex: 0 0 50%;
+        margin-top: 0;
+        padding: 0 40px 0 clamp(60px, 10.5vw, 176px);
+    }
+
+    .slide-feature__title img { width: 469px; }
+
+    .slide-feature__desc {
+        max-width: 417px;
+        margin-top: 13px;
+        font-size: 1.25rem;
+    }
+
+    .slide-feature__superhero {
+        right: auto;
+        bottom: auto;
+        left: 36px;
+        top: calc(-1 * clamp(150px, 13vw, 233px));
+        width: clamp(190px, 15vw, 270px);
+    }
+}
+
+/* --- 大螢幕 (1920px 以上)：照片高度跟著長，避免上下被裁太多 --- */
+@media (min-width: 1920px) {
+    .slide-feature__swiper .slide-feature__slide,
+    .slide-feature__swiper .slide-feature__slide:first-child {
+        height: clamp(713px, 33.2vw, 850px);
+    }
+}
+
+/* =========================================
+   4. Slide Live Section (現場直擊)
+   Block: .slide-live
+   ========================================= */
+
+/* --- 基礎設定 (手機版預設) --- */
+.slide-live {
+    position: relative;
+    overflow: hidden;
+    padding: 40px 0 80px 0;            /* 底部留給彩虹帶 */
+    background-color: var(--bg-light-blue);
+    text-align: center;
+}
+
+.slide-live .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* 標題 + 點點裝飾線 */
+.slide-live__title {
+    font-size: 1.845rem;
+    font-weight: 700;
+    color: var(--orange-color);
+}
+.slide-live .section-deco-line { background-color: var(--orange-color); }
+
+.slide-live__desc {
+    margin: 6px 0 0 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: #3c3c3c;
+}
+
+/* --- 手機框 --- */
+.slide-live__phones {
+    position: relative;
+    margin-top: 22px;
+}
+
+/* 手機版 Swiper：滿版寬度，左右露出相鄰手機 */
+.slide-live__phones .slide-live__swiper {
+    margin: 0 -20px;
+}
+
+.slide-live__swiper .slide-live__phone {
+    position: relative;
+    width: 193px;
+    aspect-ratio: 193 / 343;
+    border: 5px solid #000;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #000;
+    transition: opacity 0.3s;
+}
+
+/* 瀏海 */
+.slide-live__phone::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 45px;
+    height: 12px;
+    border-radius: 100px;
+    background-color: #000;
+    z-index: 2;
+}
+
+.slide-live__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 中間播放鈕（白色圓角三角形）：播放中隱藏 */
+.slide-live__phone::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.75rem;
+    aspect-ratio: 1;
+    transform: translate(-40%, -50%);   /* 三角形視覺置中稍往右 */
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.6v14.8a1.6 1.6 0 0 0 2.4 1.4l11.6-7.4a1.6 1.6 0 0 0 0-2.8L9.4 3.2A1.6 1.6 0 0 0 7 4.6z' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+    z-index: 2;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+.slide-live__phone.is-playing::before { opacity: 0; }
+@media (hover: hover) {
+    .slide-live__phone:hover::before { opacity: 0; }   /* 滑鼠移上去就隱藏 */
+}
+
+/* 非目前手機淡出 */
+.slide-live__swiper.swiper-initialized .slide-live__phone:not(.swiper-slide-active) { opacity: 0.2; }
+
+/* 左右箭頭 */
+.slide-live__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 2px solid var(--blue-color);
+    border-radius: 50%;
+    background-color: #fff;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+.slide-live__arrow::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    border-top: 2.5px solid var(--blue-color);
+    border-right: 2.5px solid var(--blue-color);
+}
+.slide-live__arrow--prev { left: -6px; }
+.slide-live__arrow--next { right: -6px; }
+.slide-live__arrow--prev::before { transform: translate(-30%, -50%) rotate(-135deg); }
+.slide-live__arrow--next::before { transform: translate(-70%, -50%) rotate(45deg); }
+.slide-live__arrow.swiper-button-disabled { opacity: 0.3; cursor: default; }
+
+/* 對話泡泡 */
+.slide-live__bubble {
+    position: absolute;
+    z-index: 4;
+    padding: 9px 13px;
+    border-radius: 7px;
+    background-color: #fff;
+    font-family: 'Nunito', "Noto Sans TC", sans-serif;
+    font-size: 0.7875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #000;
+    white-space: nowrap;
+}
+.slide-live__bubble--must { left: calc(50% - 154px); top: 288px; }
+.slide-live__bubble--fun  { left: calc(50% + 67px);  top: 50px; }
+
+/* QR code 提示 */
+.slide-live__qrcode {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 45px 0 0 0;
+    padding: 4px 16px;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: min(0.8125rem, 3.5vw);
+    white-space: nowrap;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #0068AE;
+    text-align: left;
+}
+.slide-live__qrcode-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+}
+
+/* 背景裝飾 */
+.slide-live__deco {
+    position: absolute;
+    z-index: 1;
+    height: auto;
+    pointer-events: none;
+}
+.slide-live__deco--cloud,
+.slide-live__deco--star,
+.slide-live__deco--zigzag { display: none; }
+.slide-live__deco--thumb { left: calc(50% - 140px); top: 88px; width: 33px; }
+.slide-live__deco--heart { left: calc(50% + 112px); top: 62px; width: 36px; transform: rotate(14deg); }
+
+/* --- 桌面版 (992px 以上) --- */
+@media (min-width: 992px) {
+    .slide-live {
+        padding: 94px 0 20px 0;
+    }
+
+    .slide-live__title { font-size: 2.25rem; }
+
+    .slide-live__desc {
+        margin-top: 7px;
+        font-size: 1.0625rem;
+    }
+
+    .slide-live__phones {
+        width: fit-content;
+        margin: 41px auto 0 auto;
+    }
+
+    /* 三支並排（Swiper 不啟用） */
+    .slide-live__phones .slide-live__swiper { margin: 0; overflow: visible; }
+    .slide-live__swiper .swiper-wrapper {
+        display: flex;
+        justify-content: center;
+        gap: 23px;
+    }
+
+    .slide-live__swiper .slide-live__phone {
+        width: 239px;
+        aspect-ratio: 239 / 424;
+    }
+    .slide-live__swiper .slide-live__phone:first-child { transform: translateY(12px) rotate(-4deg); }
+    .slide-live__swiper .slide-live__phone:last-child  { transform: translateY(12px) rotate(4deg); }
+    .slide-live__phone::after {
+        top: 5px;
+        width: 56px;
+        height: 15px;
+    }
+
+    .slide-live__arrow { display: none; }
+
+    .slide-live__bubble {
+        padding: 13px 21px;
+        border-radius: 10px;
+        font-size: 1.125rem;
+    }
+    .slide-live__bubble--must { left: -206px; top: 150px; }
+    .slide-live__bubble--fun  { left: auto; right: -154px; top: 330px; }
+
+    .slide-live__qrcode {
+        gap: 10px;
+        margin-top: 35px;
+        padding: 5px 20px;
+        border-radius: 10px;
+        font-size: 1.0625rem;
+    }
+    .slide-live__qrcode-icon { width: 30px; height: 30px; }
+
+    /* 背景裝飾：以中心點定位 */
+    .slide-live__deco--cloud,
+    .slide-live__deco--star,
+    .slide-live__deco--zigzag { display: block; }
+    .slide-live__deco--cloud  { left: calc(50% - 779px); top: 180px; width: 166px; }
+    .slide-live__deco--star   { left: calc(50% - 534px); top: 192px; width: 83px; }
+    .slide-live__deco--heart  { left: calc(50% - 484px); top: 522px; width: 56px; transform: rotate(-15deg); }
+    .slide-live__deco--thumb  { left: calc(50% + 498px); top: 291px; width: 55px; }
+    .slide-live__deco--zigzag { left: calc(50% + 436px); top: 408px; width: 56px; }
+}
+
+/* =========================================
+   5. Slide Rules Section (注意事項)
+   Block: .slide-rules
+   ========================================= */
+
+/* --- 基礎設定 (手機版預設) --- */
+.slide-rules {
+    position: relative;
+    padding-top: 89px;
+    background-color: #FFF3B5;
+}
+
+/* 背景花紋（40% 透明度） */
+.slide-rules::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('../img/slide/feature-bg-pattern.png') repeat left top;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* 彩虹帶：往上疊到 live 區 */
+.slide-rules__band {
+    position: absolute;
+    left: 0;
+    top: -22.9vw;
+    z-index: 1;
+    width: 100%;
+    line-height: 0;
+    pointer-events: none;
+}
+.slide-rules__band img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.slide-rules .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* 手機版：圓形頭像在上，文字在下 */
+.slide-rules__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.slide-rules__visual {
+    order: -1;
+    position: relative;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #fff;
+}
+.slide-rules__visual img {
+    position: absolute;
+    left: 2px;
+    top: 0;
+    width: 133px;
+    height: auto;
+}
+
+.slide-rules__content {
+    width: 100%;
+    text-align: center;
+}
+
+.slide-rules__title {
+    margin: 9px 0 0 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    color: var(--green-color);
+}
+
+/* 規則列表（CSS counter 圓形數字） */
+.slide-rules__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 20px 0 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: rule;
+    text-align: left;
+}
+
+.slide-rules__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 6px 16px 6px 8px;
+    border-radius: 22px;
+    background-color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 22px;
+    color: #3c3c3c;
+    counter-increment: rule;
+}
+.slide-rules__item::before {
+    content: counter(rule);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background-color: var(--orange-color);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* --- 桌面版 (992px 以上) --- */
+@media (min-width: 992px) {
+    .slide-rules { padding-top: 16.4vw; }
+
+    .slide-rules__band { top: -13.5vw; }
+
+    /* 左文右圖，人物往下延伸到 footer 波浪後 */
+    .slide-rules__inner {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+    }
+
+    .slide-rules__content {
+        flex: 0 0 700px;
+        margin-top: 133px;
+        position: relative;
+        z-index: 1;                       /* 列表疊在人物上方 */
+    }
+
+    .slide-rules__title { font-size: 2.25rem; }
+
+    .slide-rules__list { margin-top: 43px; }
+
+    .slide-rules__item {
+        gap: 18px;
+        min-height: 43px;
+        padding: 6px 20px 6px 10px;
+        border-radius: 100px;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+    }
+
+    .slide-rules__visual {
+        order: 0;
+        flex: 0 0 521px;
+        width: 521px;
+        height: auto;
+        margin: 0 0 -154px -100px;
+        border-radius: 0;
+        overflow: visible;
+        background: none;
+        clip-path: inset(0 0 54px 0);     /* 裁在 section 底，藏在 footer 波浪後 */
+    }
+
+    /* 人物（.container z-index 2）會蓋過 footer；footer 波浪與本體拉到更上層 */
+    .page-slide .footer-wave,
+    .page-slide .site-footer {
+        position: relative;
+        z-index: 3;
+    }
+    .slide-rules__visual img {
+        position: static;
+        display: block;
+        width: 100%;
+        margin-top: 27px;
+    }
+}

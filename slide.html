@@ -1,154 +1,256 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>彩虹溜滑梯 | 蜡藝蜡筆城堡</title>
-    <meta name="keywords" content="" />
-    <meta name="description" content="" />
-    <meta property="og:title" content="蜡藝蜡筆城堡">
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="">
-    <meta property="og:image" content="assets/img/og-image.jpg">
-    <meta content="zh_TW" property="og:locale">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彩虹溜滑梯 | 蜡藝蠟筆城堡</title>
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="alternate icon" href="favicon.ico">
+    <!-- fb og -->
+    <meta property="og:title" content="彩虹溜滑梯 | 蜡藝蜡筆城堡">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="">
+    <meta property="og:site_name" content="" />
+    <meta property="og:description" content="全台最高的巨型彩虹溜滑梯，8層樓高、全長68公尺，13秒的刺激你敢不敢挑戰？">
+    <meta property="og:image" content="assets/img/og-image.jpg">
+    <meta content="zh_TW" property="og:locale">
 
-    <link rel="stylesheet" href="assets/css/bootstrap.css">
-    <link rel="stylesheet" href="assets/css/custom.css">
     <link rel="stylesheet" href="assets/css/slide.css">
-
-    <link rel="stylesheet" href="assets/css/core.css">
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="assets/js/global.js" defer></script>
+    <script src="assets/js/slide.js" defer></script>
+    <script src="assets/js/slide-gsap.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
-
-    <script src="assets/js/vendor/jquery.min.js"></script>
-    <script src="assets/js/global.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Bowlby+One&display=swap" rel="stylesheet">
 </head>
-
-<body class="legacy-page page-slide">
+<body class="page-slide">
 
     <div id="inject-header"></div>
 
-    <div id="kv" class="d-none d-md-block">
-        <div class="container-fluid" style="background-image:url('assets/img/page/slide/kv.jpg');"></div>
-    </div>
+    <main>
 
-    <div id="main" class="pt-8 mt-0 bg-cloud-top">
-        <div class="container-fluid">
-            <div class="container">
-                <!-- 即時訊息（已隱藏：新站首頁有新版即時訊息）
-                <div class="row justify-content-center">
-                    <div class="col-12 col-lg-7 px-3">
-                        <div class="alert alert-danger text-white">
-                            <div class="row no-gutters align-items-center">
-                                <div class="col-auto d-none d-md-block">
-                                    <img class="img-fluid mr-3" src="assets/img/ui/title-alert_tw.png" srcset="assets/img/ui/title-alert_tw@2x.png 2x" alt="即時訊息">
-                                </div>
-                                <div class="col">
-                                    2020端午節 6/25-6/28 我們正常營業喔~ <br>歡迎大家前來體驗
-                                </div>
-                                <div class="col-auto text-right">
-                                    <a class="btn-close-alert" href="javascript:void();"><i class="icon-close-alert"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                -->
-                <div class="text-center px-6 px-md-0">
-                    <img class="img-fluid" src="assets/img/page/slide/title-main_tw.png" srcset="assets/img/page/slide/title-main_tw@2x.png 2x" alt="亞洲室內最高彩虹溜滑梯">
-                </div>
-                <div class="row justify-content-center">
-                    <div class="col-12 col-xl-10 bg-superman pb-lg-14 pb-7">
-                        <div class="row align-items-end">
-                            <div class="col-12 col-lg-3 d-none d-lg-block"></div>
-                            <div class="col-12 col-lg-6 text-center">
-                                <div id="carousel-gallery" class="carousel slide carousel-fade mt-3 mt-lg-6" data-ride="carousel">
-                                    <div class="carousel-inner">
-                                        <div class="carousel-item active"><img src="assets/img/page/slide/slider-1.jpg" srcset="assets/img/page/slide/slider-1@2x.jpg 2x" class="d-block w-100 rounded-lg" alt=""></div>
-                                        <div class="carousel-item"><img src="assets/img/page/slide/slider-2.jpg" srcset="assets/img/page/slide/slider-2@2x.jpg 2x" class="d-block w-100 rounded-lg" alt=""></div>
-                                        <div class="carousel-item"><img src="assets/img/page/slide/slider-3.jpg" srcset="assets/img/page/slide/slider-3@2x.jpg 2x" class="d-block w-100 rounded-lg" alt=""></div>
-                                    </div>
-                                    <ol class="carousel-indicators carousel-dots">
-                                        <li data-target="#carousel-gallery" data-slide-to="0" class="active"></li>
-                                        <li data-target="#carousel-gallery" data-slide-to="1"></li>
-                                        <li data-target="#carousel-gallery" data-slide-to="2"></li>
-                                    </ol>
-                                </div>
-                                <div class="lead mt-3">
-                                    13秒的刺激<br>
-                                    8層樓，總高27公尺，全長68公尺<br>
-                                    彩虹溜滑梯，螺旋狀繽紛七彩的彩色外觀。<br>
-                                    獨家直線不銹鋼條結構，滑感順暢不跳動。<br>
-                                    超高~超長的滑行體驗，挑戰感十足，大人小孩都愛玩。
-                                </div>
-                            </div>
-                            <div class="col-12 col-lg-3 mt-7">
-                                <div class="rounded-40 bg-white p-5 p-lg-7 lead">
-                                    <div class="row no-gutters">
-                                        <div class="col-6 col-lg-12">
-                                            定價
-                                            <div class="text-warning-dark"><span class="h3">NT$150</span>/次</div>
-                                        </div>
-                                        <div class="col-6 col-lg-12">
-                                            門票加價購
-                                            <div class="text-warning-dark"><span class="h3">NT$100</span>/次</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container-fluid bg-cloud-bottom">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-12 col-xl-10">
-                        <div class="row">
-                            <div class="col-12 col-lg-6 mb-4 text-center order-1">
-                                <img src="assets/img/page/slide/intro-1.jpg" srcset="assets/img/page/slide/intro-1@2x.jpg 2x" class="img-fluid rounded-lg" alt="">
-                            </div>
-                            <div class="col-12 col-lg-6 mb-4 order-last order-lg-2">
-                                <div class="h2 font-weight-bold text-primary">注意事項</div>
-                                <ol class="list-notice">
-                                    <li>飲酒後禁止乘坐。</li>
-                                    <li>高血壓、心臟病、精神疾病、脊椎疾病、孕婦或無自控能力之民眾，禁止乘坐。</li>
-                                    <li>超過65歲以上長者請自行斟酌，量力而為。</li>
-                                    <li>搭乘者需年滿6歲。</li>
-                                    <li>搭乘者體重需未滿100公斤。</li>
-                                    <li>每張票為單人單次乘坐。</li>
-                                    <li>乘坐者需依服務人員指示，穿著安全防護裝備。</li>
-                                    <li>詳細規定請見館內公告。</li>
-                                </ol>
-                            </div>
-                            <div class="col-6 col-lg-3 mb-4 text-center order-3">
-                                <img src="assets/img/page/slide/intro-2.jpg" srcset="assets/img/page/slide/intro-2@2x.jpg 2x" class="img-fluid rounded-lg" alt="">
-                            </div>
-                            <div class="col-6 col-lg-3 mb-4 text-center order-4">
-                                <img src="assets/img/page/slide/intro-3.jpg" srcset="assets/img/page/slide/intro-3@2x.jpg 2x" class="img-fluid rounded-lg" alt="">
-                            </div>
-                            <div class="col-12 col-lg-6 mb-4 text-center order-5">
-                                <img src="assets/img/page/slide/intro-4.jpg" srcset="assets/img/page/slide/intro-4@2x.jpg 2x" class="img-fluid rounded-lg" alt="">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<!-- =========================================
+     Section 1: Hero
+     ========================================= -->
+<section class="slide-hero">
+    <!-- 背景影片：slide.js 依螢幕載入直式 / 橫式；未載入前顯示 poster -->
+    <video class="slide-hero__bg" poster="assets/img/slide/hero-bg.jpg"
+        data-src-desktop="assets/video/slide/hero-tunnel.mp4"
+        data-src-mobile="assets/video/slide/m-hero-tunnel.mp4"
+        muted playsinline loop preload="none" aria-hidden="true"></video>
+
+    <div class="container">
+        <nav class="breadcrumb-nav">
+            <a href="index.html">首頁</a> &gt; <span class="current">彩虹溜滑梯</span>
+        </nav>
+
+        <img src="assets/img/slide/hero-badge.svg" class="slide-hero__badge" alt="2026 建築結構改良專利">
+
+        <div class="slide-hero__content">
+            <picture class="slide-hero__logo">
+                <source media="(min-width: 992px)" srcset="assets/img/slide/hero-logo-title.png">
+                <img src="assets/img/slide/m-hero-logo-title.png" alt="彩虹溜滑梯 Rainbow Slide">
+            </picture>
+            <h1 class="slide-hero__title">
+                <span class="slide-hero__title-line"><span class="slide-hero__title-num">13</span> 秒的刺激</span>
+                <span class="slide-hero__title-line">你敢不敢挑戰？</span>
+            </h1>
+            <p class="slide-hero__desc">
+                全台獨家夢幻彩虹螺旋，輕鬆駕馭一玩就上癮！<br>
+                剛好刺激的風速體驗，讓你一路笑著滑出來。
+            </p>
+
+            <ul class="slide-hero__stats">
+                <li class="slide-hero__stat slide-hero__stat--height">
+                    <span class="slide-hero__stat-label">高度震撼</span>
+                    <span class="slide-hero__stat-value">28<small class="slide-hero__stat-unit">公尺</small></span>
+                    <span class="slide-hero__stat-tag">8層樓高</span>
+                </li>
+                <li class="slide-hero__stat slide-hero__stat--length">
+                    <span class="slide-hero__stat-label">超長軌道</span>
+                    <span class="slide-hero__stat-value">68<small class="slide-hero__stat-unit">公尺</small></span>
+                    <span class="slide-hero__stat-tag">超長螺旋滑道</span>
+                </li>
+                <li class="slide-hero__stat slide-hero__stat--speed">
+                    <span class="slide-hero__stat-label">風速體驗</span>
+                    <span class="slide-hero__stat-value">15<small class="slide-hero__stat-unit">秒</small></span>
+                    <span class="slide-hero__stat-tag">心跳加速超暢快</span>
+                </li>
+            </ul>
         </div>
     </div>
 
-    <div id="inject-footer"></div>
+    <div class="hero-wave-bottom wave-lg">
+        <svg viewBox="0 0 1680 81" preserveAspectRatio="xMidYMid meet">
+            <path fill="#E6F5FF" d="M3680.79 30.9863C3605.55 61.5793 3521.61 62.9733 3445.4 34.9234L3424.05 27.068C3347.83 -0.981941 3263.89 0.412075 3188.66 31.0051C3113.42 61.5981 3029.48 62.9922 2953.26 34.9423L2931.92 27.0868C2855.7 -0.963104 2771.76 0.430914 2696.52 31.024C2621.28 61.617 2537.34 63.011 2461.12 34.9611L2439.78 27.1056C2363.56 -0.944265 2279.62 0.449753 2204.39 31.0428C2129.15 61.6358 2045.21 63.0298 1968.99 34.9799L1947.65 27.1245C1871.43 -0.925428 1787.49 0.46859 1712.25 31.0616C1637.01 61.6547 1553.07 63.0487 1476.86 34.9988L1455.51 27.1433C1379.3 -0.90659 1295.35 0.487427 1220.12 31.0805C1144.88 61.6735 1060.94 63.0675 984.721 35.0176L963.377 27.1621C887.16 -0.887753 803.219 0.506266 727.981 31.0993C652.744 61.6923 568.803 63.0864 492.585 35.0365L471.242 27.181C395.025 -0.868914 311.084 0.525105 235.846 31.1181C160.608 61.7112 76.6675 63.1052 0.450195 35.0553L-20.8928 27.1998C-97.1102 -0.850077 -181.051 0.543943 -256.289 31.137C-331.527 61.73 -415.467 63.124 -491.684 35.0741L-513.028 27.2187C-589.245 -0.83124 -673.186 0.56278 -748.423 31.1558C-823.661 61.7489 -907.602 63.1429 -983.82 35.093L-1005.16 27.2375C-1081.38 -0.812401 -1165.32 0.581619 -1240.56 31.1747C-1315.8 61.7677 -1399.74 63.1617 -1475.95 35.1118L-1497.3 27.2563C-1573.52 -0.793562 -1657.46 0.600458 -1732.69 31.1935C-1807.93 61.7865 -1891.87 63.1805 -1968.09 35.1307L-1989.43 27.2752C-2065.65 -0.774723 -2149.59 0.619295 -2224.83 31.2123L-2342 78.5336L-2342 522H4056L4056 78.5336L3916.19 27.068C3839.97 -0.981941 3756.03 0.412075 3680.79 31.0051V30.9863Z"/>
+        </svg>
+    </div>
+</section>
 
-    <div id="fb-root"></div>
+<!-- =========================================
+     Section 2: Intro（全台最高 + 票價）
+     ========================================= -->
+<section class="slide-intro">
+    <div class="container">
+        <div class="slide-intro__inner">
+            <div class="slide-intro__photo">
+                <img src="assets/img/slide/intro-photo.jpg" alt="從底部仰望螺旋彩虹溜滑梯">
+            </div>
 
-    <script src="assets/js/vendor/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/vendor/jquery.slick.min.js"></script>
-    <script src="assets/js/custom.js"></script>
+            <div class="slide-intro__content">
+                <h2 class="slide-intro__title">
+                    <picture>
+                        <source media="(min-width: 992px)" srcset="assets/img/slide/intro-title.svg">
+                        <img src="assets/img/slide/m-intro-title.svg" alt="全台最高的巨型彩虹溜滑梯">
+                    </picture>
+                </h2>
+                <p class="slide-intro__desc">
+                    螺旋狀繽紛七彩外觀，於蠟筆城堡內超級吸睛。<br>
+                    不只是館內明星設施，更是打卡拍照的絕對焦點！
+                </p>
+
+                <div class="slide-intro__prices">
+                    <div class="price-card price-card--single">
+                        <span class="price-card__label">單次體驗價</span>
+                        <span class="price-card__value"><small class="price-card__currency">NT$</small><strong class="price-card__num">150</strong><small class="price-card__unit">/位</small></span>
+                    </div>
+                    <div class="price-card price-card--group">
+                        <span class="price-card__label">團體票 / 20人(含)以上</span>
+                        <span class="price-card__value"><small class="price-card__currency">NT$</small><strong class="price-card__num">130</strong><small class="price-card__unit">/位</small></span>
+                    </div>
+                </div>
+
+                <p class="slide-intro__note">* 採免預約現場售票制；溜滑梯團體票可至現場辦理或提前線上表單預約。</p>
+            </div>
+
+            <img src="assets/img/slide/deco-rainbow.svg" class="slide-intro__deco" alt="" aria-hidden="true">
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+     Section 3: Feature（不銹鋼條專利 + 圖片輪播）
+     ========================================= -->
+<section class="slide-feature">
+    <div class="slide-feature__inner">
+        <div class="slide-feature__gallery">
+            <div class="slide-feature__media">
+                <!-- 手機版：1 大 2 小靜態排列；桌機版 (992px+)：Swiper 輪播 -->
+                <div class="swiper slide-feature__swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide slide-feature__slide"><img src="assets/img/slide/gallery-1.jpg" alt="彩虹溜滑梯不銹鋼條螺旋結構"></div>
+                        <div class="swiper-slide slide-feature__slide"><img src="assets/img/slide/gallery-2.jpg" alt="戴安全帽滑下彩虹溜滑梯的遊客"></div>
+                        <div class="swiper-slide slide-feature__slide"><img src="assets/img/slide/gallery-3.jpg" alt="小朋友開心乘坐彩虹溜滑梯"></div>
+                    </div>
+                    <div class="slide-feature__dots"></div>
+                </div>
+                <img src="assets/img/slide/badge-patent.svg" class="slide-feature__patent" alt="專利 不銹鋼條結構">
+            </div>
+            <img src="assets/img/slide/feature-icon.png" class="slide-feature__icon" alt="" aria-hidden="true">
+        </div>
+
+        <div class="slide-feature__text">
+            <img src="assets/img/slide/deco-superhero.png" class="slide-feature__superhero" alt="" aria-hidden="true">
+            <h2 class="slide-feature__title">
+                <img src="assets/img/slide/feature-title.svg" alt="獨家直線不銹鋼條設計，毫無顛簸跳動，滑感超順暢。">
+            </h2>
+            <p class="slide-feature__desc">
+                不鏽鋼條套接工法滑溜順暢，利用線條間隙降低磨擦力，搭配彩虹特殊烤漆，讓您穿梭於繽紛色彩中，享受一滑上癮的速度快感！
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+     Section 4: Live（現場直擊 手機影片）
+     ========================================= -->
+<section class="slide-live">
+    <!-- 背景裝飾 -->
+    <img src="assets/img/slide/deco-cloud.svg"  class="slide-live__deco slide-live__deco--cloud"  alt="" aria-hidden="true">
+    <img src="assets/img/slide/deco-star.svg"   class="slide-live__deco slide-live__deco--star"   alt="" aria-hidden="true">
+    <img src="assets/img/slide/deco-heart.svg"  class="slide-live__deco slide-live__deco--heart"  alt="" aria-hidden="true">
+    <img src="assets/img/slide/deco-thumb.svg"  class="slide-live__deco slide-live__deco--thumb"  alt="" aria-hidden="true">
+    <img src="assets/img/slide/deco-zigzag.svg" class="slide-live__deco slide-live__deco--zigzag" alt="" aria-hidden="true">
+
+    <div class="container">
+        <div class="section-header">
+            <h2 class="slide-live__title">現場直擊!</h2>
+            <div class="section-deco-line"></div>
+        </div>
+        <p class="slide-live__desc">
+            感受現場歡樂氛圍，<span class="mobile-br">看看挑戰者們的第一視角紀錄！</span>
+        </p>
+
+        <div class="slide-live__phones">
+            <!-- 手機版：Swiper 一次一支；桌機版 (992px+)：三支並排 -->
+            <div class="swiper slide-live__swiper">
+                <div class="swiper-wrapper">
+                    <!-- 影片待更新：在 <video> 加上 src 即可 -->
+                    <div class="swiper-slide slide-live__phone">
+                        <video class="slide-live__video" poster="assets/img/slide/live-1.jpg" muted playsinline loop preload="none"></video>
+                    </div>
+                    <div class="swiper-slide slide-live__phone">
+                        <video class="slide-live__video" src="assets/video/slide/live-rainbow-ride.mp4" poster="assets/img/slide/live-rainbow-ride-poster.jpg" muted playsinline loop preload="metadata"></video>
+                    </div>
+                    <div class="swiper-slide slide-live__phone">
+                        <video class="slide-live__video" poster="assets/img/slide/live-3.jpg" muted playsinline loop preload="none"></video>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="slide-live__arrow slide-live__arrow--prev" aria-label="上一則"></button>
+            <button type="button" class="slide-live__arrow slide-live__arrow--next" aria-label="下一則"></button>
+
+            <span class="slide-live__bubble slide-live__bubble--must">一定要來體驗！</span>
+            <span class="slide-live__bubble slide-live__bubble--fun">超好玩！</span>
+        </div>
+
+        <p class="slide-live__qrcode">
+            <img src="assets/img/slide/icon-qrcode.svg" class="slide-live__qrcode-icon" alt="" aria-hidden="true">
+            現場還可掃描QRcode，留下專屬回憶影片哦。
+        </p>
+    </div>
+</section>
+
+<!-- =========================================
+     Section 5: Rules（注意事項）
+     ========================================= -->
+<section class="slide-rules">
+    <!-- 彩虹帶（往上疊到 live 區） -->
+    <picture class="slide-rules__band" aria-hidden="true">
+        <source media="(min-width: 992px)" srcset="assets/img/slide/rainbow-band.svg">
+        <img src="assets/img/slide/m-rainbow-band.svg" alt="">
+    </picture>
+
+    <div class="container">
+        <div class="slide-rules__inner">
+            <div class="slide-rules__content">
+                <h2 class="slide-rules__title">
+                    乘坐者需依服務人員指示<br>穿著安全防護裝備
+                </h2>
+                <ol class="slide-rules__list">
+                    <li class="slide-rules__item">搭乘者需年滿6歲。</li>
+                    <li class="slide-rules__item">搭乘者體重需滿18公斤；未滿100公斤。</li>
+                    <li class="slide-rules__item">每張票為單人單次乘坐。</li>
+                    <li class="slide-rules__item">飲酒後禁止乘坐。</li>
+                    <li class="slide-rules__item">高血壓、心臟病、精神疾病、脊椎疾病、孕婦或無自控能力之民眾，禁止乘坐。</li>
+                    <li class="slide-rules__item">超過65歲以上長者請自行斟酌，量力而為。</li>
+                    <li class="slide-rules__item">詳細規定請見館內公告。</li>
+                </ol>
+            </div>
+
+            <div class="slide-rules__visual">
+                <img src="assets/img/slide/rules-girl.png" alt="戴著安全帽準備乘坐溜滑梯的女孩">
+            </div>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    <div id="inject-footer" style="min-height: 100px;"></div>
 </body>
 </html>
