@@ -77,6 +77,24 @@
     height: auto;
 }
 
+.slide-hero__badge img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 掃光：光帶只在徽章形狀內出現 */
+.slide-hero__badge-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent 45%, rgba(255, 255, 255, 0.75) 50%, transparent 55%) no-repeat;
+    background-size: 250% 250%;
+    background-position: 100% 0%;
+    -webkit-mask: url("../img/slide/hero-badge.svg") center / contain no-repeat;
+    mask: url("../img/slide/hero-badge.svg") center / contain no-repeat;
+    pointer-events: none;
+}
+
 /* 內容容器 */
 .slide-hero__content {
     margin-top: 50px;
@@ -906,7 +924,7 @@
     .slide-live__deco--cloud,
     .slide-live__deco--star,
     .slide-live__deco--zigzag { display: block; }
-    .slide-live__deco--cloud  { left: calc(50% - 779px); top: 180px; width: 166px; }
+    .slide-live__deco--cloud  { left: calc(50% - 732px); top: 64px; width: 220px; }
     .slide-live__deco--star   { left: calc(50% - 534px); top: 192px; width: 83px; }
     .slide-live__deco--heart  { left: calc(50% - 484px); top: 522px; width: 56px; transform: rotate(-15deg); }
     .slide-live__deco--thumb  { left: calc(50% + 498px); top: 291px; width: 55px; }
