@@ -778,6 +778,21 @@
     .slide-live__phone:hover::before { opacity: 0; }   /* 滑鼠移上去就隱藏 */
 }
 
+/* IG 連結：蓋滿整支手機，點擊另開新分頁；沒有 href 時不作用 */
+.slide-live__link {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+}
+.slide-live__link:not([href]) { display: none; }
+.slide-live__link:focus-visible {
+    outline: 3px solid var(--primary-color, #D93724);
+    outline-offset: 3px;
+}
+/* 手機輪播：旁邊兩支不可點（避免滑動時誤開連結） */
+.slide-live__swiper.swiper-initialized .slide-live__phone:not(.swiper-slide-active) .slide-live__link { pointer-events: none; }
+
 /* 非目前手機淡出 */
 .slide-live__swiper.swiper-initialized .slide-live__phone:not(.swiper-slide-active) { opacity: 0.2; }
 
