@@ -275,7 +275,7 @@
     line-height: 0;
 }
 .slide-intro__title img {
-    width: 248px;
+    width: 278px;
     max-width: 100%;
     height: auto;
 }
@@ -382,7 +382,7 @@
     .slide-intro__content { width: 465px; }
 
     .slide-intro__title { margin: 0; }
-    .slide-intro__title img { width: 462px; }
+    .slide-intro__title img { width: 477px; }
 
     .slide-intro__desc {
         margin-top: 21px;
@@ -435,7 +435,7 @@
     }
 
     .slide-intro__content { width: 560px; }
-    .slide-intro__title img { width: 560px; }
+    .slide-intro__title img { width: 578px; }
 
     .slide-intro__desc { font-size: 1.4375rem; }
 
