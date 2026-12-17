@@ -1002,6 +1002,40 @@
 
 
 /* =========================================
+   RWD: 寬但矮的視窗（MacBook 等筆電、iPad 橫放）
+   城堡原本不隨高度縮放，會頂到標題文字
+   ========================================= */
+@media (min-width: 992px) and (max-width: 1919px) and (max-height: 920px) {
+
+    /* 文字區上移、標題略縮 */
+    .page-home .hero-section { padding-top: 105px; min-height: 95vh; }
+    .hero-badge { top: -70px; }
+    .hero-title-img { width: 400px; max-width: none; margin-bottom: 10px; }
+    .hero-subtitle { margin-bottom: 12px; }
+
+    /* 場景寬度跟著視窗高度縮（平板再受螢幕寬限制），城堡與角色等比縮小 */
+    .hero-scene {
+        --scene-width: clamp(900px, min(315vh - 988px, 130vw), 1680px);
+        width: var(--scene-width);
+        left: calc(50% - var(--scene-width) / 2);
+    }
+}
+
+
+/* iPad Pro 直放：場景縮到螢幕寬內並下移，避免城堡頂到標題 */
+@media (min-width: 992px) and (max-width: 1199px) and (min-height: 921px) {
+
+    .page-home .hero-section { min-height: max(60vh, 800px); }
+
+    .hero-scene {
+        width: 125vw;
+        left: calc(50% - 62.5vw);
+        bottom: -16%;
+    }
+}
+
+
+/* =========================================
    RWD: 1920px+ (大螢幕)
    ========================================= */
 @media (min-width: 1920px) {
@@ -1141,4 +1175,17 @@
 .popup-ok:hover {
     background-color: var(--primary-color-dark, #b71c1c);
     transform: translateY(-2px);
+}
+
+@media (min-width: 992px) {
+    :lang(en) .hero-info-cloud .sub-note {
+        margin: 0 auto;
+        width: 70%;
+        line-height: 1.2;
+    }
+
+
+    :lang(en) .hero-info-cloud__title-img {
+        height: 18px;
+    }
 }
