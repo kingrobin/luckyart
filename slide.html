@@ -40,8 +40,8 @@
 <section class="slide-hero">
     <!-- 背景影片：slide.js 依螢幕載入直式 / 橫式；未載入前顯示 poster -->
     <video class="slide-hero__bg" poster="assets/img/slide/hero-bg.jpg"
-        data-src-desktop="assets/video/slide/hero-tunnel.mp4"
-        data-src-mobile="assets/video/slide/m-hero-tunnel.mp4"
+        data-src-desktop="assets/video/slide/hero-tunnel.mp4?v=2"
+        data-src-mobile="assets/video/slide/m-hero-tunnel.mp4?v=2"
         muted playsinline loop preload="none" aria-hidden="true"></video>
 
     <div class="container">
@@ -50,7 +50,7 @@
         </nav>
 
         <div class="slide-hero__badge">
-            <img src="assets/img/slide/hero-badge.svg" alt="2026 建築結構改良專利">
+            <img src="assets/img/slide/hero-badge.svg?v=2" alt="2027 建築結構改良專利">
             <span class="slide-hero__badge-shine" aria-hidden="true"></span>
         </div>
 
@@ -193,9 +193,9 @@
             <!-- 手機版：Swiper 一次一支；桌機版 (992px+)：三支並排 -->
             <div class="swiper slide-live__swiper">
                 <div class="swiper-wrapper">
-                    <!-- 影片待更新：在 <video> 加上 src 即可；左、中暫連 IG 首頁，之後換成各自的 reel 網址 -->
+                    <!-- 左、中暫連 IG 首頁，之後換成各自的 reel 網址 -->
                     <div class="swiper-slide slide-live__phone">
-                        <video class="slide-live__video" poster="assets/img/slide/live-1.jpg" muted playsinline loop preload="none"></video>
+                        <video class="slide-live__video" src="assets/video/slide/live-ready-go.mp4" poster="assets/img/slide/live-ready-go-poster.jpg" muted playsinline loop preload="metadata"></video>
                         <a class="slide-live__link" href="https://www.instagram.com/luckyarttaiwan/" target="_blank" rel="noopener" aria-label="在 Instagram 觀看完整影片"></a>
                     </div>
                     <div class="swiper-slide slide-live__phone">
